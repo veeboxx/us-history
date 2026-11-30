@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Road to Revolution · US History</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F8F3EC; --navy:#042B58; --navy-2:#06386f; --night:#021a36; --brick:#B83A26; --gold:#EF9B0C;
+  --surface:#F2EAD9; --card:#FDFBF5; --abyss:#EFE3CE; --muted:#5b6b7c; --line:#dccfb6;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif; --body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif; --serif:'Instrument Serif',Georgia,serif;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--cream);color:var(--navy);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 20px;color:#fff;background:linear-gradient(#021a36e8,#021a36b0);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff1a;transition:transform .4s var(--ease)}
+.bar.hide{transform:translateY(-100%)}
+.bar a,.bar button{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#ffffffcc;text-decoration:none;padding:6px 10px;border-radius:999px}
+.bar a:hover,.bar button:hover{color:#fff;background:#ffffff1f}
+.bar .title{font-family:var(--display);font-size:1.15rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid #ffffff80;transition:.4s var(--ease)}
+.dots i.v{background:#ffffff66}.dots i.d{background:var(--gold);border-color:var(--gold);box-shadow:0 0 10px var(--gold)}
+@media(max-width:640px){.bar .hide-s{display:none}.bar{padding:8px 12px}}
+
+/* ---------- views ---------- */
+.view{display:none;min-height:100vh}
+.view.on{display:block;animation:viewIn .7s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ---------- cover ---------- */
+#cover{position:relative;color:#fff;background:var(--night);overflow:hidden;display:none}
+#cover.on{display:grid;place-items:center;text-align:center;padding:90px 20px 60px}
+#cover .bg{position:absolute;inset:-4%;background:url(../../assets/road-to-revolution/hero-henry-lithograph.webp) center/cover;filter:saturate(.7) brightness(.42) blur(3px);transform:scale(1.06)}
+#cover:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#02142c00 0%,#021a36d9 78%),linear-gradient(#021a3600 55%,#021a36)}
+#cover .in{position:relative;z-index:2;max-width:880px}
+.kicker{font-family:var(--display);font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-size:clamp(.9rem,2.2vw,1.2rem)}
+#cover h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(3.2rem,12vw,8.5rem);line-height:.88;letter-spacing:.01em;margin:.2em 0 .1em;text-shadow:0 8px 40px #000a}
+#cover h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:var(--gold);font-size:.52em;letter-spacing:0;margin-top:.1em}
+#cover p.lede{font-size:clamp(1rem,2.2vw,1.25rem);color:#ffffffd9;max-width:620px;margin:1.2em auto 1.8em}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--night);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.9rem;padding:14px 28px;border-radius:999px;transition:transform .3s var(--ease),box-shadow .3s;box-shadow:0 6px 24px #ef9b0c55}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 34px #ef9b0c88}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor;box-shadow:none}
+.btn.small{padding:9px 18px;font-size:.78rem}
+.namebox{display:inline-flex;gap:10px;align-items:center;margin-bottom:22px;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;padding:6px 8px 6px 18px}
+.namebox input{background:transparent;border:0;color:#fff;font:inherit;width:200px;outline:none}
+.namebox input::placeholder{color:#ffffff99}
+.how{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px;font-size:.85rem;color:#ffffffb8}
+.how span{border:1px solid #ffffff33;border-radius:999px;padding:6px 14px;background:#ffffff0d}
+
+/* ---------- hub ---------- */
+#hub{background:radial-gradient(circle at 20% 0,#0a4a8f55,transparent 50%),radial-gradient(circle at 90% 60%,#b83a2640,transparent 45%),var(--night);color:#fff;padding:110px 20px 100px;position:relative;overflow:hidden}
+#hub:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff40 1px,transparent 1.2px);background-size:46px 46px;opacity:.18;mask-image:linear-gradient(#000,transparent 85%)}
+.hub-head{position:relative;text-align:center;max-width:720px;margin:0 auto 60px}
+.hub-head h2{font-family:var(--display);font-size:clamp(2.4rem,7vw,4.4rem);text-transform:uppercase;line-height:1}
+.hub-head p{color:#ffffffb8;margin-top:10px}
+.road{position:relative;max-width:980px;margin:0 auto;display:grid;gap:34px}
+.road:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:3px dashed #ef9b0c66;transform:translateX(-50%)}
+.stop{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.stop .node{position:absolute;left:50%;top:50%;width:46px;height:46px;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;background:var(--night);border:3px solid var(--gold);font-family:var(--display);font-weight:700;font-size:1.3rem;color:var(--gold);z-index:2;transition:.4s var(--ease)}
+.stop.done .node{background:var(--gold);color:var(--night);box-shadow:0 0 0 6px #ef9b0c33,0 0 26px var(--gold)}
+.stop .card{grid-column:1;margin-right:48px;text-align:right}
+.stop:nth-child(even) .card{grid-column:2;margin-right:0;margin-left:48px;text-align:left}
+.card{position:relative;display:block;color:inherit;text-decoration:none;text-align:left;border-radius:18px;overflow:hidden;background:var(--navy);border:1px solid #ffffff22;box-shadow:0 10px 40px #0007;transition:transform .5s var(--ease),border-color .3s;cursor:pointer;isolation:isolate}
+.card .pic{height:170px;background-size:cover;background-position:center 25%;filter:saturate(.85);transition:transform .8s var(--ease),filter .4s}
+.card:hover{transform:translateY(-8px) rotate(-.4deg);border-color:var(--gold)}
+.card:hover .pic{transform:scale(1.08);filter:saturate(1.1)}
+.card .txt{padding:16px 20px 20px;position:relative;background:linear-gradient(#042b58,#031f40)}
+.card small{font-family:var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-size:.9rem}
+.card h3{font-family:var(--display);font-size:1.9rem;line-height:1.05;text-transform:uppercase;margin:2px 0 6px}
+.card p{font-size:.9rem;color:#ffffffc4}
+.card .tag{position:absolute;right:12px;top:12px;background:var(--gold);color:var(--night);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;display:none}
+.stop.done .card .tag{display:block}
+.finish{position:relative;text-align:center;margin-top:60px;max-width:640px;margin-inline:auto}
+.finish p{color:#ffffffb8;margin-bottom:16px}
+@media(max-width:760px){
+  .road:before{left:22px}.stop{grid-template-columns:1fr;padding-left:56px}
+  .stop .node{left:22px;top:30px;transform:translate(-50%,0)}
+  .stop .card,.stop:nth-child(even) .card{grid-column:1;margin:0;text-align:left}
+}
+
+/* ---------- chapter ---------- */
+.hero{position:relative;color:#fff;min-height:68vh;display:flex;align-items:flex-end;padding:120px 24px 54px;background:var(--night);overflow:hidden}
+.hero .bg{position:absolute;inset:-6% 0;background-size:cover;background-position:center 30%;filter:brightness(.52) saturate(.9);will-change:transform}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#021a3600 20%,#021a36f0)}
+.hero .in{position:relative;z-index:2;max-width:1000px;margin:0 auto;width:100%}
+.hero .num{font-family:var(--display);color:var(--gold);letter-spacing:.3em;text-transform:uppercase}
+.hero h1{font-family:var(--display);text-transform:uppercase;font-size:clamp(2.8rem,9vw,6.4rem);line-height:.92;margin:.1em 0 .2em;text-shadow:0 6px 30px #0009}
+.hero p{max-width:640px;font-size:1.1rem;color:#ffffffdb}
+.hero .credit{position:absolute;right:14px;bottom:8px;font-size:.68rem;color:#ffffff99;z-index:2;text-align:right;max-width:60%}
+.page{max-width:980px;margin:0 auto;padding:60px 22px 40px}
+.page.wide{max-width:1180px}
+.block{margin:0 0 64px}
+.block>h2{font-family:var(--display);font-size:clamp(1.8rem,4.4vw,2.8rem);text-transform:uppercase;line-height:1;margin-bottom:6px;display:flex;align-items:center;gap:14px}
+.block>h2:after{content:"";height:3px;flex:1;background:linear-gradient(90deg,var(--gold),transparent);border-radius:3px}
+.block>.sub{color:var(--muted);margin-bottom:22px;max-width:680px}
+.block p{max-width:70ch;margin-bottom:1em}
+.lead{font-family:var(--serif);font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.35;max-width:36em}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 30px #042b5812}
+.panel h3{font-family:var(--display);font-size:1.5rem;text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+.fig{position:relative;border-radius:16px;overflow:hidden;background:var(--abyss);box-shadow:0 14px 40px #042b5833}
+.fig img{width:100%}
+.fig figcaption{font-size:.74rem;color:var(--muted);padding:8px 12px;background:var(--surface)}
+.pill{display:inline-block;font-family:var(--display);letter-spacing:.15em;text-transform:uppercase;font-size:.85rem;background:var(--navy);color:var(--gold);padding:3px 12px;border-radius:999px;margin-bottom:8px}
+.chapter-end{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;padding:30px 0 70px}
+
+/* glossary */
+.gl{border-bottom:2px dotted var(--brick);color:inherit;cursor:help;position:relative;background:linear-gradient(transparent 70%,#ef9b0c33 0);white-space:nowrap}
+.gl:hover,.gl:focus,.gl.open{background:#ef9b0c55}
+.tip{position:fixed;z-index:80;max-width:280px;background:var(--night);color:#fff;font-size:.85rem;line-height:1.45;padding:12px 14px;border-radius:12px;box-shadow:0 14px 40px #0008;border:1px solid var(--gold);pointer-events:none;opacity:0;transform:translateY(6px);transition:.2s var(--ease)}
+.tip.on{opacity:1;transform:none}
+.tip b{font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);display:block;font-size:.95rem}
+
+/* reading */
+.reading{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #042b5812}
+.reading>.head{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:18px 22px;background:var(--navy);color:#fff}
+.reading .head:before{content:"READ";font-family:var(--display);letter-spacing:.18em;font-size:.85rem;background:var(--gold);color:var(--night);border-radius:999px;padding:2px 12px;font-weight:700}
+.reading .head b{font-family:var(--display);font-size:1.35rem;letter-spacing:.04em;text-transform:uppercase;flex:1}
+.reading .head span{font-size:.78rem;color:#ffffffb0}
+.reading .txt{padding:8px 26px 26px;font-size:var(--rs,1.06rem);line-height:1.75}
+.reading .txt p{margin:1em 0;max-width:68ch}
+.reading .txt p:first-child:first-letter{font-family:var(--display);float:left;font-size:4.2em;line-height:.8;padding:.08em .1em 0 0;color:var(--brick);font-weight:700}
+.reading .txt ol{margin:1em 0 1em 1.4em;max-width:62ch}.reading .txt li{margin:.4em 0;padding-left:.3em}
+.reading .tools{display:flex;gap:8px;justify-content:flex-end;padding:10px 22px 0}
+.reading .tools button{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:700;font-size:.85rem;background:#fff}
+.reading .tools button:hover{background:var(--gold)}
+
+/* question cards */
+.qcard{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--brick);border-radius:14px;padding:18px 20px;margin:16px 0;transition:border-color .4s,box-shadow .4s}
+.qcard:focus-within{border-color:var(--gold);border-left-color:var(--brick);box-shadow:0 0 0 4px #ef9b0c33}
+.qcard.has{border-left-color:#2a8a4a}
+.qcard .ql{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--brick);font-size:.9rem}
+.qcard.has .ql{color:#2a8a4a}
+.qcard .qt{font-weight:600;margin:2px 0 10px}
+.qcard textarea{width:100%;min-height:84px;resize:vertical;font:inherit;font-size:.98rem;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.qcard textarea:focus{outline:none;border-color:var(--gold)}
+.saved{font-size:.72rem;color:var(--muted);height:1em;margin-top:4px;transition:opacity .4s}
+.qhead{display:flex;align-items:center;gap:12px;margin:34px 0 4px}
+.qhead h3{font-family:var(--display);font-size:1.6rem;text-transform:uppercase}
+.qhead .bubble{background:var(--brick);color:#fff;border-radius:999px;font-size:.78rem;font-weight:700;padding:3px 12px;letter-spacing:.06em}
+.meter{height:8px;background:var(--abyss);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brick),var(--gold));transition:width .8s var(--ease)}
+
+/* audio / speech */
+.stage{background:radial-gradient(ellipse at top,#0b4a8f,transparent 60%),var(--night);color:#fff;border-radius:24px;overflow:hidden;box-shadow:0 24px 70px #021a3699}
+.player{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid #ffffff22;background:#00000026}
+.play{width:62px;height:62px;border-radius:50%;background:var(--gold);color:var(--night);display:grid;place-items:center;flex:none;transition:transform .3s var(--ease),box-shadow .3s;box-shadow:0 0 0 0 #ef9b0c80;animation:none}
+.play:hover{transform:scale(1.08)}
+.playing .play{animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 16px #ef9b0c00}100%{box-shadow:0 0 0 0 #ef9b0c00}}
+.play svg{width:26px;height:26px;fill:currentColor}
+.scrub{flex:1;min-width:200px}
+.track{position:relative;height:36px;cursor:pointer;touch-action:none}
+.track .rail{position:absolute;left:0;right:0;top:15px;height:6px;border-radius:6px;background:#ffffff2e;overflow:hidden}
+.track .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--brick),var(--gold))}
+.track .tick{position:absolute;top:11px;width:2px;height:14px;background:#ffffff55}
+.track .knob{position:absolute;top:9px;width:18px;height:18px;border-radius:50%;background:#fff;margin-left:-9px;box-shadow:0 0 12px var(--gold)}
+.times{display:flex;justify-content:space-between;font-size:.75rem;color:#ffffffa8;font-variant-numeric:tabular-nums}
+.ctl{display:flex;gap:8px;align-items:center;font-size:.78rem}
+.ctl button{border:1px solid #ffffff55;border-radius:999px;padding:5px 12px;font-weight:700;color:#fff}
+.ctl button.on,.ctl button:hover{background:var(--gold);color:var(--night);border-color:var(--gold)}
+.speech{max-height:min(64vh,560px);overflow-y:auto;padding:28px clamp(18px,4vw,48px) 40px;font-family:var(--serif);font-size:clamp(1.3rem,2.7vw,1.85rem);line-height:1.5;scroll-behavior:smooth;position:relative}
+.speech p{margin-bottom:1.1em}
+.speech .s{cursor:pointer;color:#ffffff66;transition:color .5s,text-shadow .5s;border-radius:6px}
+.speech .s:hover{color:#ffffffb3}
+.speech .s.past{color:#ffffffa6}
+.speech .s.now{color:#fff;text-shadow:0 0 22px #ef9b0c66}
+.speech .w{transition:color .15s}
+.speech .s.now .w.dn{color:#fff}.speech .s.now .w{color:#ffffff80}
+.speech .s.now .w.cur{color:var(--gold);text-shadow:0 0 16px var(--gold)}
+.speech .s.big.now{font-size:1.25em}
+.speech .gl{border-bottom-color:var(--gold);color:inherit;background:none}
+.speech::-webkit-scrollbar{width:8px}.speech::-webkit-scrollbar-thumb{background:#ffffff40;border-radius:8px}
+.vocabrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{border:1.5px solid var(--navy);border-radius:999px;padding:6px 16px;font-weight:700;font-size:.85rem;background:#fff;transition:.3s var(--ease)}
+.chip:hover,.chip.on{background:var(--navy);color:#fff;transform:translateY(-2px)}
+
+/* flip cards / weapons */
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.flip{perspective:1200px;height:380px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 34px #042b5822}
+.flip .f{background:var(--card);display:flex;flex-direction:column}
+.flip .f .im{flex:1;display:grid;place-items:center;background:radial-gradient(circle,#fff,var(--abyss));padding:14px}
+.flip .f .im img{max-height:200px;object-fit:contain;filter:drop-shadow(0 12px 14px #0004);transition:transform .6s var(--ease)}
+.flip:hover .im img{transform:rotate(-3deg) scale(1.06)}
+.flip .f h3{padding:14px 18px;font-family:var(--display);font-size:1.7rem;text-transform:uppercase;background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center}
+.flip .f h3 span{font-size:.7rem;letter-spacing:.14em;color:var(--gold)}
+.flip .b{transform:rotateY(180deg);background:var(--navy);color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.flip .b h3{font-family:var(--display);color:var(--gold);font-size:1.6rem;text-transform:uppercase}
+.flip .b li{margin:6px 0 6px 18px}
+
+/* musket game */
+.game{background:var(--night);color:#fff;border-radius:24px;padding:clamp(18px,3vw,34px);position:relative;overflow:hidden}
+.game:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 0,#b83a2644,transparent 50%)}
+.game>*{position:relative}
+.game h3{font-family:var(--display);font-size:1.9rem;text-transform:uppercase}
+.game .stats{display:flex;gap:22px;flex-wrap:wrap;margin:10px 0 18px;font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.game .stats b{font-size:1.7rem;color:#fff;margin-left:6px;font-variant-numeric:tabular-nums}
+.gcols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.gcols{grid-template-columns:1fr}}
+.gcols h4{font-family:var(--display);letter-spacing:.12em;text-transform:uppercase;color:#ffffffb0;margin-bottom:8px}
+.bank,.seq{display:flex;flex-direction:column;gap:8px;min-height:60px}
+.step{display:flex;align-items:center;gap:12px;text-align:left;background:#ffffff12;border:1.5px solid #ffffff30;border-radius:12px;padding:10px 14px;transition:.3s var(--ease);font-size:.92rem}
+.bank .step:hover{background:#ef9b0c33;border-color:var(--gold);transform:translateX(4px)}
+.step.bad{animation:shake .45s;border-color:var(--brick);background:#b83a2655}
+.step .n{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--night);display:grid;place-items:center;font-weight:700;flex:none;font-size:.8rem}
+.seq .step{background:#2a8a4a33;border-color:#4ac27a;animation:pop .5s var(--ease)}
+.seq .slot{border:1.5px dashed #ffffff35;border-radius:12px;padding:10px 14px;color:#ffffff55;font-size:.85rem;display:flex;gap:12px;align-items:center}
+.seq .slot span{width:28px;height:28px;border-radius:50%;border:1.5px dashed #ffffff40;display:grid;place-items:center;font-size:.8rem}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.result{margin-top:18px;padding:18px;border-radius:14px;background:#ef9b0c1f;border:1px solid var(--gold);display:none}
+.result.on{display:block;animation:pop .6s var(--ease)}
+.fire{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px}
+.flash{position:relative;width:120px;height:60px}
+.flash i{position:absolute;left:0;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;opacity:0}
+.flash.go i{animation:smoke 2.4s ease-out forwards}
+.flash.go i:nth-child(1){background:#ffe39a;box-shadow:0 0 30px 14px #ef9b0c;animation:muz .35s ease-out forwards}
+.flash.go i:nth-child(2){animation-delay:.1s}.flash.go i:nth-child(3){animation-delay:.25s}.flash.go i:nth-child(4){animation-delay:.4s}
+@keyframes muz{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(3.4)}}
+@keyframes smoke{0%{opacity:.85;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(100px,-26px) scale(5);background:#cfd5db}}
+.sim{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:center}
+@media(max-width:760px){.sim{grid-template-columns:1fr}}
+.sim canvas{width:100%;height:auto;border-radius:14px;background:linear-gradient(#cfe0ee,#e8dcc1 62%,#b9a67c 62%);border:1px solid var(--line)}
+.sim input[type=range]{width:100%;accent-color:var(--brick)}
+.sim .btns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.sim .readout{font-family:var(--display);font-size:1.5rem;text-transform:uppercase;letter-spacing:.05em}
+.sim .note{font-size:.76rem;color:var(--muted)}
+
+/* bars */
+.bars{display:grid;gap:16px}
+.bar2 label{display:flex;justify-content:space-between;font-weight:600;font-size:.9rem;margin-bottom:4px}
+.bar2 .tr{height:26px;background:var(--abyss);border-radius:8px;overflow:hidden}
+.bar2 .tr i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--navy),var(--navy-2));transition:width 1.6s var(--ease)}
+.bar2.b i{background:linear-gradient(90deg,var(--brick),var(--gold))}
+.in .bar2 .tr i{width:var(--w)}
+
+/* king / parliament */
+.gov{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch}
+@media(max-width:820px){.gov{grid-template-columns:1fr}.gov .link{transform:rotate(90deg);margin:auto}}
+.gov .link{display:grid;place-items:center;text-align:center;font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--brick);font-size:1rem}
+.gov .link svg{width:70px;height:30px;stroke:var(--brick);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 6px}
+.gov .panel{padding:0;overflow:hidden}
+.gov .panel .im{height:230px;background-size:cover;background-position:center 20%}
+.gov .panel .tx{padding:20px 24px}
+.gov ul{margin:8px 0 0 18px}.gov li{margin:6px 0}
+
+.quotes{position:relative;background:var(--night);color:#fff;border-radius:22px;padding:34px clamp(20px,5vw,56px) 24px;overflow:hidden}
+.quotes:before{content:"“";position:absolute;left:18px;top:-30px;font-family:var(--serif);font-size:15rem;color:#ef9b0c33;line-height:1}
+.quotes .qq{position:relative;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.quotes blockquote{font-family:var(--serif);font-size:clamp(1.3rem,3vw,2rem);line-height:1.4;animation:pop .7s var(--ease) both}
+.quotes cite{display:block;margin-top:12px;font-style:normal;font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.qnav{display:flex;align-items:center;gap:12px;margin-top:14px}
+.qnav button{width:42px;height:42px;border-radius:50%;border:1.5px solid #ffffff66;color:#fff;font-size:1.2rem}
+.qnav button:hover{background:var(--gold);color:var(--night)}
+.qnav .d{display:flex;gap:6px;flex:1;justify-content:center}
+.qnav .d i{width:9px;height:9px;border-radius:50%;background:#ffffff44;cursor:pointer}.qnav .d i.on{background:var(--gold)}
+.chart2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.chart2{grid-template-columns:1fr}}
+.chart2 .qcard{margin:0}
+
+/* route map */
+.route{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.route{grid-template-columns:1fr}}
+.map{background:radial-gradient(circle at 50% 40%,#f2e6c9,#e2cfa3);border:1px solid var(--line);border-radius:20px;padding:10px;position:relative;box-shadow:inset 0 0 60px #8a6f5233,0 10px 34px #042b5820}
+.map svg{width:100%;height:auto;display:block}
+.map .ocean{fill:#9fc3d8}
+.map text{font-family:var(--display);font-weight:700;letter-spacing:.1em;text-transform:uppercase;fill:var(--navy);font-size:19px;paint-order:stroke;stroke:#f5ecd6;stroke-width:5px}
+.map .path{fill:none;stroke-width:5;stroke-linecap:round}
+.map .go{stroke:var(--navy)}.map .back{stroke:var(--brick);stroke-dasharray:2 11}
+.map .pt{fill:var(--cream);stroke:var(--navy);stroke-width:4;transition:.5s var(--ease)}
+.map .pt.on{fill:var(--gold);r:14}
+.map .pulse{fill:none;stroke:var(--brick);stroke-width:3;opacity:0}
+.map .pulse.on{animation:ring 1.6s infinite}
+@keyframes ring{0%{r:10;opacity:.9}100%{r:42;opacity:0}}
+.steps{display:grid;gap:10px}
+.steps button{text-align:left;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;transition:.4s var(--ease)}
+.steps button .t{font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--brick);font-size:.9rem;display:block}
+.steps button b{display:block;line-height:1.25}
+.steps button p{display:none;margin:.5em 0 0;font-size:.92rem}
+.steps button.on{background:var(--navy);color:#fff;border-color:var(--gold);transform:translateX(6px)}
+.steps button.on .t{color:var(--gold)}.steps button.on p{display:block;animation:pop .5s var(--ease)}
+.steps .n{width:30px;height:30px;border-radius:50%;background:var(--abyss);display:grid;place-items:center;font-weight:700;flex:none;color:var(--navy)}
+.steps .on .n{background:var(--gold)}
+.tally{display:none;margin-top:20px}.tally.on{display:block}
+.tally .row{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:12px;margin:8px 0}
+.tally .seg{display:flex;height:30px;border-radius:8px;overflow:hidden;background:var(--abyss)}
+.tally .seg i{display:grid;place-items:center;color:#fff;font-size:.72rem;font-weight:700;width:0;transition:width 1.4s var(--ease)}
+.tally.on .seg i{width:var(--w)}
+.tally .k{background:#7a1c10}.tally .wd{background:var(--brick)}.tally .ms{background:var(--gold);color:var(--night)!important}
+.tally .col .k{background:#0a2f5e}.tally .col .wd{background:#2a64a8}.tally .col .ms{background:#8fb6e2;color:var(--night)!important}
+.legend{font-size:.76rem;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+
+/* timeline */
+.tl{position:relative}
+.tl .scroller{display:flex;gap:0;overflow-x:auto;padding:30px 4px 10px;scroll-snap-type:x proximity}
+.tl .scroller::-webkit-scrollbar{height:8px}.tl .scroller::-webkit-scrollbar-thumb{background:var(--gold);border-radius:8px}
+.tl .ev{flex:0 0 150px;scroll-snap-align:center;position:relative;text-align:center;padding-top:34px}
+.tl .ev:before{content:"";position:absolute;left:0;right:0;top:11px;height:4px;background:var(--navy)}
+.tl .ev:first-child:before{left:50%}.tl .ev:last-child:before{right:50%}
+.tl .ev .dot{position:absolute;left:50%;top:0;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--cream);border:4px solid var(--navy);transition:.4s var(--ease);z-index:2}
+.tl .ev.on .dot{background:var(--gold);border-color:var(--brick);transform:scale(1.4);box-shadow:0 0 0 6px #ef9b0c44}
+.tl .ev button{display:block;width:100%;padding:4px 6px;border-radius:10px}
+.tl .ev button:hover{background:var(--abyss)}
+.tl .yr{font-family:var(--display);font-size:1.7rem;font-weight:700;color:var(--brick);line-height:1}
+.tl .nm{font-size:.82rem;font-weight:600;line-height:1.25;margin-top:2px}
+.tl .detail{background:var(--navy);color:#fff;border-radius:18px;padding:22px 26px;margin-top:14px;min-height:130px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.tl .detail .big{font-family:var(--display);font-size:clamp(2.6rem,7vw,4.6rem);color:var(--gold);line-height:.9}
+.tl .detail h4{font-family:var(--display);font-size:1.7rem;text-transform:uppercase}
+.tl .detail p{color:#ffffffd0;margin:4px 0 0;max-width:60ch}
+@media(max-width:600px){.tl .detail{grid-template-columns:1fr}}
+
+/* people & venn */
+.people{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.people{grid-template-columns:1fr}}
+.person{position:relative;border-radius:20px;overflow:hidden;color:#fff;min-height:420px;display:flex;align-items:flex-end;box-shadow:0 18px 50px #042b5840}
+.person .bg{position:absolute;inset:0;background-size:cover;background-position:center 18%;transition:transform 1.2s var(--ease)}
+.person:hover .bg{transform:scale(1.06)}
+.person:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 30%,#021a36f2)}
+.person .tx{position:relative;z-index:2;padding:24px}
+.person h3{font-family:var(--display);font-size:2.4rem;line-height:1;text-transform:uppercase}
+.person small{font-family:var(--display);color:var(--gold);letter-spacing:.2em;text-transform:uppercase}
+.venn{position:relative;height:150px;max-width:520px;margin:10px auto 0}
+.venn i{position:absolute;top:0;width:62%;height:150px;border-radius:50%;mix-blend-mode:multiply;opacity:.9}
+.venn i:first-child{left:0;background:#b83a26aa}.venn i:nth-child(2){right:0;background:#042b58aa}
+.venn span{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--display);color:#fff;letter-spacing:.1em;text-transform:uppercase;font-size:1rem;text-align:center;line-height:1.1}
+.vennq{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:6px}
+@media(max-width:760px){.vennq{grid-template-columns:1fr}}
+.vennq .qcard{margin:0;border-left-width:2px}
+.vennq .qcard:nth-child(1){border-top:8px solid var(--brick)}.vennq .qcard:nth-child(2){border-top:8px solid var(--gold)}.vennq .qcard:nth-child(3){border-top:8px solid var(--navy)}
+
+/* congress */
+.chain{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.chain i{align-self:center;font-style:normal;font-size:2rem;color:var(--gold)}
+.chain button{flex:1;min-width:160px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 18px;transition:.4s var(--ease)}
+.chain .y{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--brick);display:block}
+.chain b{font-family:var(--display);font-size:1.5rem;text-transform:uppercase;line-height:1.1}
+.chain button.on{background:var(--navy);color:#fff;border-color:var(--gold);transform:translateY(-4px)}.chain button.on .y{color:var(--gold)}
+.chaintxt{background:var(--abyss);border-radius:14px;padding:18px 22px;margin-top:14px;min-height:92px;animation:pop .5s var(--ease)}
+.colonies{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:22px 0 8px}
+.col{border:2px solid var(--navy);border-radius:12px;padding:10px 12px;text-align:center;font-weight:700;background:var(--card);transition:.35s var(--ease);font-size:.9rem}
+.col small{display:block;font-weight:600;color:var(--muted);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
+.col:hover,.col.on{background:var(--navy);color:#fff;transform:translateY(-3px)}.col:hover small,.col.on small{color:var(--gold)}
+.col.no{border-style:dashed;border-color:var(--brick);color:var(--brick);background:#b83a2610}
+.col.no.on{background:var(--brick);color:#fff}
+.note2{min-height:3em;color:var(--muted);font-size:.9rem}
+.dels{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:10px}
+.del{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px #042b5812;transition:transform .4s var(--ease)}
+.del:hover{transform:translateY(-6px)}
+.del .ph{height:150px;background-size:cover;background-position:center 20%;background-color:var(--navy)}
+.del .ph.init{display:grid;place-items:center;font-family:var(--display);font-size:3.4rem;color:var(--gold);background:linear-gradient(135deg,var(--navy),var(--navy-2))}
+.del .tx{padding:12px 16px 16px}.del small{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--brick)}
+.del h4{font-family:var(--display);font-size:1.4rem;text-transform:uppercase;line-height:1.1}.del p{font-size:.85rem;margin:4px 0 0;color:var(--muted)}
+.del.star{border-color:var(--gold);box-shadow:0 0 0 3px #ef9b0c44}
+.match{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+@media(max-width:760px){.match{grid-template-columns:1fr}}
+.mcol{display:grid;gap:12px;align-content:start}
+.mq,.mm{text-align:left;border-radius:14px;padding:16px 18px;border:2px solid var(--line);background:var(--card);transition:.35s var(--ease)}
+.mq{font-family:var(--serif);font-size:1.25rem;line-height:1.35}
+.mm{font-weight:600}
+.mq:hover,.mm:hover{border-color:var(--gold)}
+.mq.sel{background:var(--navy);color:#fff;border-color:var(--gold);transform:translateX(6px)}
+.mq.ok,.mm.ok{background:#2a8a4a1f;border-color:#2a8a4a}
+.mm.bad{animation:shake .45s;border-color:var(--brick)}
+.mq.ok:after{content:" ✓";color:#2a8a4a;font-family:var(--body);font-weight:700}
+.mdone{display:none;margin:14px 0 6px;padding:14px 18px;border-radius:12px;background:#2a8a4a1f;border:1px solid #2a8a4a;font-weight:600}.mdone.on{display:block;animation:pop .5s var(--ease)}
+/* misc */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:700px){.cmp{grid-template-columns:1fr}}
+.donebtn.done{background:#2a8a4a;color:#fff;box-shadow:none}
+footer.f{text-align:center;color:var(--muted);font-size:.78rem;padding:30px 20px 60px;max-width:760px;margin:0 auto}
+footer.f a{color:inherit}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);background:var(--night);color:#fff;padding:12px 22px;border-radius:999px;border:1px solid var(--gold);z-index:90;opacity:0;transition:.5s var(--ease);font-weight:600}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a href="#hub" id="homeBtn">← Road map</a>
+  <span class="title" id="barTitle">The Road to Revolution</span>
+  <div class="dots" id="dots" aria-label="Chapters finished"></div>
+  <button id="printBtn" class="hide-s" title="Download my answers as a PDF">Download PDF</button>
+</header>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast"></div>
+
+<!-- ============ COVER ============ -->
+<section class="view" id="cover" data-title="The Road to Revolution">
+  <div class="bg" id="coverBg"></div>
+  <div class="in">
+    <div class="kicker">US History · A guided lesson</div>
+    <h1>End of the Road<em>the beginning of the American Revolutionary War</em></h1>
+    <p class="lede">By 1775, years of arguments, taxes and protests had run out of road. Follow the path that led ordinary people to pick up their muskets, read the evidence, and decide for yourself how it happened.</p>
+    <div class="namebox"><input id="nameIn" type="text" placeholder="Type your name" aria-label="Your name" autocomplete="off"><button class="btn small" id="startBtn">Begin ▸</button></div>
+    <div class="how"><span>7 stops on the road</span><span>Do them in any order</span><span>Tap dotted words for definitions</span><span>Answers save on this device</span></div>
+  </div>
+</section>
+
+<!-- ============ HUB ============ -->
+<section class="view" id="hub" data-title="The Road to Revolution">
+  <div class="hub-head">
+    <div class="kicker">Your road map</div>
+    <h2>Choose a stop</h2>
+    <p>Each stop has a reading and questions. Finish them all and the road lights up. Your answers are saved in this browser, and you can download them as a PDF at the end.</p>
+  </div>
+  <div class="road" id="road"></div>
+  <div class="finish">
+    <div class="meter" style="background:#ffffff22"><i id="hubMeter"></i></div>
+    <p id="hubCount"></p>
+    <button class="btn" id="printBtn2">Download my answers (PDF)</button>
+  </div>
+</section>
+
+<!-- ============ 1 HENRY ============ -->
+<section class="view chapter" id="henry" data-title="Patrick Henry">
+  <div class="hero"><div class="bg" style="background-image:url(../../assets/road-to-revolution/hero-henry-lithograph.webp)"></div><div class="in"><div class="num">Stop 1</div><h1>Liberty<br>or Death</h1><p>Few people are comfortable being called a radical. Patrick Henry was one of the few who was.</p></div><div class="credit">“Give Me Liberty or Give Me Death!” 19th-century lithograph, Currier &amp; Ives (public domain)</div></div>
+  <div class="page">
+    <div class="block reveal">
+      <p class="lead">Both the colonists and the British thought Henry was a <span class="gl" data-t="radical">radical</span>, which made him one of the most loved and most hated men in colonial America.</p>
+      <div class="grid2" style="align-items:center;margin-top:26px">
+        <div><p>Henry had a reputation as a passionate, fiery speaker that was even bigger than the famous Samuel Adams's. His speeches against the many tax acts, and above all his "Give me liberty, or give me death!" speech, thrilled and enraged people across the world.</p><p>In March 1775 he stood in front of Virginia's leaders and argued that war could not be avoided. Press play, listen to the real recording, and read along as each line lights up. Tap any line to jump to it.</p></div>
+        <figure class="fig"><img src="../../assets/road-to-revolution/henry-portrait.webp" alt="Portrait of Patrick Henry" loading="lazy"><figcaption>Patrick Henry, 19th-century portrait (public domain)</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h2>Listen &amp; read along</h2>
+      <div class="stage" id="stage">
+        <div class="player">
+          <button class="play" id="play" aria-label="Play speech"><svg viewBox="0 0 24 24" id="playIco"><path d="M7 4v16l13-8z"/></svg></button>
+          <div class="scrub">
+            <div class="track" id="track" role="slider" aria-label="Speech position" tabindex="0"><div class="rail"><div class="fill" id="fill"></div></div><div class="knob" id="knob"></div></div>
+            <div class="times"><span id="tNow">0:00</span><span id="tAll">2:31</span></div>
+          </div>
+          <div class="ctl"><button data-rate="0.75">0.75×</button><button data-rate="1" class="on">1×</button><button id="followBtn" class="on" title="Auto-scroll with the speech">Follow</button></div>
+        </div>
+        <div class="speech" id="speech" aria-live="off"></div>
+        <audio id="aud" preload="metadata" src="../../assets/road-to-revolution/patrick-henry-speech.mp3"></audio>
+      </div>
+      <p style="font-size:.8rem;color:var(--muted);margin-top:10px">The highlighting was matched to the recording by computer, so it may drift a little on a few lines. Recording: Patrick Henry's speech to the Virginia Convention, March 23, 1775 (read aloud).</p>
+      <div class="vocabrow"><span style="font-weight:700;align-self:center">Words to know:</span>
+        <button class="chip" data-g="adversary">adversary</button><button class="chip" data-g="irresolution">irresolution</button><button class="chip" data-g="vain">vain</button><button class="chip" data-g="extenuate">extenuate</button></div>
+    </div>
+
+    <div class="block reveal">
+      <h2>Your turn</h2>
+      <div class="qcard" data-id="h1" data-label="Question 1"><span class="qt">Explain why Patrick Henry would be seen as a radical. Support your answer with a quote from the speech.</span></div>
+    </div>
+    <div class="chapter-end"><button class="btn donebtn" data-done="henry">Mark this stop done ✓</button><a class="btn ghost" href="#hub" style="color:var(--navy)">Back to the road</a></div>
+  </div>
+</section>
+
+<!-- ============ 2 MINUTEMEN & WEAPONS ============ -->
+<section class="view chapter" id="arms" data-title="Minutemen &amp; Weapons">
+  <div class="hero"><div class="bg" style="background-image:url(../../assets/road-to-revolution/bunker-hill-pyle-advance.webp)"></div><div class="in"><div class="num">Stop 2</div><h1>Minutemen<br>&amp; Muskets</h1><p>Who were the colonists who would fight, and what were they fighting with?</p></div><div class="credit">Illustration of the Battle of Bunker Hill, Howard Pyle, 1897 (public domain)</div></div>
+  <div class="page wide">
+    <div class="block reveal">
+      <h2>The Minutemen</h2>
+      <p class="sub">Though separate, minutemen were part of the <span class="gl" data-t="militia">militia</span>.</p>
+      <div class="grid2">
+        <div class="panel"><span class="pill">How they worked</span>
+          <ul style="margin:6px 0 0 18px"><li>Officers were chosen by <b>popular vote</b>.</li><li>Every minuteman had to <b>sign a pledge</b> when joining.</li><li>Because officers were elected, decisions were often made by <b>agreement</b>, not by orders that had to be obeyed.</li></ul></div>
+        <div class="panel"><span class="pill">How often they trained</span>
+          <div class="bars" id="trainBars">
+            <div class="bar2"><label><span>In peacetime</span><span>2 to 4 times a <u>year</u></span></label><div class="tr"><i style="--w:6%"></i></div></div>
+            <div class="bar2 b"><label><span>As war got closer</span><span>3 to 4 times a <u>week</u></span></label><div class="tr"><i style="--w:92%"></i></div></div>
+          </div><p class="note" style="font-size:.75rem;color:var(--muted);margin:10px 0 0">Bar lengths compare roughly how much more often they drilled.</p></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h2>Colonial weapons</h2>
+      <p class="sub">Tap a card to flip it over.</p>
+      <div class="cards3">
+        <div class="flip" tabindex="0" role="button" aria-label="Flip musket card"><div class="in"><div class="f"><div class="im"><img src="../../assets/road-to-revolution/musket.webp" alt="A flintlock musket"></div><h3>The Musket <span>Brown Bess · 1722</span></h3></div><div class="b"><h3>Flintlock musket</h3><ul><li>The most common Revolutionary weapon.</li><li>Short range, not very accurate, used by infantry.</li><li>Usually fitted with <span class="gl" data-t="bayonets" style="color:#fff">bayonets</span>.</li><li>A trained soldier fired only <b>3 to 4 times a minute</b>.</li></ul></div></div></div>
+        <div class="flip" tabindex="0" role="button" aria-label="Flip sabre card"><div class="in"><div class="f"><div class="im"><img src="../../assets/road-to-revolution/sabre.webp" alt="A curved cavalry sabre"></div><h3>The Sabre <span>Cavalry sword</span></h3></div><div class="b"><h3>Sabre</h3><ul><li>A heavy cavalry sword with a curved blade and a single cutting edge.</li><li>Officers also carried smaller sabres that were light, straight and slender.</li><li>Officers often used them to direct their troops.</li></ul></div></div></div>
+        <div class="flip" tabindex="0" role="button" aria-label="Flip bayonet card"><div class="in"><div class="f"><div class="im"><img src="../../assets/road-to-revolution/bayonets.webp" alt="Three socket bayonets"></div><h3>The Bayonet <span>Fixed to the barrel</span></h3></div><div class="b"><h3>Bayonet</h3><ul><li>A long blade fixed to the end of the musket's barrel.</li><li>It turned the gun into a spear.</li><li>Because muskets were so slow to reload, fights were often finished up close with the bayonet.</li></ul></div></div></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h2>Read: How the Brown Bess worked</h2>
+      <div class="reading" data-r="r1" data-title="The Brown Bess Musket" data-min="3"></div>
+      <div class="qhead"><h3>Questions</h3><span class="bubble">3</span></div>
+      <div class="qcard" data-id="m1" data-label="Question 1"><span class="qt">How many times a minute could a trained, experienced soldier fire a musket?</span></div>
+      <div class="qcard" data-id="m2" data-label="Question 2"><span class="qt">Why did armies fire in volleys at close range instead of aiming at single targets far away?</span></div>
+      <div class="qcard" data-id="m3" data-label="Question 3"><span class="qt">Why was the bayonet an important part of the musket?</span></div>
+    </div>
+
+    <div class="block reveal">
+      <h2>Try it: load a musket</h2>
+      <p class="sub">Put the ten steps in the right order, as fast as you can. A mistake adds a penalty second.</p>
+      <div class="game" id="game">
+        <h3>Load, aim, fire!</h3>
+        <div class="stats"><span>Time<b id="gTime">0.0</b>s</span><span>Mistakes<b id="gMiss">0</b></span><span>Loaded<b id="gDone">0</b>/10</span></div>
+        <div class="gcols"><div><h4>Tap the next step</h4><div class="bank" id="gBank"></div></div><div><h4>Your loading order</h4><div class="seq" id="gSeq"></div></div></div>
+        <div class="result" id="gRes"></div>
+        <button class="btn ghost small" id="gReset" style="margin-top:16px;color:#fff">Shuffle &amp; restart</button>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h2>Why fire together?</h2>
+      <p class="sub">The musket's barrel was smooth inside, so the ball wobbled on its way out. See what that does to your aim.</p>
+      <div class="panel sim">
+        <canvas id="sim" width="640" height="400" aria-label="Target practice simulation"></canvas>
+        <div>
+          <div class="readout" id="simRead">50 yards</div>
+          <input type="range" id="simDist" min="25" max="200" step="5" value="50" aria-label="Distance in yards">
+          <div class="btns"><button class="btn small" id="shoot1">Fire 1 musket</button><button class="btn small ghost" id="shootV" style="color:var(--navy)">Fire a volley of 50</button><button class="btn small ghost" id="shootC" style="color:var(--navy)">Clear</button></div>
+          <div>Hits on the man-sized target: <b id="simHits">0</b> of <b id="simShots">0</b> shots</div>
+          <p class="note" style="margin-top:8px">An illustration, not real data. A man-sized target could be hit at about 80 to 100 yards, and armies often fired from around 50 yards.</p>
+        </div>
+      </div>
+    </div>
+    <div class="chapter-end"><button class="btn donebtn" data-done="arms">Mark this stop done ✓</button><a class="btn ghost" href="#hub" style="color:var(--navy)">Back to the road</a></div>
+  </div>
+</section>
+
+<!-- ============ 3 CONGRESS ============ -->
+<section class="view chapter" id="congress" data-title="First Continental Congress">
+  <div class="hero"><div class="bg" style="background-image:url(../../assets/road-to-revolution/philadelphia-1777.webp);background-position:center 85%"></div><div class="in"><div class="num">Stop 3</div><h1>The First<br>Continental<br>Congress</h1><p>The colonies stop arguing alone and start speaking together.</p></div><div class="credit">Plan of Philadelphia, 1777 (public domain)</div></div>
+  <div class="page wide">
+    <div class="block reveal">
+      <h2>Why they met</h2>
+      <p class="sub">Tap each step to see how one event pushed the next.</p>
+      <div class="chain" id="chain">
+        <button class="on" data-c="0"><span class="y">Dec 1773</span><b>Boston Tea Party</b></button><i>›</i>
+        <button data-c="1"><span class="y">1774</span><b>Intolerable Acts</b></button><i>›</i>
+        <button data-c="2"><span class="y">Fall 1774</span><b>Congress meets</b></button>
+      </div>
+      <div class="chaintxt" id="chaintxt"></div>
+    </div>
+
+    <div class="block reveal">
+      <h2>Who showed up</h2>
+      <p class="lead" style="font-size:clamp(1.2rem,2.4vw,1.5rem)">In Philadelphia, at Carpenters' Hall, the first session of the Continental Congress convened with <b>56 delegates</b> from <b>every colony except Georgia</b>.</p>
+      <div class="colonies" id="colonies" aria-label="The thirteen colonies"></div>
+      <p class="note2" id="colNote">Tap a colony.</p>
+      <div class="dels">
+        <div class="del"><div class="ph" style="background-image:url(../../assets/road-to-revolution/henry-portrait.webp)"></div><div class="tx"><small>Virginia</small><h4>Patrick Henry</h4><p>The fiery speaker from Stop 1.</p></div></div>
+        <div class="del"><div class="ph" style="background-image:url(../../assets/road-to-revolution/washington-peale.webp)"></div><div class="tx"><small>Virginia</small><h4>George Washington</h4><p>Future general of the colonial army.</p></div></div>
+        <div class="del"><div class="ph init">JA</div><div class="tx"><small>Massachusetts</small><h4>John Adams</h4><p>One of the delegates who met in Philadelphia.</p></div></div>
+        <div class="del"><div class="ph init">JJ</div><div class="tx"><small>New York</small><h4>John Jay</h4><p>One of the delegates who met in Philadelphia.</p></div></div>
+        <div class="del star"><div class="ph init">PR</div><div class="tx"><small>Virginia · President</small><h4>Peyton Randolph</h4><p>Elected the first president of Congress.</p></div></div>
+      </div>
+      <div class="panel" style="margin-top:20px"><h3>What they did</h3><p style="margin:0">They drafted a declaration of rights and <span class="gl" data-t="grievances">grievances</span> (complaints) and sent it to King George III.</p></div>
+    </div>
+
+    <div class="block reveal">
+      <h2>Decode the Resolves</h2>
+      <p class="sub">Read these excerpts from the Declaration and Resolves of the First Continental Congress. Tap a quote, then tap the plain-English meaning that matches it.</p>
+      <div class="match" id="match">
+        <div class="mcol" id="mQuotes"></div>
+        <div class="mcol" id="mMeans"></div>
+      </div>
+      <div class="mdone" id="mDone">All three matched. Now say it in your own words below.</div>
+      <div class="qcard" data-id="c1" data-label="Question 1" data-rows="4" data-ph="The Congress wanted the British to… because they believed…"><span class="qt">In your own words, explain what the First Continental Congress wanted from the British.</span></div>
+    </div>
+    <div class="chapter-end"><button class="btn donebtn" data-done="congress">Mark this stop done ✓</button><a class="btn ghost" href="#hub" style="color:var(--navy)">Back to the road</a></div>
+  </div>
+</section>
+
+<!-- ============ 4 KING ============ -->
+<section class="view chapter" id="king" data-title="The King &amp; Parliament">
+  <div class="hero"><div class="bg" style="background-image:url(../../assets/road-to-revolution/house-of-commons.webp)"></div><div class="in"><div class="num">Stop 4</div><h1>The King<br>&amp; Parliament</h1><p>The king who "lost America" and the group that wrote the tax laws.</p></div><div class="credit">The House of Commons, 1793–94, Karl Anton Hickel (public domain)</div></div>
+  <div class="page wide">
+    <div class="block reveal">
+      <h2>Two parts of one government</h2>
+      <p class="sub">George III was king at the time of the American Revolution, and he believed it was the colonists' duty to pay the taxes they owed.</p>
+      <div class="gov">
+        <div class="panel"><div class="im" style="background-image:url(../../assets/road-to-revolution/george3-ramsay.webp)"></div><div class="tx"><h3>King George III</h3><ul><li>Even though he was a king, he did <b>not</b> have absolute power.</li><li>Decided to send troops to the colonies when they would not pay the taxes.</li></ul></div></div>
+        <div class="link"><div><svg viewBox="0 0 70 30"><path d="M6 15h58M16 5L6 15l10 10M54 5l10 10-10 10"/></svg>Worked<br>together</div></div>
+        <div class="panel"><div class="im" style="background-image:url(../../assets/road-to-revolution/house-of-commons.webp)"></div><div class="tx"><h3>Parliament</h3><ul><li>Very similar to the Congress we have today.</li><li>Two houses: the <b>House of Commons</b> and the <b>House of Lords</b>.</li><li>The group that passed the many tax laws the colonists did not like.</li></ul></div></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h2>What do people think of the king?</h2>
+      <p class="sub">You will fill in a two-column chart comparing two views of monarchy: <b>Thomas Paine's</b> and historian <b>David McCullough's</b>. Read each one, then take notes in the chart at the bottom of this section.</p>
+      <div class="grid2" style="align-items:center">
+        <div><span class="pill">Voice 1</span><p>Thomas Paine was one of the most influential early colonists thanks to his pamphlet <i>Common Sense</i>. In it, Paine takes on many problems facing the colonies, and one of them was King George III. Notice that he writes about kings in <b>general</b>, even though his target was the British king.</p></div>
+        <figure class="fig" style="max-width:340px;margin:auto"><img src="../../assets/road-to-revolution/paine.webp" alt="Portrait of Thomas Paine" loading="lazy"><figcaption>Thomas Paine, portrait (public domain)</figcaption></figure>
+      </div>
+      <div class="quotes" id="paine" style="margin-top:26px"><div class="qq"></div><div class="qnav"><button id="pnPrev" aria-label="Previous">‹</button><div class="d" id="pnDots"></div><button id="pnNext" aria-label="Next">›</button></div></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:8px">Quotes from Thomas Paine, <i>Common Sense</i>, 1776.</p>
+    </div>
+
+    <div class="block reveal">
+      <span class="pill">Voice 2</span>
+      <h2 style="margin-top:0">McCullough on George III</h2>
+      <p class="sub">Here, McCullough writes about George III <b>specifically</b>. This is a short summary of what he says in his book <i>1776</i>. Read it, then summarize his opinion of the king in your chart.</p>
+      <div class="grid2" style="align-items:start"><div class="reading" data-r="r4" data-title="McCullough on King George III" data-min="2"></div>
+      <div><figure class="fig"><img src="../../assets/road-to-revolution/george3-ramsay.webp" alt="Portrait of King George III in coronation robes" loading="lazy"><figcaption>King George III, Allan Ramsay (public domain)</figcaption></figure></div></div>
+    </div>
+
+    <div class="block reveal">
+      <h2>Your chart</h2>
+      <p class="sub">Summarize each person's opinion of the king in its own column.</p>
+      <div class="chart2">
+        <div class="qcard" data-id="k1" data-label="Paine's view of the king" data-rows="6" data-ph="What does Paine think of kings?"></div>
+        <div class="qcard" data-id="k2" data-label="McCullough's view of the king" data-rows="6" data-ph="What does McCullough think of George III?"></div>
+      </div>
+    </div>
+    <div class="chapter-end"><button class="btn donebtn" data-done="king">Mark this stop done ✓</button><a class="btn ghost" href="#hub" style="color:var(--navy)">Back to the road</a></div>
+  </div>
+</section>
+
+<!-- ============ 5 LEXINGTON ============ -->
+<section class="view chapter" id="lex" data-title="Lexington &amp; Concord">
+  <div class="hero"><div class="bg" style="background-image:url(../../assets/road-to-revolution/bunker-hill-trumbull.webp)"></div><div class="in"><div class="num">Stop 5</div><h1>Lexington<br>&amp; Concord</h1><p>April 18–19, 1775: the first battles of the American Revolution.</p></div><div class="credit">The Death of General Warren at the Battle of Bunker Hill, John Trumbull, 1786 (public domain). Bunker Hill came two months later.</div></div>
+  <div class="page wide">
+    <div class="block reveal">
+      <p class="lead">After King George III sent troops to Boston, the soldiers learned that the colonists had hidden a stash of weapons and ammunition.</p>
+      <p style="margin-top:14px">The British general ordered his troops to take the weapons. When the troops left Boston to do it, <b>Paul Revere's ride</b> began, and because the colonists were warned ahead of time, they gathered their weapons and met the soldiers at Lexington and then Concord.</p>
+    </div>
+    <div class="block reveal">
+      <h2>Follow the march</h2>
+      <p class="sub">Tap the steps (or press ← →) and watch the route unfold.</p>
+      <div class="route">
+        <div class="map" id="map"><svg viewBox="0 0 700 460" role="img" aria-label="Simplified map of the march from Boston to Concord and back">
+          <rect class="ocean" x="470" y="0" width="230" height="460" rx="0"/>
+          <path d="M470 0C500 60 520 90 500 150C480 210 540 260 520 330C505 380 530 430 520 460H700V0Z" fill="#9fc3d8"/>
+          <path d="M0 0H470C500 60 520 90 500 150C480 210 540 260 520 330C505 380 530 430 520 460H0Z" fill="#e9dcb8"/>
+          <g fill="#b9c99b" opacity=".7"><ellipse cx="170" cy="330" rx="120" ry="60"/><ellipse cx="320" cy="90" rx="90" ry="40"/><ellipse cx="260" cy="260" rx="70" ry="40"/></g>
+          <path class="path go" id="routeGo" d="M470 270C430 240 400 215 350 190C300 165 230 150 150 150"/>
+          <path class="path back" id="routeBack" d="M150 150C230 175 300 205 350 215C400 235 440 265 470 280"/>
+          <g id="pts">
+            <circle class="pt on" cx="470" cy="270" r="11" data-p="0"/><circle class="pulse on" cx="470" cy="270" r="10" data-pulse="0"/>
+            <circle class="pt" cx="350" cy="190" r="11" data-p="1"/><circle class="pulse" cx="350" cy="190" r="10" data-pulse="1"/>
+            <circle class="pt" cx="150" cy="150" r="11" data-p="2"/><circle class="pulse" cx="150" cy="150" r="10" data-pulse="2"/>
+          </g>
+          <text x="400" y="320">Boston</text><text x="300" y="165">Lexington</text><text x="95" y="122">Concord</text>
+          <text x="545" y="60" style="fill:#fff;stroke:#2f6a8d;font-size:16px">Atlantic</text>
+          <g font-family="Barlow Condensed" font-size="15" fill="#5b6b7c"><text x="270" y="400" style="stroke:none;fill:#8a6f52;font-size:14px;letter-spacing:.2em">NOT TO SCALE · SIMPLIFIED</text></g>
+        </svg></div>
+        <div class="steps" id="lexSteps"></div>
+      </div>
+      <div class="tally" id="tally">
+        <h3 style="font-family:var(--display);text-transform:uppercase;font-size:1.5rem">The cost of the long retreat</h3>
+        <div class="row"><b>British</b><div class="seg"><i class="k" style="--w:26%">73 killed</i><i class="wd" style="--w:62%">174 wounded</i><i class="ms" style="--w:9%">26</i></div></div>
+        <div class="row col"><b>Colonists</b><div class="seg"><i class="k" style="--w:51%">49 killed</i><i class="wd" style="--w:43%">~41 wounded</i><i class="ms" style="--w:5%">5</i></div></div>
+        <div class="legend"><span>Bar lengths are scaled within each side's total. Last segment: missing.</span></div>
+      </div>
+    </div>
+    <div class="block reveal">
+      <h2>Read: The day the war began</h2>
+      <div class="reading" data-r="r2" data-title="Lexington and Concord" data-min="4"></div>
+      <div class="qhead"><h3>Questions</h3><span class="bubble">6</span></div>
+      <div class="qcard" data-id="l1" data-label="Question 1"><span class="qt">How many men did Massachusetts leaders want in their army, and about what fraction of the militia was supposed to be minutemen (ready at a minute's notice)?</span></div>
+      <div class="qcard" data-id="l2" data-label="Question 2"><span class="qt">What orders were given to the British soldiers?</span></div>
+      <div class="qcard" data-id="l3" data-label="Question 3 (inference)"><span class="qt">Making an inference from the reading, why might the colonists have been afraid to face the British at Lexington?</span></div>
+      <div class="qcard" data-id="l4" data-label="Question 4"><span class="qt">What made the colonial "army" unique?</span></div>
+      <div class="qcard" data-id="l5" data-label="Question 5"><span class="qt">Who fired the first shot at Lexington?</span></div>
+      <div class="qcard" data-id="l6" data-label="Question 6"><span class="qt">What did the colonists do after the British left Concord?</span></div>
+    </div>
+    <div class="chapter-end"><button class="btn donebtn" data-done="lex">Mark this stop done ✓</button><a class="btn ghost" href="#hub" style="color:var(--navy)">Back to the road</a></div>
+  </div>
+</section>
+
+<!-- ============ 6 SUMMARY ============ -->
+<section class="view chapter" id="sum" data-title="Summary of Events">
+  <div class="hero"><div class="bg" style="background-image:url(../../assets/road-to-revolution/boston-massacre-revere.webp);background-position:center 30%"></div><div class="in"><div class="num">Stop 6</div><h1>Summary<br>of Events</h1><p>The road to revolution is a long one. Let's walk it from the beginning.</p></div><div class="credit">The Bloody Massacre, engraving by Paul Revere, 1770 (public domain)</div></div>
+  <div class="page wide">
+    <div class="block reveal">
+      <h2>The long road, 1763–1776</h2>
+      <p class="sub">Tap an event to see what happened.</p>
+      <div class="tl" id="tl"><div class="scroller" id="tlScroll"></div><div class="detail" id="tlDetail"></div></div>
+    </div>
+    <div class="block reveal">
+      <h2>Read: Why a war started</h2>
+      <div class="grid2" style="align-items:start">
+        <div class="reading" data-r="r3" data-title="Summary of Events" data-min="3"></div>
+        <figure class="fig"><img src="../../assets/road-to-revolution/boston-massacre-revere-animated.gif" alt="Animated version of Paul Revere's engraving of the Boston Massacre" loading="lazy"><figcaption>Paul Revere's engraving spread the story of March 5, 1770, all over the colonies. Animated for this lesson (original engraving is public domain).</figcaption></figure>
+      </div>
+      <div class="qhead"><h3>Questions</h3><span class="bubble">4</span></div>
+      <div class="qcard" data-id="s1" data-label="Question 1"><span class="qt">How much did the Seven Years' War cost the British?</span></div>
+      <div class="qcard" data-id="s2" data-label="Question 2"><span class="qt">Why were the colonists really upset about the taxes?</span></div>
+      <div class="qcard" data-id="s3" data-label="Question 3"><span class="qt">What was the worst outcome of the "snowball fight"?</span></div>
+      <div class="qcard" data-id="s4" data-label="Question 4"><span class="qt">How much time passed between the beginning of the fighting and America declaring independence?</span></div>
+    </div>
+    <div class="chapter-end"><button class="btn donebtn" data-done="sum">Mark this stop done ✓</button><a class="btn ghost" href="#hub" style="color:var(--navy)">Back to the road</a></div>
+  </div>
+</section>
+
+<!-- ============ 7 WASHINGTON & HAMILTON ============ -->
+<section class="view chapter" id="wh" data-title="Washington &amp; Hamilton">
+  <div class="hero"><div class="bg" style="background-image:url(../../assets/road-to-revolution/washington-peale.webp);background-position:center 25%"></div><div class="in"><div class="num">Stop 7</div><h1>Two Young<br>Men</h1><p>Before they were famous, how did George Washington and Alexander Hamilton start out?</p></div><div class="credit">George Washington, Charles Willson Peale, 1776 (public domain)</div></div>
+  <div class="page wide">
+    <div class="block reveal">
+      <div class="people">
+        <div class="person"><div class="bg" style="background-image:url(../../assets/road-to-revolution/washington-peale.webp)"></div><div class="tx"><small>The general</small><h3>George Washington</h3><p>Might just be the most famous American of all time. He led the colonial army to free America from the British, and he was our first president.</p></div></div>
+        <div class="person"><div class="bg" style="background-image:url(../../assets/road-to-revolution/hamilton.webp)"></div><div class="tx"><small>The right-hand man</small><h3>Alexander Hamilton</h3><p>One of the most important and least learned about people in the American Revolution: Washington's right-hand man, a war hero, and a builder of America's new government. So why don't more people learn about him?</p></div></div>
+      </div>
+    </div>
+    <div class="block reveal">
+      <h2>Two early lives</h2>
+      <p class="sub">Read both stories. As you read, compare (show similarities) and contrast (show differences) between Washington's early life and Hamilton's early life in the Venn diagram below.</p>
+      <div class="grid2" style="align-items:start">
+        <div class="reading" data-r="r5" data-title="George Washington: a young man" data-min="4"></div>
+        <div class="reading" data-r="r6" data-title="Alexander Hamilton: small beginnings" data-min="5"></div>
+      </div>
+    </div>
+    <div class="block reveal">
+      <h2>Venn diagram</h2>
+      <div class="venn"><i></i><i></i><span style="left:12%">Unique to<br>Washington</span><span style="left:50%;transform:translate(-50%,-50%)">In<br>common</span><span style="right:12%">Unique to<br>Hamilton</span></div>
+      <div class="vennq">
+        <div class="qcard" data-id="v1" data-label="Unique to Washington" data-rows="7" data-ph="One idea per line"></div>
+        <div class="qcard" data-id="v2" data-label="Things they have in common" data-rows="7" data-ph="One idea per line"></div>
+        <div class="qcard" data-id="v3" data-label="Unique to Hamilton" data-rows="7" data-ph="One idea per line"></div>
+      </div>
+    </div>
+    <div class="chapter-end"><button class="btn donebtn" data-done="wh">Mark this stop done ✓</button><a class="btn ghost" href="#hub" style="color:var(--navy)">Back to the road</a></div>
+  </div>
+</section>
+
+<footer class="f" id="foot">Your answers are saved only in this browser on this device. Use <b>Download PDF</b> to turn them in. Images are public-domain artworks; the readings were written for this class. Quotes: Patrick Henry (1775), the First Continental Congress (1774), Thomas Paine (1776).</footer>
+
+<script>
+(function(){
+"use strict";
+const A="../../assets/road-to-revolution/";
+const READINGS={"r1": "<p>When the American Revolution began, the most common weapon on both sides was the flintlock musket. The British version, nicknamed the \"Brown Bess,\" was first made in 1722, and it was still the main weapon of the British infantry in 1775. It was a heavy gun, about five feet long and close to ten pounds, and it fired a lead ball about as big as a marble.</p><p>The inside of the barrel was smooth instead of grooved like a modern rifle, so the ball wobbled on its way out and did not fly straight. A soldier could hit a man-sized target at about 80 to 100 yards, which is roughly the length of a football field, but past that distance he was mostly guessing. Because of this, armies fired together in volleys at close range, often around 50 yards, so that the sheer number of balls flying at once would hit something.</p><p>Loading the musket took many steps, and a soldier had to follow them while an enemy was coming toward him. A well-trained soldier did it like this:</p><ol><li>Pull the hammer back halfway, which is called half-cock and keeps the gun from firing by accident.</li><li>Bite the end off a paper cartridge, a small paper tube that held gunpowder and a lead ball.</li><li>Open the metal cover over the small pan on the side of the gun and pour in a pinch of powder.</li><li>Snap the pan cover shut.</li><li>Stand the gun on its butt and pour the rest of the powder down the barrel.</li><li>Push the ball and the paper into the barrel.</li><li>Pull out the ramrod, a thin metal rod stored under the barrel, and ram everything down firmly.</li><li>Put the ramrod back in its place.</li><li>Lift the gun, pull the hammer all the way back, and aim.</li><li>Pull the trigger.</li></ol><p>When the trigger was pulled, a piece of flint on the hammer struck the metal pan cover and made sparks, the sparks lit the powder in the pan, and the flash traveled through a tiny hole into the barrel and set off the main charge. Sometimes the powder in the pan flashed but the gun never fired, and that is where we get the saying \"a flash in the pan.\" Each shot also made a cloud of thick white smoke, so after a few volleys it was hard to see the enemy.</p><p>Even a trained, experienced soldier could fire only three to four times a minute. Because the musket was so slow to reload, soldiers often finished a fight up close with the bayonet, a long blade fixed to the end of the barrel that turned the gun into a spear.</p>", "r2": "<p>By the spring of 1775, Massachusetts was close to war. Thousands of British soldiers were in Boston, and the colonists were hiding gunpowder, cannons, and muskets in towns outside the city. Leaders of the colony voted to raise an army of 15,000 men. The heart of that army was the militia, the volunteer force every town already had. Inside the militia were the minutemen, who trained more often than the others and promised to be ready to march at a minute's warning. About one in every three or four militiamen was supposed to be a minuteman.</p><p>This colonial \"army\" was unusual because the men were not professional soldiers. They were farmers, blacksmiths, and shopkeepers who kept their own weapons at home and elected many of their own officers.</p><p>On April 18, General Thomas Gage, the British commander in Massachusetts, decided to strike first. He ordered Lieutenant Colonel Francis Smith to march about 700 soldiers to Concord, seventeen miles away. There they were to \"seize and destroy all Artillery, Ammunition, Provisions, Tents, Small Arms, and all Military Stores whatever.\" Gage wanted the march to be quick and secret. He also told his soldiers not to rob the townspeople or damage their property, because he hoped to end the trouble without a war.</p><p>But the secret got out. Paul Revere and William Dawes rode out from Boston that night to warn the towns. As the soldiers marched, church bells and alarm guns spread the news, so militia companies were already gathering when the British arrived.</p><p>At about five in the morning on April 19, the British reached Lexington. They found about 70 militiamen lined up on the town green, led by Captain John Parker. The British had around 700 men, so the colonists were badly outnumbered. Major John Pitcairn ordered the militia to leave, and Parker told his men to go home without firing. Then a single shot rang out. No one knows who fired it, because each side blamed the other. The British soldiers answered with volleys and a bayonet charge. Eight colonists were killed and about ten were wounded, while only one British soldier was hurt.</p><p>The British marched on to Concord and searched for weapons, but the colonists had already hidden or moved much of what Gage wanted. At the North Bridge, about 400 colonists faced a small group of British soldiers. The colonists fired, killed a few of them, and forced the British back into town. By then, militia from many towns were hurrying toward Concord.</p><p>When the British started back toward Boston, the march turned into a long, painful retreat. The colonists did not stand in neat lines like British soldiers were trained to do. Instead, they hid behind stone walls, trees, barns, and houses along the sixteen-mile road and shot at the soldiers as they passed. About a thousand more British soldiers came out from Boston with cannons to rescue Smith's tired men, but the attacks went on all the way back. By nightfall, the British had lost 73 men killed, 174 wounded, and 26 missing. The colonists had lost 49 killed, about 41 wounded, and 5 missing. The militia then surrounded Boston, and the war had truly begun.</p>", "r3": "<p>The road to revolution started with a war that Britain won. The French and Indian War, which the rest of the world called the Seven Years' War, ended in 1763. Britain gained Canada and all the land east of the Mississippi River. But winning was expensive. The war nearly doubled Britain's national debt, from about 75 million pounds in 1756 to about 133 million pounds in 1763. Britain also had to keep troops in North America to guard the new land. British leaders believed the colonists had gained the most from the victory, so they should help pay.</p><p>Parliament, the part of the British government that makes laws and passes taxes, began taxing the colonies. The Sugar Act came in 1764, and the Stamp Act, which taxed paper goods like newspapers and legal documents, came in 1765. The Townshend Acts followed in 1767 and taxed glass, paint, paper, and tea. The money mattered, but it was not the main reason colonists were angry. They had no elected representatives in Parliament, and they believed only their own colonial assemblies had the right to tax them. Their slogan was \"no taxation without representation.\" They protested and boycotted British goods, but King George III and Parliament kept sending soldiers to enforce the laws.</p><p>In 1768, British troops moved into Boston, and living with soldiers in the city made tempers short. On the snowy evening of March 5, 1770, a crowd gathered around a British guard at the Custom House and threw snowballs, ice, and other objects at him. More soldiers arrived, someone shouted, and the soldiers fired into the crowd and killed five colonists. Colonists called it the Boston Massacre, and Samuel Adams and others spread the story all over the colonies.</p><p>In 1773, Parliament passed the Tea Act. Colonists in Boston still refused to pay the tea tax, so on December 16 they dumped 342 chests of British tea into the harbor. Parliament punished Boston in 1774 with laws the colonists called the Intolerable Acts, which closed the port until the tea was paid for. Colonial leaders answered by meeting at the First Continental Congress in Philadelphia. Delegates from every colony except Georgia wrote a list of their rights and complaints and sent it to the king. In March 1775, Patrick Henry told Virginia's leaders that war could not be avoided, and he ended with the words \"give me liberty or give me death!\"</p><p>The fighting began a month later, on April 19, 1775, at Lexington and Concord. Even then, the colonists did not declare independence right away. They waited until July 4, 1776, when the Declaration of Independence was adopted. That was a little over a year after the fighting began.</p>", "r4": "<p>Historian David McCullough describes King George III in a way that surprises many Americans, who picture a cruel tyrant. In his book 1776, McCullough explains that George became king in 1760 at the age of twenty-two and lived a simple life. He ate plain food, drank very little, and refused to wear the fancy wigs that were in fashion. He would rather farm at Windsor in plain clothes than go to royal parties. Many nobles had affairs, but George stayed loyal to his queen, and the two raised a large family.</p><p>McCullough also says the king was not the dull or slow person his critics made him out to be. George loved music, art, architecture, books, clocks, and astronomy. He started the Royal Academy of Arts and built one of the finest libraries in the world. The famous writer Samuel Johnson liked him a great deal and called him a fine gentleman. The king's \"madness\" did not come until more than twenty years later, and McCullough says it was probably a hereditary illness called porphyria, not a weak mind.</p><p>But McCullough does not say George was perfect. He describes a king who could be stubborn and shortsighted, but who was also hardworking and loyal to his country. George felt it was his duty to act like a true king. He had never been a soldier and had never visited America, yet he was certain about what had to be done. As the crisis grew worse, he believed America must be made to obey.</p>", "r5": "<p>George Washington was born on February 22, 1732, on a plantation in Virginia. His father died when George was only eleven, and his much older half-brother Lawrence became a kind of second father to him. George did not go to college, because the family could not afford it, so he learned reading, writing, and math close to home. He was especially good at math, and that skill led him to surveying, the job of measuring land. At about sixteen he joined a surveying trip into the Virginia frontier, and by seventeen he was an official county surveyor, earning his own money and learning to live outdoors. He grew up to be tall and strong, standing six feet, three inches.</p><p>When Lawrence died in 1752, George took over his brother's job as an adjutant in the Virginia militia, which made him a major at the age of twenty. A year later, he got the chance to prove himself.</p><p>In the fall of 1753, Britain and France were both claiming the Ohio country, the land west of the Allegheny Mountains, and the French had begun building forts there. Robert Dinwiddie, the governor of Virginia, wanted someone to carry a letter to the French commander demanding that the French leave, and to quietly find out how strong the French forces were. Older and more experienced men had turned the job down because it was so dangerous, but young Washington volunteered.</p><p>On October 31, 1753, Washington was ordered to appear before the governor and his Council in Williamsburg. Some of the Council members did not think he was ready. They said he was too young and too inexperienced for such an important mission, and one joked that he would have to ask his mother's permission. Washington, who had a quick temper, was stung, and he spoke up even though he was supposed to stand quietly. He told them he had turned twenty-one earlier that year.</p><p>His friend Colonel William Fairfax came to his defense. Fairfax had known George for years, and he pointed out that George was one of the most skilled surveyors in the colony and was used to the hard life on the frontier. Another councilman argued that the trip was too deadly. No high official from Virginia had ever crossed the mountains into that land, even an experienced trader named William Trent had been afraid to go north of Logstown, and traders there had been captured or killed. More and more Native nations were also joining the French side.</p><p>Dinwiddie chose Washington. He left Williamsburg and reached the French commander at Fort Le Boeuf in December, and the French refused to leave. After a freezing trek home, Washington returned in January 1754. The journal he kept of the trip was printed in Virginia and in London, and it made him known far beyond his home colony. The clash over the Ohio country soon grew into the French and Indian War.</p>", "r6": "<p>Sometimes great people have small beginnings. Alexander Hamilton was born in 1755 on Nevis, a small island in the Caribbean Sea. His family was never rich, but they had enough money for a private tutor for Hamilton and his brother, a modest but comfortable home, and a library of thirty-four books. His education started at home with his tutor. It went on every day until sundown, when it got too dark to read his father's books.</p><p>Hamilton's father was a middle-class merchant, and he left the family while Hamilton was very young. He ran away with another woman, so Hamilton's mother, Rachel, had to find work to support her children, who were now poor. She opened a small shop that sold goods to nearby plantation owners, traders, and sailors. Remarkably, the shop was a success. She supported her family with it until she caught a fever and died.</p><p>Now that his father had abandoned him and his mother was gone, thirteen-year-old Hamilton had to take care of himself and his younger brother. A plantation island was not a friendly place for orphans. The Caribbean islands were hot and humid, and they were best known for their sugar and for the terrible, cruel conditions of the enslaved people who made it. It was a desperate situation, and losing his mother must have hurt terribly. The only comfort Hamilton had was the small savings and the shop his mother had left behind.</p><p>For a moment, Hamilton may have thought his luck was changing, because his long-lost father came back right after his mother's funeral. But his father had not returned to care for his sons. He had come to sue for his dead wife's shop, belongings, and savings. He won all of Rachel's savings and sold her store, and then he left again with the money. Hamilton and his brother were penniless in the middle of the Caribbean. The one bright spot was that a kind neighbor bought the thirty-four books from Hamilton's father before he left and gave the whole collection to the boys.</p><p>Things kept getting worse for the brothers. One relative was left who might take them in, their cousin Peter Lytton, so they packed their clothes and books and moved in with him. The stay was short, because after only a few months Peter died, and the brothers were orphaned again. This time they were taken in by different families, and the two who had been through so much together were split up.</p><p>Hamilton's brother was adopted by a local carpenter. A sea merchant named Thomas Stevens saw how much potential Alexander had, so he took Alexander into his home and his business. The business, Beekman and Cruger, was part of the triangle trade and shipped goods north to the New England colonies. Alexander worked as a clerk for Stevens, keeping the books and recording what the company bought and sold. He soon earned the merchant's trust. By the time he was fourteen, he was in charge of a merchant ship carrying goods to New England.</p><p>As a teenager, Hamilton also began to write. He wrote a story about a hurricane that swept through the Caribbean, and it was so powerful and so beautifully described that the people on the island pooled their money to send him to college in the thirteen colonies.</p><p>This was where Hamilton belonged. His whole life had been a struggle, with one tragedy after another, and some of the only things he still owned were the books from his first home. At college he finally fit in, because reading, writing, and intense talk about politics were normal there, and he thrived. Sadly, the American Revolution cut his education short.</p><p>Hamilton and other students left school to join the militia, the armed colonists fighting against the British king. He could not have known it then, but Hamilton would become a war hero. He fought alongside famous leaders like George Washington and the Marquis de Lafayette, and many of the soldiers who won freedom for America.</p>"};
+const HENRY=[{"t0": 0.24, "t1": 6.84, "p": 0, "text": "They tell us, sir, that we are weak; unable to cope with so formidable an adversary."}, {"t0": 6.84, "t1": 9.38, "p": 0, "text": "But when shall we be stronger?"}, {"t0": 9.38, "t1": 13.11, "p": 0, "text": "Will it be the next week, or the next year?"}, {"t0": 13.11, "t1": 18.89, "p": 0, "text": "Will it be when we are totally disarmed, and when a British guard shall be stationed in every house?"}, {"t0": 18.89, "t1": 24.08, "p": 0, "text": "Shall we gather strength by irresolution and inaction?"}, {"t0": 24.08, "t1": 35.54, "p": 0, "text": "Shall we acquire the means of effectual resistance, by lying supinely on our backs, and hugging the delusive phantom of hope, until our enemies shall have bound us hand and foot?"}, {"t0": 35.54, "t1": 43.99, "p": 0, "text": "Sir, we are not weak if we make a proper use of those means which the God of nature hath placed in our power."}, {"t0": 43.99, "t1": 55.67, "p": 0, "text": "Three millions of people, armed in the holy cause of liberty, and in such a country as that which we possess, are invincible by any force which our enemy can send against us."}, {"t0": 55.67, "t1": 60.11, "p": 0, "text": "Besides, sir, we shall not fight our battles alone."}, {"t0": 60.11, "t1": 67.83, "p": 0, "text": "There is a just God who presides over the destinies of nations; and who will raise up friends to fight our battles for us."}, {"t0": 67.83, "t1": 77.1, "p": 0, "text": "The battle, sir, is not to the strong alone; it is to the vigilant, the active, the brave."}, {"t0": 77.1, "t1": 80.64, "p": 0, "text": "Besides, sir, we have no election."}, {"t0": 80.64, "t1": 86.59, "p": 0, "text": "If we were base enough to desire it, it is now too late to retire from the contest."}, {"t0": 86.59, "t1": 90.45, "p": 0, "text": "There is no retreat but in submission and slavery!"}, {"t0": 90.45, "t1": 92.52, "p": 0, "text": "Our chains are forged!"}, {"t0": 92.52, "t1": 95.48, "p": 0, "text": "Their clanking may be heard on the plains of Boston!"}, {"t0": 95.48, "t1": 98.42, "p": 0, "text": "The war is inevitable and let it come!"}, {"t0": 98.42, "t1": 101.04, "p": 0, "text": "I repeat it, sir, let it come."}, {"t0": 101.04, "t1": 104.1, "p": 1, "text": "It is in vain, sir, to extenuate the matter."}, {"t0": 104.1, "t1": 107.55, "p": 1, "text": "Gentlemen may cry, Peace, Peace!"}, {"t0": 107.55, "t1": 109.68, "p": 1, "text": "but there is no peace."}, {"t0": 109.68, "t1": 112.16, "p": 1, "text": "The war is actually begun!"}, {"t0": 112.16, "t1": 117.67, "p": 1, "text": "The next gale that sweeps from the north will bring to our ears the clash of resounding arms!"}, {"t0": 117.67, "t1": 121.03, "p": 1, "text": "Our brethren are already in the field!"}, {"t0": 121.03, "t1": 124.71, "p": 1, "text": "Why stand we here idle?"}, {"t0": 124.71, "t1": 127.62, "p": 1, "text": "What is it that gentlemen wish?"}, {"t0": 127.62, "t1": 129.98, "p": 1, "text": "What would they have?"}, {"t0": 129.98, "t1": 138.62, "p": 1, "text": "Is life so dear, or peace so sweet, as to be purchased at the price of chains and slavery?"}, {"t0": 138.62, "t1": 141.51, "p": 1, "text": "Forbid it, Almighty God!"}, {"t0": 141.51, "t1": 150.68, "p": 1, "text": "I know not what course others may take; but as for me, give me liberty or give me death!"}];
+const GLOSS={
+ radical:["Radical","Someone who is OK with violence to get the change they want."],
+ adversary:["Adversary","An opponent. Henry means the British."],
+ irresolution:["Irresolution","Flip-flopping; not doing anything."],
+ vain:["Vain","Useless."],
+ extenuate:["Extenuate","To make something sound less serious than it really is."],
+ militia:["Militia","Armed citizens who could defend their homes, similar to the National Guard today."],
+ bayonets:["Bayonet","A long blade fixed to the end of a musket's barrel."],
+ grievances:["Grievances","Complaints."],
+ "legislative council":["Legislative council","A group that makes a country's laws."],
+ petition:["Petition","To ask formally, as in asking for help."],
+ impoverish:["Impoverish","To make poor; to use up all the money."],
+ parliament:["Parliament","The part of the British government that makes laws and passes taxes."],
+ minutemen:["Minutemen","Militia members who trained more often and promised to be ready to march at a minute's warning."],
+ ramrod:["Ramrod","A thin metal rod used to push the powder and ball down the barrel."],
+ surveying:["Surveying","Measuring land."],
+ adjutant:["Adjutant","An officer who helps a commander with orders and paperwork."],
+ cartridge:["Cartridge","A small paper tube holding gunpowder and a lead ball."]
+};
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(){try{return JSON.parse(localStorage.getItem("rtr-v1"))||{}}catch(e){return {}}},set(o){try{localStorage.setItem("rtr-v1",JSON.stringify(o))}catch(e){}}};
+let S=Object.assign({name:"",visited:{},done:{},ans:{}},store.get());
+const save=()=>store.set(S);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- chapters meta ---------- */
+const CH=[
+ {id:"henry",n:"Stop 1",t:"Liberty or Death",d:"Patrick Henry's fiery speech, with the real audio.",img:"hero-henry-lithograph.webp"},
+ {id:"arms",n:"Stop 2",t:"Minutemen & Muskets",d:"Who fought, what they fought with, and a loading game.",img:"bunker-hill-pyle-advance.webp"},
+ {id:"congress",n:"Stop 3",t:"First Continental Congress",d:"Fifty-six delegates write to the king.",img:"philadelphia-1777.webp"},
+ {id:"king",n:"Stop 4",t:"The King & Parliament",d:"Compare Thomas Paine and David McCullough.",img:"house-of-commons.webp"},
+ {id:"lex",n:"Stop 5",t:"Lexington & Concord",d:"Follow the march and the long retreat.",img:"bunker-hill-trumbull.webp"},
+ {id:"sum",n:"Stop 6",t:"Summary of Events",d:"The whole road from 1763 to 1776.",img:"boston-massacre-revere.webp"},
+ {id:"wh",n:"Stop 7",t:"Washington & Hamilton",d:"Two early lives in one Venn diagram.",img:"hamilton.webp"}
+];
+const road=$("#road");
+CH.forEach((c,i)=>{const el=document.createElement("div");el.className="stop";el.dataset.id=c.id;
+ el.innerHTML=`<div class="node">${i+1}</div><a class="card" href="#${c.id}"><span class="tag">Done ✓</span><div class="pic" style="background-image:url(${A}${c.img})"></div><div class="txt"><small>${c.n}</small><h3>${c.t}</h3><p>${c.d}</p></div></a>`;road.appendChild(el)});
+const dots=$("#dots");CH.forEach(c=>{const i=document.createElement("i");i.dataset.id=c.id;i.title=c.t;dots.appendChild(i)});
+function refreshProgress(){
+ let nd=0;CH.forEach(c=>{const d=!!S.done[c.id];if(d)nd++;
+  $(`.stop[data-id=${c.id}]`).classList.toggle("done",d);
+  const dt=$(`.dots i[data-id=${c.id}]`);dt.className=d?"d":(S.visited[c.id]?"v":"");
+  const b=$(`[data-done=${c.id}]`);if(b){b.classList.toggle("done",d);b.textContent=d?"Stop done ✓ (tap to undo)":"Mark this stop done ✓"}});
+ $("#hubMeter").style.width=(nd/CH.length*100)+"%";
+ const nq=$$(".qcard.has").length,tq=$$(".qcard").length;
+ $("#hubCount").textContent=`${nd} of ${CH.length} stops done · ${nq} of ${tq} questions answered`;
+}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2600)}
+$$("[data-done]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.done;S.done[id]=!S.done[id];save();refreshProgress();if(S.done[id]){toast("Stop complete. Back to the road!");setTimeout(()=>{if(location.hash==="#"+id)location.hash="#hub"},900)}}));
+
+/* ---------- glossary ---------- */
+const gKeys=Object.keys(GLOSS).sort((a,b)=>b.length-a.length);
+function glossify(html){const seen={};
+ return html.replace(new RegExp("\\b("+gKeys.join("|")+")\\b","gi"),(m)=>{const k=m.toLowerCase();if(seen[k])return m;seen[k]=1;return `<span class="gl" data-t="${k}" tabindex="0">${m}</span>`})}
+const tip=$("#tip");
+function showTip(el){const g=GLOSS[el.dataset.t];if(!g)return;tip.innerHTML=`<b>${g[0]}</b>${g[1]}`;tip.classList.add("on");
+ const r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+ let x=Math.min(Math.max(8,r.left+r.width/2-tw/2),innerWidth-tw-8),y=r.top-th-10;if(y<64)y=r.bottom+10;tip.style.left=x+"px";tip.style.top=y+"px"}
+function hideTip(){tip.classList.remove("on");$$(".gl.open").forEach(e=>e.classList.remove("open"))}
+document.addEventListener("mouseover",e=>{const g=e.target.closest(".gl");if(g)showTip(g)});
+document.addEventListener("mouseout",e=>{if(e.target.closest(".gl"))hideTip()});
+document.addEventListener("focusin",e=>{const g=e.target.closest(".gl");if(g)showTip(g)});
+document.addEventListener("focusout",hideTip);
+document.addEventListener("click",e=>{const g=e.target.closest(".gl");if(g){if(g.classList.contains("open")){hideTip()}else{hideTip();g.classList.add("open");showTip(g);}e.stopPropagation()}else hideTip()});
+$$(".gl[data-t]:not([tabindex])").forEach(g=>g.setAttribute("tabindex","0"));
+document.addEventListener("scroll",hideTip,true);
+$$(".chip[data-g]").forEach(c=>c.addEventListener("click",e=>{e.stopPropagation();const k=c.dataset.g;c.classList.add("on");const el=$(`#speech .gl[data-t=${k}]`);if(el){el.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});setTimeout(()=>showTip(el),400)}}));
+
+/* ---------- readings ---------- */
+$$(".reading").forEach(r=>{
+ const t=READINGS[r.dataset.r];
+ r.innerHTML=`<div class="head"><b>${r.dataset.title}</b><span>About ${r.dataset.min} min</span></div><div class="body"><div><div class="tools"><button data-s="-1" aria-label="Smaller text">A−</button><button data-s="1" aria-label="Larger text">A+</button></div><div class="txt">${glossify(t)}</div></div></div>`;
+ let size=1.06;$$(".tools button",r).forEach(b=>b.addEventListener("click",()=>{size=Math.min(1.6,Math.max(.9,size+ +b.dataset.s*.1));$(".txt",r).style.setProperty("--rs",size+"rem");r.style.setProperty("--rs",size+"rem")}));
+});
+
+/* ---------- question cards ---------- */
+$$(".qcard").forEach(q=>{
+ const id=q.dataset.id,qt=$(".qt",q);const rows=+q.dataset.rows||0;
+ q.insertAdjacentHTML("afterbegin",`<div class="ql">${q.dataset.label}</div>`);
+ const ta=document.createElement("textarea");ta.id="ta-"+id;ta.setAttribute("aria-label",q.dataset.label);ta.placeholder=q.dataset.ph||"Type your answer here…";if(rows)ta.rows=rows,ta.style.minHeight=(rows*24+20)+"px";
+ ta.value=S.ans[id]||"";q.appendChild(ta);const sv=document.createElement("div");sv.className="saved";q.appendChild(sv);
+ q.classList.toggle("has",!!ta.value.trim());
+ let tm;ta.addEventListener("input",()=>{S.ans[id]=ta.value;q.classList.toggle("has",!!ta.value.trim());clearTimeout(tm);tm=setTimeout(()=>{save();sv.textContent="Saved on this device";refreshProgress();setTimeout(()=>sv.textContent="",1800)},400)});
+});
+
+/* ---------- router ---------- */
+const views=$$(".view"),bar=$("#bar");
+function go(){
+ let h=(location.hash||"").slice(1);const ids=views.map(v=>v.id);if(!ids.includes(h))h="cover";
+ views.forEach(v=>v.classList.toggle("on",v.id===h));
+ const v=$("#"+h);$("#barTitle").textContent=h==="cover"||h==="hub"?"The Road to Revolution":v.dataset.title;
+ bar.classList.toggle("hide",h==="cover");$("#homeBtn").style.visibility=h==="hub"?"hidden":"visible";
+ $("#foot").style.display=h==="cover"?"none":"block";
+ if(CH.some(c=>c.id===h)){S.visited[h]=1;save()}
+ if(h!=="henry")pauseAud();
+ refreshProgress();window.scrollTo(0,0);hideTip();
+ $$(".reveal",v).forEach(r=>{r.classList.remove("in");io.observe(r)});
+ if(h==="lex"&&!lexInit){lexInit=1;lexStep(0)}
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+addEventListener("hashchange",go);
+$("#startBtn").addEventListener("click",()=>{S.name=$("#nameIn").value.trim();save();location.hash="#hub"});
+$("#nameIn").value=S.name||"";$("#nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("#startBtn").click()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&location.hash!=="#hub"&&location.hash!==""&&location.hash!=="#cover"&&!e.target.closest("textarea,input"))location.hash="#hub"});
+/* hero parallax */
+addEventListener("scroll",()=>{if(reduce)return;const h=$(".view.on .hero .bg");if(h)h.style.transform=`translateY(${scrollY*.25}px)`;
+ const c=$("#coverBg");if(c&&$("#cover").classList.contains("on"))c.style.transform=`scale(1.06) translateY(${scrollY*.15}px)`},{passive:true});
+
+/* ---------- Henry speech ---------- */
+const aud=$("#aud"),speech=$("#speech"),stage=$("#stage");
+const sents=[];let curP=-1,para;
+HENRY.forEach((s,i)=>{if(s.p!==curP){para=document.createElement("p");speech.appendChild(para);curP=s.p}
+ const sp=document.createElement("span");sp.className="s"+(i===29||i===13?" big":"");sp.dataset.i=i;
+ const words=s.text.split(/\s+/);const total=words.reduce((a,w)=>a+w.length+1,0);let acc=0;
+ sp.innerHTML=words.map(w=>{const st=acc/total;acc+=w.length+1;const k=w.toLowerCase().replace(/[^a-z]/g,"");
+   let inner=w;if(["adversary","irresolution","vain","extenuate"].includes(k))inner=w.replace(new RegExp(k,"i"),m=>`<span class="gl" data-t="${k}" tabindex="0">${m}</span>`);
+   return `<span class="w" data-st="${st.toFixed(3)}">${inner}</span>`}).join(" ")+" ";
+ sp.addEventListener("click",e=>{if(e.target.closest(".gl"))return;aud.currentTime=s.t0;aud.play()});
+ para.appendChild(sp);sents.push({el:sp,t0:s.t0,t1:s.t1,w:$$(".w",sp)})});
+const dur=()=>aud.duration||151.69;
+const fmt=t=>{t=Math.max(0,t|0);return (t/60|0)+":"+String(t%60).padStart(2,"0")};
+const track=$("#track");
+sents.forEach(s=>{const t=document.createElement("i");t.className="tick";t.style.left=(s.t0/151.69*100)+"%";track.appendChild(t)});
+let follow=true,lastI=-1,raf;
+function render(){
+ const t=aud.currentTime;let i=sents.findIndex(s=>t>=s.t0&&t<s.t1);if(i<0)i=t<sents[0].t0?-1:(t>=sents[sents.length-1].t1?sents.length:lastI);
+ if(i!==lastI){sents.forEach((s,k)=>{s.el.classList.toggle("now",k===i);s.el.classList.toggle("past",k<i)});lastI=i;
+   if(follow&&i>=0&&i<sents.length&&!aud.paused){const el=sents[i].el;const top=el.offsetTop-speech.offsetTop-speech.clientHeight*.35;speech.scrollTo({top,behavior:reduce?"auto":"smooth"})}}
+ if(i>=0&&i<sents.length){const s=sents[i];const f=Math.min(1,Math.max(0,(t-s.t0)/(s.t1-s.t0)))*.97;s.w.forEach(w=>{const a=+w.dataset.st;w.classList.toggle("dn",a<f-.001);w.classList.toggle("cur",false)});
+   let ci=-1;s.w.forEach((w,k)=>{if(+w.dataset.st<=f)ci=k});if(ci>=0)s.w[ci].classList.add("cur")}
+ const p=t/dur()*100;$("#fill").style.width=p+"%";$("#knob").style.left=p+"%";$("#tNow").textContent=fmt(t);
+ if(!aud.paused)raf=requestAnimationFrame(render)}
+function setIco(pl){$("#playIco").innerHTML=pl?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4v16l13-8z"/>';stage.classList.toggle("playing",pl);$("#play").setAttribute("aria-label",pl?"Pause speech":"Play speech")}
+function pauseAud(){if(!aud.paused)aud.pause()}
+$("#play").addEventListener("click",()=>aud.paused?aud.play():aud.pause());
+aud.addEventListener("play",()=>{setIco(true);cancelAnimationFrame(raf);raf=requestAnimationFrame(render)});
+aud.addEventListener("pause",()=>{setIco(false);render()});
+aud.addEventListener("ended",()=>{setIco(false);render()});
+aud.addEventListener("loadedmetadata",()=>{$("#tAll").textContent=fmt(aud.duration)});
+aud.addEventListener("seeked",render);
+function seekAt(x){const r=track.getBoundingClientRect();aud.currentTime=Math.min(1,Math.max(0,(x-r.left)/r.width))*dur();render()}
+let drag=false;track.addEventListener("pointerdown",e=>{drag=true;track.setPointerCapture(e.pointerId);seekAt(e.clientX)});
+track.addEventListener("pointermove",e=>{if(drag)seekAt(e.clientX)});track.addEventListener("pointerup",()=>drag=false);
+track.addEventListener("keydown",e=>{if(e.key==="ArrowRight")aud.currentTime=Math.min(dur(),aud.currentTime+5);else if(e.key==="ArrowLeft")aud.currentTime=Math.max(0,aud.currentTime-5);else if(e.key===" "){e.preventDefault();aud.paused?aud.play():aud.pause()}});
+$$("[data-rate]").forEach(b=>b.addEventListener("click",()=>{aud.playbackRate=+b.dataset.rate;$$("[data-rate]").forEach(x=>x.classList.toggle("on",x===b))}));
+$("#followBtn").addEventListener("click",e=>{follow=!follow;e.currentTarget.classList.toggle("on",follow)});
+speech.addEventListener("wheel",()=>{if(follow&&!aud.paused){follow=false;$("#followBtn").classList.remove("on")}},{passive:true});
+render();
+
+/* ---------- musket game ---------- */
+const STEPS=["Pull the hammer back halfway (half-cock).","Bite the end off a paper cartridge.","Open the pan cover and pour in a pinch of powder.","Snap the pan cover shut.","Stand the gun on its butt and pour the rest of the powder down the barrel.","Push the ball and paper into the barrel.","Pull out the ramrod and ram everything down firmly.","Put the ramrod back in its place.","Lift the gun, pull the hammer all the way back, and aim.","Pull the trigger."];
+let gNext=0,gMiss=0,gStart=0,gTimer=null,gOrder=[];
+function gShuffle(){gOrder=STEPS.map((_,i)=>i);for(let i=gOrder.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[gOrder[i],gOrder[j]]=[gOrder[j],gOrder[i]]}
+ if(gOrder.every((v,i)=>v===i))gOrder.reverse()}
+function gReset(){clearInterval(gTimer);gTimer=null;gNext=0;gMiss=0;gStart=0;gShuffle();$("#gTime").textContent="0.0";$("#gMiss").textContent=0;$("#gDone").textContent=0;$("#gRes").className="result";
+ const bank=$("#gBank");bank.innerHTML="";gOrder.forEach(i=>{const b=document.createElement("button");b.className="step";b.textContent=STEPS[i];b.dataset.i=i;b.addEventListener("click",()=>gPick(b));bank.appendChild(b)});
+ const seq=$("#gSeq");seq.innerHTML="";STEPS.forEach((_,i)=>seq.insertAdjacentHTML("beforeend",`<div class="slot" data-slot="${i}"><span>${i+1}</span>…</div>`))}
+function gElapsed(){return (performance.now()-gStart)/1000+gMiss}
+function gPick(b){if(!gStart){gStart=performance.now();gTimer=setInterval(()=>$("#gTime").textContent=gElapsed().toFixed(1),100)}
+ const i=+b.dataset.i;
+ if(i===gNext){const slot=$(`[data-slot="${i}"]`);const d=document.createElement("div");d.className="step";d.innerHTML=`<span class="n">${i+1}</span>${STEPS[i]}`;slot.replaceWith(d);b.remove();gNext++;$("#gDone").textContent=gNext;
+  if(gNext===10){clearInterval(gTimer);const t=gElapsed();$("#gTime").textContent=t.toFixed(1);
+   const r=$("#gRes");r.innerHTML=`<b style="font-family:var(--display);font-size:1.5rem;text-transform:uppercase">Loaded in ${t.toFixed(1)} seconds</b><p style="margin:6px 0">${gMiss?`With ${gMiss} mistake${gMiss>1?"s":""} counted in. `:"A perfect run. "}A well-trained soldier needed about <b>15 to 20 seconds</b> for all ten steps, which is why a soldier could fire only three to four times a minute. And he had to do it while an enemy was marching toward him.</p><div class="fire"><button class="btn small" id="fireBtn">Fire!</button><div class="flash" id="flash"><i></i><i></i><i></i><i></i></div></div>`;r.className="result on";
+   $("#fireBtn").addEventListener("click",()=>{const f=$("#flash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go")})}}
+ else{gMiss++;$("#gMiss").textContent=gMiss;b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad")}}
+$("#gReset").addEventListener("click",gReset);gReset();
+
+/* ---------- volley sim ---------- */
+(function(){const cv=$("#sim"),cx=cv.getContext("2d");const W=cv.width,H=cv.height,G=H*.62;let shots=[],hits=0,n=0;
+ const dist=()=>+$("#simDist").value;
+ function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+ const FT=W/40; // 40 ft across the view
+ function draw(){cx.clearRect(0,0,W,H);
+  // target: man-sized, 1.5 ft wide, 6 ft tall
+  const tw=1.5*FT,th=6*FT,tx=W/2-tw/2,ty=G-th;cx.fillStyle="#4a5d73";cx.fillRect(tx,ty+th*.16,tw,th*.84);cx.beginPath();cx.arc(W/2,ty+th*.09,th*.075,0,7);cx.fill();
+  cx.fillStyle="#042b58";cx.font="700 15px Barlow Condensed,sans-serif";cx.fillText("MAN-SIZED TARGET",W/2-62,ty-10);
+  shots.forEach(s=>{const hit=s.hit;cx.beginPath();cx.arc(s.x,s.y,hit?4.5:3.4,0,7);cx.fillStyle=hit?"#2a8a4a":"#b83a26";cx.globalAlpha=hit?1:.75;cx.fill();cx.globalAlpha=1});
+  $("#simHits").textContent=hits;$("#simShots").textContent=n}
+ function fire(k){const d=dist();const sigma=d*0.03*FT; // spread grows with distance (illustration)
+  for(let i=0;i<k;i++){const x=W/2+gauss()*sigma,y=G-3*FT+gauss()*sigma*1.1;const hit=x>=W/2-.75*FT&&x<=W/2+.75*FT&&y>=G-6*FT&&y<=G;shots.push({x,y,hit});if(hit)hits++;n++}
+  if(shots.length>600)shots.splice(0,shots.length-600);draw()}
+ $("#shoot1").addEventListener("click",()=>fire(1));$("#shootV").addEventListener("click",()=>fire(50));
+ $("#shootC").addEventListener("click",()=>{shots=[];hits=0;n=0;draw()});
+ $("#simDist").addEventListener("input",()=>{$("#simRead").textContent=dist()+" yards";shots=[];hits=0;n=0;draw()});draw()})();
+
+/* ---------- quote carousels ---------- */
+function carousel(root,items,prev,next,dotsEl){let i=0;const q=$(".qq",root),d=$(dotsEl);
+ items.forEach((_,k)=>{const b=document.createElement("i");b.addEventListener("click",()=>show(k));d.appendChild(b)});
+ function show(k){i=(k+items.length)%items.length;const it=items[i];q.innerHTML=`<blockquote>${it.q}</blockquote><cite>${it.c}</cite>`;$$("i",d).forEach((e,j)=>e.classList.toggle("on",j===i))}
+ $(prev).addEventListener("click",()=>show(i-1));$(next).addEventListener("click",()=>show(i+1));show(0)}
+carousel($("#paine"),[
+ {q:"“In the early ages of the world, there were no kings and because of this there were no wars; it is the pride of kings which throw mankind into chaos.”",c:"Thomas Paine · Common Sense"},
+ {q:"“Government by kings was first introduced into the world by the Heathens… It was the most prosperous invention the Devil ever set.”",c:"Thomas Paine · Common Sense"},
+ {q:"“Monarchy is ranked in scripture as one of the sins.”",c:"Thomas Paine · Common Sense"},
+ {q:"“In England a king hath little more to do than to make war and give away places; which in plain terms, is to <span class='gl' data-t='impoverish' style='color:#fff'>impoverish</span> the nation and set it together by the ears.”",c:"Thomas Paine · Common Sense"},
+ {q:"“In short, monarchy has laid the world in blood and ashes.”",c:"Thomas Paine · Common Sense"}
+],"#pnPrev","#pnNext","#pnDots");
+$$(".gl[data-t]:not([tabindex])").forEach(g=>g.setAttribute("tabindex","0"));
+
+/* ---------- Congress ---------- */
+(function(){
+ const CHAIN=["On December 16, 1773, colonists in Boston dumped 342 chests of British tea into the harbor rather than pay the tea tax.","Parliament punished Boston with laws the colonists called the Intolerable Acts, which closed the port until the tea was paid for.","Colonial leaders answered by meeting at the First Continental Congress in Philadelphia, where they wrote a list of their rights and complaints and sent it to the king."];
+ const show=i=>{$$("#chain button").forEach((b,k)=>b.classList.toggle("on",k===i));const t=$("#chaintxt");t.style.animation="none";void t.offsetWidth;t.style.animation="";t.textContent=CHAIN[i]};
+ $$("#chain button").forEach(b=>b.addEventListener("click",()=>show(+b.dataset.c)));show(0);
+ const NE=["New Hampshire","Massachusetts","Rhode Island","Connecticut"],MID=["New York","New Jersey","Pennsylvania","Delaware"],SO=["Maryland","Virginia","North Carolina","South Carolina","Georgia"];
+ const wrap=$("#colonies");[["New England",NE],["Middle",MID],["Southern",SO]].forEach(([g,l])=>l.forEach(n=>{const b=document.createElement("button");b.className="col"+(n==="Georgia"?" no":"");b.innerHTML=`${n}<small>${g}${n==="Georgia"?" · no delegates":""}</small>`;
+  b.addEventListener("click",()=>{$$(".col",wrap).forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#colNote").textContent=n==="Georgia"?"Georgia did not send delegates to the First Continental Congress.":n+" sent delegates to Philadelphia."});wrap.appendChild(b)}));
+ const Q=[["“The Colonists are entitled to life, liberty, and property…”",0],["“That the foundation of English liberty, and of all free government, is a right in the people to participate in their <span class='gl' data-t='legislative council'>legislative council</span>…”",1],["“That they have a right peaceably to assemble, consider of their grievances, and <span class='gl' data-t='petition'>petition</span> the king.”",2]];
+ const M=["People have the right to meet peacefully, talk about their complaints, and ask the king for help.","Everyone has basic rights that no government should take away.","People should get a say in making the laws that govern them."];
+ const mq=$("#mQuotes"),mm=$("#mMeans");let sel=null,done=0;
+ Q.forEach(q=>{const b=document.createElement("button");b.className="mq";b.dataset.k=q[1];b.innerHTML=q[0];b.addEventListener("click",e=>{if(e.target.closest(".gl")||b.classList.contains("ok"))return;$$(".mq").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b});mq.appendChild(b)});
+ [...M.keys()].sort(()=>Math.random()-.5).forEach(i=>{const b=document.createElement("button");b.className="mm";b.textContent=M[i];
+  // meaning index -> quote key: 0=>2, 1=>0, 2=>1
+  const key=[2,0,1][i];b.addEventListener("click",()=>{if(!sel||b.classList.contains("ok"))return;
+   if(+sel.dataset.k===key){sel.classList.remove("sel");sel.classList.add("ok");b.classList.add("ok");sel=null;if(++done===3)$("#mDone").classList.add("on")}
+   else{b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad")}});mm.appendChild(b)});
+ $$(".gl[data-t]:not([tabindex])").forEach(g=>g.setAttribute("tabindex","0"));
+})();
+
+/* ---------- Lexington stepper ---------- */
+const LEX=[
+ ["April 18","Gage gives the order","General Thomas Gage sends Lieutenant Colonel Francis Smith to march about 700 soldiers 17 miles to Concord to seize the colonists' weapons. He wants it quick and secret, and he tells his men not to rob or damage anything, hoping to avoid a war.",0],
+ ["That night","The secret gets out","Paul Revere and William Dawes ride from Boston to warn the towns. Church bells and alarm guns spread the news, so militia companies are already gathering.",0],
+ ["April 19, ~5 a.m.","Lexington green","About 70 militiamen under Captain John Parker stand on the green. The British have around 700 men. Major John Pitcairn orders the militia to leave, and Parker tells his men to go home without firing.",1],
+ ["Then…","A single shot","One shot rings out and no one knows who fired it, because each side blamed the other. The British answer with volleys and a bayonet charge. Eight colonists are killed and about ten wounded; one British soldier is hurt.",1],
+ ["Later that morning","Concord & the North Bridge","The British search for weapons, but the colonists have hidden or moved much of what Gage wanted. At the North Bridge, about 400 colonists face a small group of British soldiers, kill a few, and force them back into town.",2],
+ ["Afternoon","The long retreat","On the sixteen-mile road back, colonists hide behind stone walls, trees, barns and houses and shoot as the soldiers pass. About a thousand more British arrive from Boston with cannons, but the attacks go on. The militia then surround Boston, and the war has truly begun.",2]
+];
+let lexInit=0,lexI=0;
+const steps=$("#lexSteps");LEX.forEach((s,i)=>{const b=document.createElement("button");b.innerHTML=`<span class="n">${i+1}</span><span><span class="t">${s[0]}</span><b>${s[1]}</b><p>${s[2]}</p></span>`;b.addEventListener("click",()=>lexStep(i));steps.appendChild(b)});
+const goP=$("#routeGo"),bkP=$("#routeBack");const goL=goP.getTotalLength(),bkL=bkP.getTotalLength();
+[goP,bkP].forEach(p=>{p.style.transition=reduce?"none":"stroke-dashoffset 1.4s var(--ease)"});
+goP.style.strokeDasharray=goL;bkP.style.strokeDasharray="2 11";
+function lexStep(i){lexI=i;$$("button",steps).forEach((b,k)=>b.classList.toggle("on",k===i));
+ const pt=LEX[i][3];$$("#pts [data-p]").forEach(c=>c.classList.toggle("on",+c.dataset.p===pt));$$("#pts [data-pulse]").forEach(c=>c.classList.toggle("on",+c.dataset.pulse===pt));
+ const fr=i===0?0:i===1?.12:i===2?.62:i===3?.62:1;goP.style.strokeDashoffset=goL*(1-fr);
+ bkP.style.opacity=i>=5?1:0;bkP.style.transition="opacity .8s";
+ $("#tally").classList.toggle("on",i===5)}
+addEventListener("keydown",e=>{if(location.hash!=="#lex"||e.target.closest("textarea,input"))return;if(e.key==="ArrowRight")lexStep(Math.min(LEX.length-1,lexI+1));if(e.key==="ArrowLeft")lexStep(Math.max(0,lexI-1))});
+goP.style.strokeDashoffset=goL;
+
+/* ---------- timeline ---------- */
+const EV=[
+ ["1763","Treaty ends the war","Seven Years' War ends","Britain wins the French and Indian War (the Seven Years' War elsewhere) and gains Canada and all the land east of the Mississippi River. But the war nearly doubled Britain's debt, and troops had to stay to guard the new land."],
+ ["1764","Sugar Act","Parliament starts taxing","British leaders believed the colonists gained the most from the victory, so they should help pay. The Sugar Act is the first of the new taxes."],
+ ["1765","Stamp Act","Paper goods taxed","A tax on newspapers, legal documents and other paper goods. Colonists protest and boycott British goods."],
+ ["1767","Townshend Acts","Glass, paint, paper, tea","More taxes. Colonists object because they have no elected representatives in Parliament: \"no taxation without representation.\""],
+ ["1768","Troops in Boston","Soldiers move in","British troops move into Boston, and living with soldiers in the city makes tempers short."],
+ ["1770","Boston Massacre","Five colonists killed","On March 5, a snowy night, a crowd throws snowballs and ice at a British guard at the Custom House. More soldiers arrive, someone shouts, and the soldiers fire, killing five colonists. Samuel Adams and others spread the story across the colonies."],
+ ["1773","Boston Tea Party","342 chests of tea","After the Tea Act, Boston colonists still refuse to pay the tea tax. On December 16 they dump 342 chests of British tea into the harbor."],
+ ["1774","Intolerable Acts & Congress","Boston's port is closed","Parliament punishes Boston by closing the port until the tea is paid for. Colonial leaders answer by meeting at the First Continental Congress, with delegates from every colony except Georgia."],
+ ["1775","“Liberty or death”","Patrick Henry speaks","In March, Henry tells Virginia's leaders war cannot be avoided and ends with “give me liberty or give me death!”"],
+ ["1775","Lexington & Concord","April 19","The fighting begins. Even then, the colonists do not declare independence right away."],
+ ["1776","Declaration of Independence","July 4","The Declaration of Independence is adopted, a little over a year after the fighting began."]
+];
+const sc=$("#tlScroll"),det=$("#tlDetail");
+EV.forEach((e,i)=>{const d=document.createElement("div");d.className="ev";d.innerHTML=`<span class="dot"></span><button><div class="yr">${e[0]}</div><div class="nm">${e[1]}</div></button>`;$("button",d).addEventListener("click",()=>tl(i));sc.appendChild(d)});
+function tl(i){$$(".ev",sc).forEach((e,k)=>e.classList.toggle("on",k===i));const e=EV[i];det.innerHTML=`<div class="big">${e[0]}</div><div><h4>${e[1]}</h4><p><b>${e[2]}.</b> ${e[3]}</p></div>`;
+ const el=$$(".ev",sc)[i];sc.scrollTo({left:el.offsetLeft-sc.clientWidth/2+el.offsetWidth/2,behavior:reduce?"auto":"smooth"})}
+tl(0);
+
+/* ---------- PDF download (no libraries) ---------- */
+function toLatin(t){const m={"‘":"'","’":"'","“":'"',"”":'"',"–":"-","—":"-","…":"..."," ":" ","•":"*","→":"->","←":"<-","×":"x"};
+ return String(t).replace(/[^\x09\x0A\x20-\x7E¡-ÿ]/g,c=>m[c]||"?").replace(/\t/g," ")}
+function buildPDF(){
+ const W=612,H=792,M=56,CW=W-2*M,cv=document.createElement("canvas").getContext("2d");
+ const meas=(t,sz,b)=>{cv.font=(b?"bold ":"")+sz+"px Helvetica, Arial, sans-serif";return cv.measureText(t).width};
+ function wrap(text,sz,b,w){const out=[];toLatin(text).split("\n").forEach(par=>{if(!par.trim()){out.push("");return}let line="";par.split(/\s+/).forEach(wd=>{
+   if(meas(wd,sz,b)>w){if(line){out.push(line);line=""}let c="";for(const ch of wd){if(meas(c+ch,sz,b)>w){out.push(c);c=ch}else c+=ch}line=c;return}
+   const t=line?line+" "+wd:wd;if(meas(t,sz,b)>w){out.push(line);line=wd}else line=t});out.push(line)});return out}
+ const pages=[];let ops,y;
+ const np=()=>{ops=[];pages.push(ops);y=H-M};
+ const esc2=t=>t.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+ const text=(t,x,yy,sz,b,col)=>ops.push(`BT ${col||"0 0 0"} rg /${b?"F2":"F1"} ${sz} Tf ${x} ${yy.toFixed(1)} Td (${esc2(t)}) Tj ET`);
+ const line=(x1,y1,x2,y2,w,col)=>ops.push(`${col||"0.55 0.55 0.55"} RG ${w} w ${x1} ${y1.toFixed(1)} m ${x2} ${y2.toFixed(1)} l S`);
+ const need=h=>{if(y-h<M+16)np()};
+ np();
+ text("THE ROAD TO REVOLUTION",M,y-22,22,true,"0.016 0.169 0.345");y-=34;
+ line(M,y,W-M,y,2,"0.937 0.608 0.047");y-=20;
+ text("Name: "+toLatin(S.name||"______________________________"),M,y,11,true);text("Date: ____________________",W-M-150,y,11,true);y-=14;
+ let total=0,answered=0;
+ $$(".chapter").forEach(ch=>{const qs=$$(".qcard",ch);if(!qs.length)return;
+  need(70);y-=22;text(toLatin(ch.dataset.title.replace(/&amp;/g,"&")).toUpperCase(),M,y,14,true,"0.72 0.227 0.149");y-=6;line(M,y,W-M,y,1,"0.72 0.227 0.149");y-=8;
+  qs.forEach(q=>{const qt=$(".qt",q),val=$("textarea",q).value.trim();total++;if(val)answered++;
+   const head=q.dataset.label+(qt?": "+qt.textContent:"");
+   const hl=wrap(head,11,true,CW);need(hl.length*14+36);y-=4;
+   hl.forEach(l=>{y-=14;text(l,M,y,11,true)});y-=4;
+   const al=val?wrap(val,11,false,CW-8):["","",""];
+   al.forEach(l=>{need(18);y-=16;if(l)text(l,M+8,y,11,false,"0.1 0.15 0.3");line(M,y-3.5,W-M,y-3.5,.4,"0.7 0.7 0.7")});y-=8})});
+ const pw=pages.length;
+ pages.forEach((o,i)=>o.push(`BT 0.45 0.45 0.45 rg /F1 8 Tf ${M} 28 Td (${esc2("The Road to Revolution"+(S.name?" - "+toLatin(S.name):"")+" - page "+(i+1)+" of "+pw)}) Tj ET`));
+ const objs=[];const add=c=>{objs.push(c);return objs.length};
+ add("<< /Type /Catalog /Pages 2 0 R >>");add("PLACEHOLDER");
+ add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+ add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+ const kids=[];
+ pages.forEach(o=>{const st=o.join("\n");const c=add(`<< /Length ${st.length} >>\nstream\n${st}\nendstream`);
+  kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${c} 0 R >>`))});
+ objs[1]=`<< /Type /Pages /Kids [${kids.map(k=>k+" 0 R").join(" ")}] /Count ${kids.length} >>`;
+ let pdf="%PDF-1.4\n",offs=[];objs.forEach((o,i)=>{offs.push(pdf.length);pdf+=`${i+1} 0 obj\n${o}\nendobj\n`});
+ const xr=pdf.length;pdf+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offs.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+ const u=new Uint8Array(pdf.length);for(let i=0;i<pdf.length;i++)u[i]=pdf.charCodeAt(i)&255;
+ return {blob:new Blob([u],{type:"application/pdf"}),answered,total}}
+function downloadPDF(){try{const r=buildPDF();const a=document.createElement("a");const nm=(S.name||"my-answers").replace(/[^\w\-]+/g,"-");
+  a.href=URL.createObjectURL(r.blob);a.download="Road-to-Revolution-"+nm+".pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast(`PDF ready: ${r.answered} of ${r.total} questions answered`)}catch(e){toast("Sorry, the PDF could not be made.");console.error(e)}}
+$("#printBtn").addEventListener("click",downloadPDF);$("#printBtn2").addEventListener("click",downloadPDF);
+window.__buildPDF=buildPDF;
+
+go();
+})();
+</script>
+</body>
+</html>
