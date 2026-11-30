@@ -626,8 +626,6 @@ body.dragging{cursor:grabbing}body.dragging *{cursor:grabbing!important}
 .scene .sc,.band .bt,.mtxt{opacity:0;transform:translateY(46px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .scene.in .sc,.band.in .bt,.mythsec.in .mtxt{opacity:1;transform:none}
 .mimg{transform:scale(1.08);transition:transform 2.2s var(--ease)}.mythsec.in .mimg{transform:none}
-.reading .txt p{transition:box-shadow .5s,padding .5s,margin .5s}
-.reading .txt p.now{box-shadow:inset 4px 0 0 var(--brick);padding-left:14px;margin-left:-4px}
 .tpanel{position:relative;overflow:hidden}
 .tpanel.go #tbody h4{animation:slideIn .6s var(--ease) both}
 .tpanel.go #tbody p{animation:slideIn .7s .08s var(--ease) both}
@@ -1122,8 +1120,7 @@ function countUp(n){n.dataset.done=1;const to=+n.dataset.count,from=+(n.dataset.
  const t0=performance.now(),d=1500;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);n.textContent=fm(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 {const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");const n=$("[data-count]",e.target);if(n&&!n.dataset.done)countUp(n)}}),{threshold:.3});
  $$(".scene,.band,.mythsec").forEach(s=>{if(!reduce){const n=$("[data-count]",s);if(n)n.textContent=n.dataset.fmt==="c"?"0":n.dataset.from}else s.classList.add("in");io2.observe(s)});
- const pio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("now",e.isIntersecting)),{rootMargin:"-40% 0px -40% 0px"});
- $$(".reading .txt p").forEach(p=>pio.observe(p))}
+}
 
 /* ---------- ordered flow ---------- */
 {CH.forEach((c,i)=>{const nx=CH[i+1];if(!nx)return;const ce=$("#"+c.id+" .chapter-end");if(!ce)return;const a=document.createElement("a");a.className="btn nextbtn";a.href="#"+nx.id;a.textContent="Next: "+nx.t+" →";ce.insertBefore(a,ce.firstChild)});
