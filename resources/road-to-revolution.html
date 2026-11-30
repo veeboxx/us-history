@@ -861,6 +861,9 @@ HENRY.forEach((s,i)=>{if(s.p!==curP){para=document.createElement("p");speech.app
    return `<span class="w" data-st="${st.toFixed(3)}">${inner}</span>`}).join(" ")+" ";
  sp.addEventListener("click",e=>{if(e.target.closest(".gl"))return;aud.currentTime=s.t0;aud.play()});
  para.appendChild(sp);sents.push({el:sp,t0:s.t0,t1:s.t1,w:$$(".w",sp)})});
+/* Load the whole file as a blob so seeking always works, even if the host ignores Range requests */
+(function(){const src=aud.getAttribute("src");if(!window.fetch||!window.URL)return;
+ fetch(src).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{const was=aud.paused,t=aud.currentTime;aud.src=URL.createObjectURL(new Blob([b],{type:"audio/mpeg"}));aud.load();aud.addEventListener("loadedmetadata",function f(){aud.removeEventListener("loadedmetadata",f);if(t)aud.currentTime=t;if(!was)aud.play()})}).catch(()=>{})})();
 const dur=()=>aud.duration||151.69;
 const fmt=t=>{t=Math.max(0,t|0);return (t/60|0)+":"+String(t%60).padStart(2,"0")};
 const track=$("#track");
