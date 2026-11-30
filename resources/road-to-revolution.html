@@ -953,7 +953,7 @@ $$(".gl[data-t]:not([tabindex])").forEach(g=>g.setAttribute("tabindex","0"));
  const M=["People have the right to meet peacefully, talk about their complaints, and ask the king for help.","Everyone has basic rights that no government should take away.","People should get a say in making the laws that govern them."];
  const mq=$("#mQuotes"),mm=$("#mMeans");let sel=null,done=0;
  Q.forEach(q=>{const b=document.createElement("button");b.className="mq";b.dataset.k=q[1];b.innerHTML=q[0];b.addEventListener("click",e=>{if(e.target.closest(".gl")||b.classList.contains("ok"))return;$$(".mq").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b});mq.appendChild(b)});
- [...M.keys()].sort(()=>Math.random()-.5).forEach(i=>{const b=document.createElement("button");b.className="mm";b.textContent=M[i];
+ (Math.random()<.5?[2,0,1]:[0,1,2]).forEach(i=>{const b=document.createElement("button");b.className="mm";b.textContent=M[i];
   // meaning index -> quote key: 0=>2, 1=>0, 2=>1
   const key=[2,0,1][i];b.addEventListener("click",()=>{if(!sel||b.classList.contains("ok"))return;
    if(+sel.dataset.k===key){sel.classList.remove("sel");sel.classList.add("ok");b.classList.add("ok");sel=null;if(++done===3)$("#mDone").classList.add("on")}
