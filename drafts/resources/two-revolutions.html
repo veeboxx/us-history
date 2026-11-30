@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Revolutions: America and France · US History</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F8F3EC; --navy:#042B58; --navy-2:#06386f; --night:#021a36; --brick:#B83A26; --gold:#EF9B0C;
+  --surface:#F2EAD9; --card:#FDFBF5; --abyss:#EFE3CE; --muted:#5b6b7c; --line:#dccfb6;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif; --body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif; --serif:'Instrument Serif',Georgia,serif;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--cream);color:var(--navy);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 20px;color:#fff;background:linear-gradient(#021a36e8,#021a36b0);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff1a;transition:transform .4s var(--ease)}
+.bar.hide{transform:translateY(-100%)}
+.bar a,.bar button{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#ffffffcc;text-decoration:none;padding:6px 10px;border-radius:999px}
+.bar a:hover,.bar button:hover{color:#fff;background:#ffffff1f}
+.bar .title{font-family:var(--display);font-size:1.15rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid #ffffff80;transition:.4s var(--ease)}
+.dots i.v{background:#ffffff66}.dots i.d{background:var(--gold);border-color:var(--gold);box-shadow:0 0 10px var(--gold)}
+@media(max-width:640px){.bar .hide-s{display:none}.bar{padding:8px 12px}}
+
+/* ---------- views ---------- */
+.view{display:none;min-height:100vh}
+.view.on{display:block;animation:viewIn .7s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ---------- cover ---------- */
+#cover{position:relative;color:#fff;background:var(--night);overflow:hidden;display:none}
+#cover.on{display:grid;place-items:center;text-align:center;padding:90px 20px 60px}
+#cover .bg{position:absolute;inset:-4%;background:url(__A__hero-henry-lithograph.webp) center/cover;filter:saturate(.7) brightness(.42) blur(3px);transform:scale(1.06)}
+#cover:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#02142c00 0%,#021a36d9 78%),linear-gradient(#021a3600 55%,#021a36)}
+#cover .in{position:relative;z-index:2;max-width:880px}
+.kicker{font-family:var(--display);font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-size:clamp(.9rem,2.2vw,1.2rem)}
+#cover h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(3.2rem,12vw,8.5rem);line-height:.88;letter-spacing:.01em;margin:.2em 0 .1em;text-shadow:0 8px 40px #000a}
+#cover h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:var(--gold);font-size:.52em;letter-spacing:0;margin-top:.1em}
+#cover p.lede{font-size:clamp(1rem,2.2vw,1.25rem);color:#ffffffd9;max-width:620px;margin:1.2em auto 1.8em}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--night);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.9rem;padding:14px 28px;border-radius:999px;transition:transform .3s var(--ease),box-shadow .3s;box-shadow:0 6px 24px #ef9b0c55}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 34px #ef9b0c88}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor;box-shadow:none}
+.btn.small{padding:9px 18px;font-size:.78rem}
+.namebox{display:inline-flex;gap:10px;align-items:center;margin-bottom:22px;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;padding:6px 8px 6px 18px}
+.namebox input{background:transparent;border:0;color:#fff;font:inherit;width:200px;outline:none}
+.namebox input::placeholder{color:#ffffff99}
+.how{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px;font-size:.85rem;color:#ffffffb8}
+.how span{border:1px solid #ffffff33;border-radius:999px;padding:6px 14px;background:#ffffff0d}
+
+/* ---------- hub ---------- */
+#hub{background:radial-gradient(circle at 20% 0,#0a4a8f55,transparent 50%),radial-gradient(circle at 90% 60%,#b83a2640,transparent 45%),var(--night);color:#fff;padding:110px 20px 100px;position:relative;overflow:hidden}
+#hub:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff40 1px,transparent 1.2px);background-size:46px 46px;opacity:.18;mask-image:linear-gradient(#000,transparent 85%)}
+.hub-head{position:relative;text-align:center;max-width:720px;margin:0 auto 60px}
+.hub-head h2{font-family:var(--display);font-size:clamp(2.4rem,7vw,4.4rem);text-transform:uppercase;line-height:1}
+.hub-head p{color:#ffffffb8;margin-top:10px}
+.road{position:relative;max-width:980px;margin:0 auto;display:grid;gap:34px}
+.road:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:3px dashed #ef9b0c66;transform:translateX(-50%)}
+.stop{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.stop .node{position:absolute;left:50%;top:50%;width:46px;height:46px;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;background:var(--night);border:3px solid var(--gold);font-family:var(--display);font-weight:700;font-size:1.3rem;color:var(--gold);z-index:2;transition:.4s var(--ease)}
+.stop.done .node{background:var(--gold);color:var(--night);box-shadow:0 0 0 6px #ef9b0c33,0 0 26px var(--gold)}
+.stop .card{grid-column:1;margin-right:48px;text-align:right}
+.stop:nth-child(even) .card{grid-column:2;margin-right:0;margin-left:48px;text-align:left}
+.card{position:relative;display:block;color:inherit;text-decoration:none;text-align:left;border-radius:18px;overflow:hidden;background:var(--navy);border:1px solid #ffffff22;box-shadow:0 10px 40px #0007;transition:transform .5s var(--ease),border-color .3s;cursor:pointer;isolation:isolate}
+.card .pic{height:170px;background-size:cover;background-position:center 25%;filter:saturate(.85);transition:transform .8s var(--ease),filter .4s}
+.card:hover{transform:translateY(-8px) rotate(-.4deg);border-color:var(--gold)}
+.card:hover .pic{transform:scale(1.08);filter:saturate(1.1)}
+.card .txt{padding:16px 20px 20px;position:relative;background:linear-gradient(#042b58,#031f40)}
+.card small{font-family:var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-size:.9rem}
+.card h3{font-family:var(--display);font-size:1.9rem;line-height:1.05;text-transform:uppercase;margin:2px 0 6px}
+.card p{font-size:.9rem;color:#ffffffc4}
+.card .tag{position:absolute;right:12px;top:12px;background:var(--gold);color:var(--night);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;display:none}
+.stop.done .card .tag{display:block}
+.finish{position:relative;text-align:center;margin-top:60px;max-width:640px;margin-inline:auto}
+.finish p{color:#ffffffb8;margin-bottom:16px}
+@media(max-width:760px){
+  .road:before{left:22px}.stop{grid-template-columns:1fr;padding-left:56px}
+  .stop .node{left:22px;top:30px;transform:translate(-50%,0)}
+  .stop .card,.stop:nth-child(even) .card{grid-column:1;margin:0;text-align:left}
+}
+
+/* ---------- chapter ---------- */
+.hero{position:relative;color:#fff;min-height:68vh;display:flex;align-items:flex-end;padding:120px 24px 54px;background:var(--night);overflow:hidden}
+.hero .bg{position:absolute;inset:-6% 0;background-size:cover;background-position:center 30%;filter:brightness(.52) saturate(.9);will-change:transform}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#021a3600 20%,#021a36f0)}
+.hero .in{position:relative;z-index:2;max-width:1000px;margin:0 auto;width:100%}
+.hero .num{font-family:var(--display);color:var(--gold);letter-spacing:.3em;text-transform:uppercase}
+.hero h1{font-family:var(--display);text-transform:uppercase;font-size:clamp(2.8rem,9vw,6.4rem);line-height:.92;margin:.1em 0 .2em;text-shadow:0 6px 30px #0009}
+.hero p{max-width:640px;font-size:1.1rem;color:#ffffffdb}
+.hero .credit{position:absolute;right:14px;bottom:8px;font-size:.68rem;color:#ffffff99;z-index:2;text-align:right;max-width:60%}
+.page{max-width:980px;margin:0 auto;padding:60px 22px 40px}
+.page.wide{max-width:1180px}
+.block{margin:0 0 64px}
+.block>h2{font-family:var(--display);font-size:clamp(1.8rem,4.4vw,2.8rem);text-transform:uppercase;line-height:1;margin-bottom:6px;display:flex;align-items:center;gap:14px}
+.block>h2:after{content:"";height:3px;flex:1;background:linear-gradient(90deg,var(--gold),transparent);border-radius:3px}
+.block>.sub{color:var(--muted);margin-bottom:22px;max-width:680px}
+.block p{max-width:70ch;margin-bottom:1em}
+.lead{font-family:var(--serif);font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.35;max-width:36em}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 30px #042b5812}
+.panel h3{font-family:var(--display);font-size:1.5rem;text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+.fig{position:relative;border-radius:16px;overflow:hidden;background:var(--abyss);box-shadow:0 14px 40px #042b5833}
+.fig img{width:100%}
+.fig figcaption{font-size:.74rem;color:var(--muted);padding:8px 12px;background:var(--surface)}
+.pill{display:inline-block;font-family:var(--display);letter-spacing:.15em;text-transform:uppercase;font-size:.85rem;background:var(--navy);color:var(--gold);padding:3px 12px;border-radius:999px;margin-bottom:8px}
+.chapter-end{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;padding:30px 0 70px}
+
+/* glossary */
+.gl{border-bottom:2px dotted var(--brick);color:inherit;cursor:help;position:relative;background:linear-gradient(transparent 70%,#ef9b0c33 0);white-space:nowrap}
+.gl:hover,.gl:focus,.gl.open{background:#ef9b0c55}
+.tip{position:fixed;z-index:80;max-width:280px;background:var(--night);color:#fff;font-size:.85rem;line-height:1.45;padding:12px 14px;border-radius:12px;box-shadow:0 14px 40px #0008;border:1px solid var(--gold);pointer-events:none;opacity:0;transform:translateY(6px);transition:.2s var(--ease)}
+.tip.on{opacity:1;transform:none}
+.tip b{font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);display:block;font-size:.95rem}
+
+/* reading */
+.reading{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #042b5812}
+.reading>.head{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:18px 22px;background:var(--navy);color:#fff}
+.reading .head:before{content:"READ";font-family:var(--display);letter-spacing:.18em;font-size:.85rem;background:var(--gold);color:var(--night);border-radius:999px;padding:2px 12px;font-weight:700}
+.reading .head b{font-family:var(--display);font-size:1.35rem;letter-spacing:.04em;text-transform:uppercase;flex:1}
+.reading .head span{font-size:.78rem;color:#ffffffb0}
+.reading .txt{padding:8px 26px 26px;font-size:var(--rs,1.06rem);line-height:1.75}
+.reading .txt p{margin:1em 0;max-width:68ch}
+.reading .txt p:first-child:first-letter{font-family:var(--display);float:left;font-size:4.2em;line-height:.8;padding:.08em .1em 0 0;color:var(--brick);font-weight:700}
+.reading .txt ol{margin:1em 0 1em 1.4em;max-width:62ch}.reading .txt li{margin:.4em 0;padding-left:.3em}
+.reading .tools{display:flex;gap:8px;justify-content:flex-end;padding:10px 22px 0}
+.reading .tools button{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:700;font-size:.85rem;background:#fff}
+.reading .tools button:hover{background:var(--gold)}
+
+/* question cards */
+.qcard{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--brick);border-radius:14px;padding:18px 20px;margin:16px 0;transition:border-color .4s,box-shadow .4s}
+.qcard:focus-within{border-color:var(--gold);border-left-color:var(--brick);box-shadow:0 0 0 4px #ef9b0c33}
+.qcard.has{border-left-color:#2a8a4a}
+.qcard .ql{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--brick);font-size:.9rem}
+.qcard.has .ql{color:#2a8a4a}
+.qcard .qt{font-weight:600;margin:2px 0 10px}
+.qcard textarea{width:100%;min-height:84px;resize:vertical;font:inherit;font-size:.98rem;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.qcard textarea:focus{outline:none;border-color:var(--gold)}
+.saved{font-size:.72rem;color:var(--muted);height:1em;margin-top:4px;transition:opacity .4s}
+.qhead{display:flex;align-items:center;gap:12px;margin:34px 0 4px}
+.qhead h3{font-family:var(--display);font-size:1.6rem;text-transform:uppercase}
+.qhead .bubble{background:var(--brick);color:#fff;border-radius:999px;font-size:.78rem;font-weight:700;padding:3px 12px;letter-spacing:.06em}
+.meter{height:8px;background:var(--abyss);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brick),var(--gold));transition:width .8s var(--ease)}
+
+/* audio / speech */
+.stage{background:radial-gradient(ellipse at top,#0b4a8f,transparent 60%),var(--night);color:#fff;border-radius:24px;overflow:hidden;box-shadow:0 24px 70px #021a3699}
+.player{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid #ffffff22;background:#00000026}
+.play{width:62px;height:62px;border-radius:50%;background:var(--gold);color:var(--night);display:grid;place-items:center;flex:none;transition:transform .3s var(--ease),box-shadow .3s;box-shadow:0 0 0 0 #ef9b0c80;animation:none}
+.play:hover{transform:scale(1.08)}
+.playing .play{animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 16px #ef9b0c00}100%{box-shadow:0 0 0 0 #ef9b0c00}}
+.play svg{width:26px;height:26px;fill:currentColor}
+.scrub{flex:1;min-width:200px}
+.track{position:relative;height:36px;cursor:pointer;touch-action:none}
+.track .rail{position:absolute;left:0;right:0;top:15px;height:6px;border-radius:6px;background:#ffffff2e;overflow:hidden}
+.track .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--brick),var(--gold))}
+.track .tick{position:absolute;top:11px;width:2px;height:14px;background:#ffffff55}
+.track .knob{position:absolute;top:9px;width:18px;height:18px;border-radius:50%;background:#fff;margin-left:-9px;box-shadow:0 0 12px var(--gold)}
+.times{display:flex;justify-content:space-between;font-size:.75rem;color:#ffffffa8;font-variant-numeric:tabular-nums}
+.ctl{display:flex;gap:8px;align-items:center;font-size:.78rem}
+.ctl button{border:1px solid #ffffff55;border-radius:999px;padding:5px 12px;font-weight:700;color:#fff}
+.ctl button.on,.ctl button:hover{background:var(--gold);color:var(--night);border-color:var(--gold)}
+.speech{max-height:min(64vh,560px);overflow-y:auto;padding:28px clamp(18px,4vw,48px) 40px;font-family:var(--serif);font-size:clamp(1.3rem,2.7vw,1.85rem);line-height:1.5;scroll-behavior:smooth;position:relative}
+.speech p{margin-bottom:1.1em}
+.speech .s{cursor:pointer;color:#ffffff66;transition:color .5s,text-shadow .5s;border-radius:6px}
+.speech .s:hover{color:#ffffffb3}
+.speech .s.past{color:#ffffffa6}
+.speech .s.now{color:#fff;text-shadow:0 0 22px #ef9b0c66}
+.speech .w{transition:color .15s}
+.speech .s.now .w.dn{color:#fff}.speech .s.now .w{color:#ffffff80}
+.speech .s.now .w.cur{color:var(--gold);text-shadow:0 0 16px var(--gold)}
+.speech .s.big.now{font-size:1.25em}
+.speech .gl{border-bottom-color:var(--gold);color:inherit;background:none}
+.speech::-webkit-scrollbar{width:8px}.speech::-webkit-scrollbar-thumb{background:#ffffff40;border-radius:8px}
+.vocabrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{border:1.5px solid var(--navy);border-radius:999px;padding:6px 16px;font-weight:700;font-size:.85rem;background:#fff;transition:.3s var(--ease)}
+.chip:hover,.chip.on{background:var(--navy);color:#fff;transform:translateY(-2px)}
+
+/* flip cards / weapons */
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.flip{perspective:1200px;height:380px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 34px #042b5822}
+.flip .f{background:var(--card);display:flex;flex-direction:column}
+.flip .f .im{flex:1;display:grid;place-items:center;background:radial-gradient(circle,#fff,var(--abyss));padding:14px}
+.flip .f .im img{max-height:200px;object-fit:contain;filter:drop-shadow(0 12px 14px #0004);transition:transform .6s var(--ease)}
+.flip:hover .im img{transform:rotate(-3deg) scale(1.06)}
+.flip .f h3{padding:14px 18px;font-family:var(--display);font-size:1.7rem;text-transform:uppercase;background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center}
+.flip .f h3 span{font-size:.7rem;letter-spacing:.14em;color:var(--gold)}
+.flip .b{transform:rotateY(180deg);background:var(--navy);color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.flip .b h3{font-family:var(--display);color:var(--gold);font-size:1.6rem;text-transform:uppercase}
+.flip .b li{margin:6px 0 6px 18px}
+
+/* musket game */
+.game{background:var(--night);color:#fff;border-radius:24px;padding:clamp(18px,3vw,34px);position:relative;overflow:hidden}
+.game:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 0,#b83a2644,transparent 50%)}
+.game>*{position:relative}
+.game h3{font-family:var(--display);font-size:1.9rem;text-transform:uppercase}
+.game .stats{display:flex;gap:22px;flex-wrap:wrap;margin:10px 0 18px;font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.game .stats b{font-size:1.7rem;color:#fff;margin-left:6px;font-variant-numeric:tabular-nums}
+.gcols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.gcols{grid-template-columns:1fr}}
+.gcols h4{font-family:var(--display);letter-spacing:.12em;text-transform:uppercase;color:#ffffffb0;margin-bottom:8px}
+.bank,.seq{display:flex;flex-direction:column;gap:8px;min-height:60px}
+.step{display:flex;align-items:center;gap:12px;text-align:left;background:#ffffff12;border:1.5px solid #ffffff30;border-radius:12px;padding:10px 14px;transition:.3s var(--ease);font-size:.92rem}
+.bank .step:hover{background:#ef9b0c33;border-color:var(--gold);transform:translateX(4px)}
+.step.bad{animation:shake .45s;border-color:var(--brick);background:#b83a2655}
+.step .n{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--night);display:grid;place-items:center;font-weight:700;flex:none;font-size:.8rem}
+.seq .step{background:#2a8a4a33;border-color:#4ac27a;animation:pop .5s var(--ease)}
+.seq .slot{border:1.5px dashed #ffffff35;border-radius:12px;padding:10px 14px;color:#ffffff55;font-size:.85rem;display:flex;gap:12px;align-items:center}
+.seq .slot span{width:28px;height:28px;border-radius:50%;border:1.5px dashed #ffffff40;display:grid;place-items:center;font-size:.8rem}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.result{margin-top:18px;padding:18px;border-radius:14px;background:#ef9b0c1f;border:1px solid var(--gold);display:none}
+.result.on{display:block;animation:pop .6s var(--ease)}
+.fire{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px}
+.flash{position:relative;width:120px;height:60px}
+.flash i{position:absolute;left:0;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;opacity:0}
+.flash.go i{animation:smoke 2.4s ease-out forwards}
+.flash.go i:nth-child(1){background:#ffe39a;box-shadow:0 0 30px 14px #ef9b0c;animation:muz .35s ease-out forwards}
+.flash.go i:nth-child(2){animation-delay:.1s}.flash.go i:nth-child(3){animation-delay:.25s}.flash.go i:nth-child(4){animation-delay:.4s}
+@keyframes muz{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(3.4)}}
+@keyframes smoke{0%{opacity:.85;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(100px,-26px) scale(5);background:#cfd5db}}
+.sim{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:center}
+@media(max-width:760px){.sim{grid-template-columns:1fr}}
+.sim canvas{width:100%;height:auto;border-radius:14px;background:linear-gradient(#cfe0ee,#e8dcc1 62%,#b9a67c 62%);border:1px solid var(--line)}
+.sim input[type=range]{width:100%;accent-color:var(--brick)}
+.sim .btns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.sim .readout{font-family:var(--display);font-size:1.5rem;text-transform:uppercase;letter-spacing:.05em}
+.sim .note{font-size:.76rem;color:var(--muted)}
+
+/* bars */
+.bars{display:grid;gap:16px}
+.bar2 label{display:flex;justify-content:space-between;font-weight:600;font-size:.9rem;margin-bottom:4px}
+.bar2 .tr{height:26px;background:var(--abyss);border-radius:8px;overflow:hidden}
+.bar2 .tr i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--navy),var(--navy-2));transition:width 1.6s var(--ease)}
+.bar2.b i{background:linear-gradient(90deg,var(--brick),var(--gold))}
+.in .bar2 .tr i{width:var(--w)}
+
+/* king / parliament */
+.gov{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch}
+@media(max-width:820px){.gov{grid-template-columns:1fr}.gov .link{transform:rotate(90deg);margin:auto}}
+.gov .link{display:grid;place-items:center;text-align:center;font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--brick);font-size:1rem}
+.gov .link svg{width:70px;height:30px;stroke:var(--brick);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 6px}
+.gov .panel{padding:0;overflow:hidden}
+.gov .panel .im{height:230px;background-size:cover;background-position:center 20%}
+.gov .panel .tx{padding:20px 24px}
+.gov ul{margin:8px 0 0 18px}.gov li{margin:6px 0}
+
+.quotes{position:relative;background:var(--night);color:#fff;border-radius:22px;padding:34px clamp(20px,5vw,56px) 24px;overflow:hidden}
+.quotes:before{content:"“";position:absolute;left:18px;top:-30px;font-family:var(--serif);font-size:15rem;color:#ef9b0c33;line-height:1}
+.quotes .qq{position:relative;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.quotes blockquote{font-family:var(--serif);font-size:clamp(1.3rem,3vw,2rem);line-height:1.4;animation:pop .7s var(--ease) both}
+.quotes cite{display:block;margin-top:12px;font-style:normal;font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.qnav{display:flex;align-items:center;gap:12px;margin-top:14px}
+.qnav button{width:42px;height:42px;border-radius:50%;border:1.5px solid #ffffff66;color:#fff;font-size:1.2rem}
+.qnav button:hover{background:var(--gold);color:var(--night)}
+.qnav .d{display:flex;gap:6px;flex:1;justify-content:center}
+.qnav .d i{width:9px;height:9px;border-radius:50%;background:#ffffff44;cursor:pointer}.qnav .d i.on{background:var(--gold)}
+.chart2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.chart2{grid-template-columns:1fr}}
+.chart2 .qcard{margin:0}
+
+/* route map */
+.route{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.route{grid-template-columns:1fr}}
+.map{background:radial-gradient(circle at 50% 40%,#f2e6c9,#e2cfa3);border:1px solid var(--line);border-radius:20px;padding:10px;position:relative;box-shadow:inset 0 0 60px #8a6f5233,0 10px 34px #042b5820}
+.map svg{width:100%;height:auto;display:block}
+.map .ocean{fill:#9fc3d8}
+.map text{font-family:var(--display);font-weight:700;letter-spacing:.1em;text-transform:uppercase;fill:var(--navy);font-size:19px;paint-order:stroke;stroke:#f5ecd6;stroke-width:5px}
+.map .path{fill:none;stroke-width:5;stroke-linecap:round}
+.map .go{stroke:var(--navy)}.map .back{stroke:var(--brick);stroke-dasharray:2 11}
+.map .pt{fill:var(--cream);stroke:var(--navy);stroke-width:4;transition:.5s var(--ease)}
+.map .pt.on{fill:var(--gold);r:14}
+.map .pulse{fill:none;stroke:var(--brick);stroke-width:3;opacity:0}
+.map .pulse.on{animation:ring 1.6s infinite}
+@keyframes ring{0%{r:10;opacity:.9}100%{r:42;opacity:0}}
+.steps{display:grid;gap:10px}
+.steps button{text-align:left;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;transition:.4s var(--ease)}
+.steps button .t{font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--brick);font-size:.9rem;display:block}
+.steps button b{display:block;line-height:1.25}
+.steps button p{display:none;margin:.5em 0 0;font-size:.92rem}
+.steps button.on{background:var(--navy);color:#fff;border-color:var(--gold);transform:translateX(6px)}
+.steps button.on .t{color:var(--gold)}.steps button.on p{display:block;animation:pop .5s var(--ease)}
+.steps .n{width:30px;height:30px;border-radius:50%;background:var(--abyss);display:grid;place-items:center;font-weight:700;flex:none;color:var(--navy)}
+.steps .on .n{background:var(--gold)}
+.tally{display:none;margin-top:20px}.tally.on{display:block}
+.tally .row{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:12px;margin:8px 0}
+.tally .seg{display:flex;height:30px;border-radius:8px;overflow:hidden;background:var(--abyss)}
+.tally .seg i{display:grid;place-items:center;color:#fff;font-size:.72rem;font-weight:700;width:0;transition:width 1.4s var(--ease)}
+.tally.on .seg i{width:var(--w)}
+.tally .k{background:#7a1c10}.tally .wd{background:var(--brick)}.tally .ms{background:var(--gold);color:var(--night)!important}
+.tally .col .k{background:#0a2f5e}.tally .col .wd{background:#2a64a8}.tally .col .ms{background:#8fb6e2;color:var(--night)!important}
+.legend{font-size:.76rem;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+
+/* timeline */
+.tl{position:relative}
+.tl .scroller{display:flex;gap:0;overflow-x:auto;padding:30px 4px 10px;scroll-snap-type:x proximity}
+.tl .scroller::-webkit-scrollbar{height:8px}.tl .scroller::-webkit-scrollbar-thumb{background:var(--gold);border-radius:8px}
+.tl .ev{flex:0 0 150px;scroll-snap-align:center;position:relative;text-align:center;padding-top:34px}
+.tl .ev:before{content:"";position:absolute;left:0;right:0;top:11px;height:4px;background:var(--navy)}
+.tl .ev:first-child:before{left:50%}.tl .ev:last-child:before{right:50%}
+.tl .ev .dot{position:absolute;left:50%;top:0;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--cream);border:4px solid var(--navy);transition:.4s var(--ease);z-index:2}
+.tl .ev.on .dot{background:var(--gold);border-color:var(--brick);transform:scale(1.4);box-shadow:0 0 0 6px #ef9b0c44}
+.tl .ev button{display:block;width:100%;padding:4px 6px;border-radius:10px}
+.tl .ev button:hover{background:var(--abyss)}
+.tl .yr{font-family:var(--display);font-size:1.7rem;font-weight:700;color:var(--brick);line-height:1}
+.tl .nm{font-size:.82rem;font-weight:600;line-height:1.25;margin-top:2px}
+.tl .detail{background:var(--navy);color:#fff;border-radius:18px;padding:22px 26px;margin-top:14px;min-height:130px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.tl .detail .big{font-family:var(--display);font-size:clamp(2.6rem,7vw,4.6rem);color:var(--gold);line-height:.9}
+.tl .detail h4{font-family:var(--display);font-size:1.7rem;text-transform:uppercase}
+.tl .detail p{color:#ffffffd0;margin:4px 0 0;max-width:60ch}
+@media(max-width:600px){.tl .detail{grid-template-columns:1fr}}
+
+/* people & venn */
+.people{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.people{grid-template-columns:1fr}}
+.person{position:relative;border-radius:20px;overflow:hidden;color:#fff;min-height:420px;display:flex;align-items:flex-end;box-shadow:0 18px 50px #042b5840}
+.person .bg{position:absolute;inset:0;background-size:cover;background-position:center 18%;transition:transform 1.2s var(--ease)}
+.person:hover .bg{transform:scale(1.06)}
+.person:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 30%,#021a36f2)}
+.person .tx{position:relative;z-index:2;padding:24px}
+.person h3{font-family:var(--display);font-size:2.4rem;line-height:1;text-transform:uppercase}
+.person small{font-family:var(--display);color:var(--gold);letter-spacing:.2em;text-transform:uppercase}
+.venn{position:relative;height:150px;max-width:520px;margin:10px auto 0}
+.venn i{position:absolute;top:0;width:62%;height:150px;border-radius:50%;mix-blend-mode:multiply;opacity:.9}
+.venn i:first-child{left:0;background:#b83a26aa}.venn i:nth-child(2){right:0;background:#042b58aa}
+.venn span{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--display);color:#fff;letter-spacing:.1em;text-transform:uppercase;font-size:1rem;text-align:center;line-height:1.1}
+.vennq{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:6px}
+@media(max-width:760px){.vennq{grid-template-columns:1fr}}
+.vennq .qcard{margin:0;border-left-width:2px}
+.vennq .qcard:nth-child(1){border-top:8px solid var(--brick)}.vennq .qcard:nth-child(2){border-top:8px solid var(--gold)}.vennq .qcard:nth-child(3){border-top:8px solid var(--navy)}
+
+/* congress */
+.chain{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.chain i{align-self:center;font-style:normal;font-size:2rem;color:var(--gold)}
+.chain button{flex:1;min-width:160px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 18px;transition:.4s var(--ease)}
+.chain .y{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--brick);display:block}
+.chain b{font-family:var(--display);font-size:1.5rem;text-transform:uppercase;line-height:1.1}
+.chain button.on{background:var(--navy);color:#fff;border-color:var(--gold);transform:translateY(-4px)}.chain button.on .y{color:var(--gold)}
+.chaintxt{background:var(--abyss);border-radius:14px;padding:18px 22px;margin-top:14px;min-height:92px;animation:pop .5s var(--ease)}
+.colonies{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:22px 0 8px}
+.col{border:2px solid var(--navy);border-radius:12px;padding:10px 12px;text-align:center;font-weight:700;background:var(--card);transition:.35s var(--ease);font-size:.9rem}
+.col small{display:block;font-weight:600;color:var(--muted);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
+.col:hover,.col.on{background:var(--navy);color:#fff;transform:translateY(-3px)}.col:hover small,.col.on small{color:var(--gold)}
+.col.no{border-style:dashed;border-color:var(--brick);color:var(--brick);background:#b83a2610}
+.col.no.on{background:var(--brick);color:#fff}
+.note2{min-height:3em;color:var(--muted);font-size:.9rem}
+.dels{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:10px}
+.del{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px #042b5812;transition:transform .4s var(--ease)}
+.del:hover{transform:translateY(-6px)}
+.del .ph{height:150px;background-size:cover;background-position:center 20%;background-color:var(--navy)}
+.del .ph.init{display:grid;place-items:center;font-family:var(--display);font-size:3.4rem;color:var(--gold);background:linear-gradient(135deg,var(--navy),var(--navy-2))}
+.del .tx{padding:12px 16px 16px}.del small{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--brick)}
+.del h4{font-family:var(--display);font-size:1.4rem;text-transform:uppercase;line-height:1.1}.del p{font-size:.85rem;margin:4px 0 0;color:var(--muted)}
+.del.star{border-color:var(--gold);box-shadow:0 0 0 3px #ef9b0c44}
+.match{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+@media(max-width:760px){.match{grid-template-columns:1fr}}
+.mcol{display:grid;gap:12px;align-content:start}
+.mq,.mm{text-align:left;border-radius:14px;padding:16px 18px;border:2px solid var(--line);background:var(--card);transition:.35s var(--ease)}
+.mq{font-family:var(--serif);font-size:1.25rem;line-height:1.35}
+.mm{font-weight:600}
+.mq:hover,.mm:hover{border-color:var(--gold)}
+.mq.sel{background:var(--navy);color:#fff;border-color:var(--gold);transform:translateX(6px)}
+.mq.ok,.mm.ok{background:#2a8a4a1f;border-color:#2a8a4a}
+.mm.bad{animation:shake .45s;border-color:var(--brick)}
+.mq.ok:after{content:" ✓";color:#2a8a4a;font-family:var(--body);font-weight:700}
+.mdone{display:none;margin:14px 0 6px;padding:14px 18px;border-radius:12px;background:#2a8a4a1f;border:1px solid #2a8a4a;font-weight:600}.mdone.on{display:block;animation:pop .5s var(--ease)}
+/* misc */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:700px){.cmp{grid-template-columns:1fr}}
+.donebtn.done{background:#2a8a4a;color:#fff;box-shadow:none}
+footer.f{text-align:center;color:var(--muted);font-size:.78rem;padding:30px 20px 60px;max-width:760px;margin:0 auto}
+footer.f a{color:inherit}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);background:var(--night);color:#fff;padding:12px 22px;border-radius:999px;border:1px solid var(--gold);z-index:90;opacity:0;transition:.5s var(--ease);font-weight:600}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+/* two-revolutions additions */
+.bg.split{background:linear-gradient(90deg,#0a2f5e 50%,#7a1c10 50%)}
+#cover .bg.split{background:linear-gradient(105deg,#0a2f5e 48%,#7a1c10 52%);filter:none;opacity:.9}
+.hero .bg.split{filter:none}
+.hero .bg .h1,.hero .bg .h2{position:absolute;top:0;bottom:0;background-size:cover;background-position:center 30%;filter:brightness(.55) saturate(.9)}
+.hero .bg .h1{left:0;right:50%;clip-path:polygon(0 0,100% 0,96% 100%,0 100%)}
+.hero .bg .h2{left:50%;right:0;clip-path:polygon(4% 0,100% 0,100% 100%,0 100%)}
+.hero .bg .h1{right:48%}.hero .bg .h2{left:48%}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:860px){.duo{grid-template-columns:1fr}}
+.reading.us .head{background:var(--navy)}
+.reading.fr .head{background:#7a1c10}
+.reading.fr .txt p:first-child:first-letter{color:var(--navy)}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px}
+.swatch.us{background:var(--navy)}.swatch.fr{background:var(--brick)}
+/* cause cards */
+.causes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.cc{text-align:left;border:2px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--card);transition:.4s var(--ease);position:relative;overflow:hidden}
+.cc:hover{transform:translateY(-4px)}
+.cc .tagc{display:none;font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;margin-top:8px;font-weight:700}
+.cc.rev{color:#fff}.cc.rev .tagc{display:block}
+.cc.rev.us{background:var(--navy);border-color:var(--navy)}.cc.rev.fr{background:#7a1c10;border-color:#7a1c10}
+.cc.rev.both{background:linear-gradient(105deg,var(--navy) 50%,#7a1c10 50%);border-color:var(--gold)}
+.cc b{display:block;line-height:1.25}.cc span.d{font-size:.85rem;opacity:.9}
+/* zipper timeline */
+.zip{position:relative;display:grid;gap:10px;padding:10px 0}
+.zip:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;background:linear-gradient(var(--navy),var(--brick));transform:translateX(-50%);border-radius:4px}
+.zr{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;min-height:62px}
+.zr .yr{justify-self:center;z-index:2;background:var(--cream);border:3px solid var(--gold);border-radius:999px;font-family:var(--display);font-weight:700;font-size:1.05rem;padding:2px 8px;color:var(--navy)}
+.ev2{text-align:left;border-radius:14px;padding:10px 14px;border:2px solid var(--line);background:var(--card);transition:.4s var(--ease);font-size:.92rem;font-weight:600;line-height:1.25;width:100%}
+.ev2 small{display:block;font-weight:400;color:var(--muted);max-height:0;overflow:hidden;opacity:0;transition:.5s var(--ease)}
+.ev2.on small{max-height:240px;opacity:1;margin-top:6px;color:inherit}
+.ev2.us{grid-column:1;border-right:6px solid var(--navy)}
+.ev2.fr{grid-column:3;border-left:6px solid var(--brick)}
+.ev2.us.on{background:var(--navy);color:#fff}.ev2.fr.on{background:#7a1c10;color:#fff}
+.ev2:hover{transform:scale(1.02)}
+.zr.sp .ev2.us{grid-column:1}.zr.sp .ev2.fr{grid-column:3}
+@media(max-width:700px){.zip:before{left:34px}.zr{grid-template-columns:70px 1fr}.zr .yr{grid-column:1;grid-row:1}.zr .ev2{grid-column:2!important;margin-bottom:6px}.zr .ev2.us{border-right:2px solid var(--line);border-left:6px solid var(--navy)}}
+/* ideas */
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+@media(max-width:760px){.ideas{grid-template-columns:1fr}}
+.ic{border-radius:16px;padding:16px 18px;border:2px solid var(--line);background:var(--card);transition:.4s}
+.ic.us{border-top:8px solid var(--navy)}.ic.fr{border-top:8px solid var(--brick)}
+.ic .src{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:var(--muted)}
+.ic blockquote{font-family:var(--serif);font-size:1.25rem;line-height:1.35;margin:6px 0 12px}
+.ic .tags{display:flex;gap:8px;flex-wrap:wrap}
+.ic .tags button{border:1.5px solid var(--navy);border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:700;background:#fff;transition:.3s}
+.ic .tags button:hover{background:var(--abyss)}
+.ic .tags button.bad{animation:shake .45s;border-color:var(--brick);background:#b83a2622}
+.ic.ok{background:#2a8a4a14;border-color:#2a8a4a}.ic.ok .tags button{display:none}
+.ic .got{display:none;font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;color:#2a8a4a;font-weight:700}
+.ic.ok .got{display:block}
+/* scoreboard */
+.score{display:grid;gap:12px}
+.sr2{perspective:1000px;height:150px;cursor:pointer}
+.sr2 .in2{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s var(--ease)}
+.sr2.on .in2{transform:rotateX(180deg)}
+.sr2 .a,.sr2 .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;padding:0 24px;border:1px solid var(--line);box-shadow:0 6px 20px #042b5812}
+.sr2 .a{background:var(--card);font-family:var(--display);font-size:1.7rem;text-transform:uppercase;letter-spacing:.04em;justify-content:space-between}
+.sr2 .a i{font-style:normal;font-size:.8rem;letter-spacing:.14em;color:var(--brick)}
+.sr2 .b{transform:rotateX(180deg);display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden}
+.sr2 .b>div{padding:14px 20px;font-size:.92rem;line-height:1.35;display:flex;flex-direction:column;justify-content:center}
+.sr2 .b .u{background:var(--navy);color:#fff}.sr2 .b .f{background:#7a1c10;color:#fff}
+.sr2 .b b{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-size:.85rem}
+@media(max-width:700px){.sr2{height:300px}.sr2 .b{grid-template-columns:1fr}}
+/* sorter */
+.sorter{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.sbank{display:flex;flex-wrap:wrap;gap:10px;min-height:56px;padding:12px;border-radius:14px;background:var(--abyss);margin-bottom:16px}
+.fact{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.88rem;font-weight:600;line-height:1.3;max-width:340px;transition:.3s var(--ease)}
+.fact:hover{border-color:var(--gold)}
+.fact.sel{background:var(--navy);color:#fff;border-color:var(--gold);transform:translateY(-3px) scale(1.02)}
+.fact.right{border-color:#2a8a4a;background:#2a8a4a1f}.fact.wrong{border-color:var(--brick);background:#b83a2622}
+.szones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:860px){.szones{grid-template-columns:1fr}}
+.zone{border:2px dashed var(--line);border-radius:16px;padding:10px;min-height:150px;cursor:pointer;transition:.3s}
+.zone h4{font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;font-size:1.3rem;text-align:center;margin-bottom:8px}
+.zone.us{border-color:var(--navy);background:#042b5810}.zone.us h4{color:var(--navy)}
+.zone.fr{border-color:var(--brick);background:#b83a2610}.zone.fr h4{color:var(--brick)}
+.zone.both{border-color:var(--gold);background:linear-gradient(105deg,#042b5812,#b83a2612)}
+.zone.hot{box-shadow:0 0 0 4px #ef9b0c66}
+.zl{display:flex;flex-direction:column;gap:8px}.zl .fact{max-width:none}
+.sbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+#sMsg{font-weight:700}
+.build{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:760px){.build{grid-template-columns:1fr}}
+.wc{font-size:.78rem;color:var(--muted);text-align:right;margin-top:2px}
+#cover h1{font-size:clamp(2.6rem,9vw,6.4rem)}
+@media(max-width:640px){.hero .credit{position:static;max-width:100%;text-align:left;margin-top:14px}.hero{flex-direction:column;justify-content:flex-end;align-items:stretch}}
+
+.tsteps{display:grid;gap:14px}
+.tnav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tnav button{font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:1.05rem;padding:12px 8px;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer;color:var(--navy);transition:.3s var(--ease)}
+.tnav button.on{background:#7a1c10;border-color:#7a1c10;color:#fff}
+.tpanel{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;min-height:230px}
+.tpanel h4{font-family:var(--display);font-size:1.7rem;text-transform:uppercase;margin:0 0 8px;color:#7a1c10}
+.tpanel p{margin:0 0 10px;line-height:1.5}
+.tfig{max-width:210px;margin:auto}
+.tnext{margin-top:6px}
+@media(max-width:760px){.tpanel{grid-template-columns:1fr}.tnav{grid-template-columns:repeat(2,1fr)}#threeV{grid-template-columns:1fr!important}}
+.score.left .sr2{height:250px}
+.cc.rev.myth{background:#7a1c10;border-color:#7a1c10}.cc.rev.fact{background:#2a6a45;border-color:#2a6a45}
+@media(max-width:700px){.score.left .sr2{height:420px}}
+
+.sr2 .b{grid-template-rows:100%}
+.sr2 .b{align-items:stretch}
+@media(max-width:700px){.sr2 .b{grid-template-rows:1fr 1fr}.sr2 .b>div{padding:10px 16px;font-size:.85rem}}
+
+/* ================= THEME: tricolor poster ================= */
+:root{--cream:#f4f0e7;--navy:#0e2a6b;--navy-2:#1a3d94;--night:#070c22;--brick:#d3202b;--gold:#ff4650;--surface:#ece6d8;--card:#fffdf8;--abyss:#e7dfce;--muted:#586079;--line:#d9d1bd;--display:'Bebas Neue','Arial Narrow',sans-serif;--serif:'Libre Baskerville',Georgia,serif}
+#cover h1,.hero h1,.kicker,.hub-head h2,.card h3,.block>h2,.qhead h3,.bar .title,.reading .head b,.tpanel h4,.hero .num,.card small,.stop .node{font-weight:400}
+#cover h1,.hero h1{letter-spacing:.015em;line-height:.9}
+#cover h1 em{font-family:var(--serif);font-size:.34em;letter-spacing:.02em}
+.btn,.play,.ctl button.on,.ctl button:hover,.reading .head:before,.reading .tools button:hover{color:#fff}
+.btn{box-shadow:0 6px 24px #d3202b55}.btn:hover{box-shadow:0 12px 34px #d3202b88}
+.btn.ghost{color:inherit}
+.bar{background:linear-gradient(#070c22f0,#070c22c0)}
+.bar:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#1a3d94 33.3%,#fff 33.3% 66.6%,#d3202b 66.6%)}
+.gl{background:linear-gradient(transparent 70%,#d3202b22 0)}.gl:hover,.gl:focus,.gl.open{background:#d3202b33}
+.block>h2:before{content:"";width:12px;height:.8em;background:var(--brick);transform:skewX(-18deg);flex:none}
+.block>h2:after{background:linear-gradient(90deg,#1a3d94,#d3202b)}
+.block>h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+/* cover */
+#cover .bg.split{opacity:1}
+#cover:after{background:radial-gradient(ellipse at 50% 45%,#070c2288 0%,#070c22e8 82%)}
+/* heroes: full screen */
+.hero{min-height:100svh;padding:120px 5vw 9vh}
+.hero:after{background:linear-gradient(#070c2200 38%,#070c22e8)}
+.hero h1{font-size:clamp(3.6rem,13vw,10rem)}
+.hero p{font-size:clamp(1.05rem,2vw,1.35rem);max-width:700px}
+.hero .in{max-width:1200px}
+.hero .bg .h1,.hero .bg .h2{filter:brightness(.85) saturate(1.08);background-position:center 25%}
+.hero.type .bg.split{background:linear-gradient(105deg,#0e2a6b 49.3%,#f4f0e7 49.3% 50.7%,#d3202b 50.7%);inset:0}
+.hero.type .bg.split:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(105deg,#ffffff0a 0 2px,transparent 2px 22px)}
+.hero.type:after{background:linear-gradient(#070c2200 55%,#070c2288)}
+/* full-bleed scenes and bands */
+.scene,.band{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--img) center/cover no-repeat}
+@media(hover:hover) and (min-width:900px){.scene,.band:not(.paper){background-attachment:fixed}}
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e2a6be6 0%,#0e2a6b00 70%)}
+.scene.fr:before{background:linear-gradient(90deg,#8e1018e6 0%,#8e101800 70%)}
+.scene.r{justify-content:flex-end}
+.scene.r:before{background:linear-gradient(270deg,#0e2a6be6 0%,#0e2a6b00 70%)}
+.scene.fr.r:before{background:linear-gradient(270deg,#8e1018e6 0%,#8e101800 70%)}
+.scene .sc{position:relative;z-index:2;max-width:560px;padding:0 6vw 11vh}
+.scene.r .sc{text-align:right}
+.scene .yr{display:block;font-family:var(--display);font-size:clamp(6rem,20vw,15rem);line-height:.82;letter-spacing:.01em;text-shadow:0 6px 40px #0008}
+.scene .tg{display:inline-block;font-family:var(--display);letter-spacing:.2em;font-size:1.1rem;background:#fff;color:var(--navy);padding:2px 14px;border-radius:2px;margin:8px 0}
+.scene.fr .tg{color:var(--brick)}
+.scene h3{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1;margin:6px 0 10px;text-transform:uppercase}
+.scene p{font-size:1.08rem;line-height:1.6;text-shadow:0 2px 14px #000a}
+.band{align-items:center;min-height:90svh}
+.band:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#070c22cc,#070c2200 60%)}
+.band .bt{position:relative;z-index:2;padding:0 7vw;max-width:760px}
+.band .big{display:block;font-family:var(--display);font-size:clamp(6rem,22vw,17rem);line-height:.85;color:var(--brick)}
+.band p{font-size:clamp(1.2rem,2.6vw,1.8rem);max-width:20em;line-height:1.3;font-family:var(--serif)}
+.band.paper{background-color:#fff;color:var(--night);background-size:contain;background-position:right 8% center}
+.band.paper:before{display:none}
+@media(max-width:760px){.band.paper{align-items:flex-end;background-position:center top 4%;background-size:auto 62%;min-height:100svh}.band.paper .bt{padding-bottom:7vh}.scene .sc{padding-bottom:7vh}}
+/* integrated side images */
+.mythwrap{display:grid;grid-template-columns:minmax(260px,38%) 1fr;gap:30px;align-items:stretch}
+.mythimg{background:center/cover;min-height:520px;border-radius:14px;box-shadow:0 20px 50px #070c2244}
+.sidesplit{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.sideimg{background:center top/cover;border-radius:14px;height:min(78vh,680px);position:sticky;top:84px;box-shadow:0 20px 50px #070c2244}
+@media(max-width:860px){.mythwrap,.sidesplit{grid-template-columns:1fr}.mythimg{min-height:420px}.sideimg{position:static;height:420px}}
+.tpanel{grid-template-columns:1fr}
+.next4{background:var(--navy);color:#fff;border-radius:12px;padding:16px 20px;margin-bottom:10px;border-left:8px solid var(--brick)}
+.next4 b{font-family:var(--display);font-weight:400;font-size:1.2rem;letter-spacing:.08em;color:var(--gold)}
+#cover .bg.split{inset:0;transform:none;filter:none;background:#070c22}
+#cover .bg .h1,#cover .bg .h2{position:absolute;top:0;bottom:0;background-size:cover;background-position:center 30%;filter:brightness(.62) saturate(1.1)}
+#cover .bg .h1{left:0;right:48%;clip-path:polygon(0 0,100% 0,96% 100%,0 100%)}
+#cover .bg .h2{left:48%;right:0;clip-path:polygon(4% 0,100% 0,100% 100%,0 100%)}
+#cover:after{background:radial-gradient(ellipse at 50% 48%,#070c22b0 0%,#070c2200 75%),linear-gradient(#070c2200 60%,#070c22cc)}
+#cover h1{font-size:clamp(4rem,15vw,11rem)}
+.scene{overflow:hidden}.scene .yr{font-size:clamp(5rem,15vw,12rem)}
+.band.paper .big{font-size:clamp(4.5rem,13vw,10rem)}.band.paper .bt{max-width:52vw}@media(max-width:760px){.band.paper .bt{max-width:100%}}
+#cover h1{font-size:clamp(3.2rem,10.5vw,8rem)}
+
+.mythsec{display:grid;grid-template-columns:minmax(300px,42%) 1fr;min-height:100svh;background:var(--night);color:#fff}
+.mimg{background:center/cover;min-height:420px;position:relative}
+.mimg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 70%,#070c22)}
+.mtxt{padding:12vh 6vw;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#070c22 40%,#4a0d14)}
+.mtxt h2{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,6vw,5rem);line-height:.95;text-transform:uppercase;margin:6px 0 16px}
+.mtxt p{max-width:56ch;color:#ffffffd0;line-height:1.65;margin-bottom:26px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mc{text-align:left;border:2px solid #ffffff33;border-radius:12px;padding:16px;min-height:200px;display:flex;flex-direction:column;gap:8px;background:#ffffff0d;transition:.4s var(--ease);color:#fff}
+.mc:hover{border-color:#fff;transform:translateY(-4px)}
+.mc b{font-size:1rem;line-height:1.3}
+.mc .vd{font-family:var(--display);letter-spacing:.14em;font-size:1.05rem;color:var(--gold)}
+.mc .d{font-size:.85rem;line-height:1.45;opacity:.95}
+.mc.rev.myth{background:var(--brick);border-color:var(--brick)}.mc.rev.fact{background:#1a3d94;border-color:#1a3d94}
+.mc.rev .vd{color:#fff}
+@media(max-width:1000px){.mgrid{grid-template-columns:1fr}.mc{min-height:0}}
+@media(max-width:860px){.mythsec{grid-template-columns:1fr}.mimg{height:60vh}.mimg:after{background:linear-gradient(transparent 70%,#070c22)}.mtxt{padding:7vh 6vw}}
+
+.scene{background-position:center 30%}.scene.us:not(.r){background-position:center 20%}
+
+.fact{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.fact.ghost{position:fixed;z-index:200;pointer-events:none;margin:0;transform:rotate(-2.5deg) scale(1.05);box-shadow:0 18px 40px #070c2266;border-color:var(--brick);max-width:300px}
+.fact.lift{opacity:.3}
+.zone.hot,#sBank.hot{box-shadow:0 0 0 4px #d3202b88;background-color:#d3202b14}
+#sBank.hot{outline:3px dashed var(--brick);outline-offset:4px;border-radius:12px}
+.qcard.hot{box-shadow:0 0 0 4px #d3202b88}
+body.dragging{cursor:grabbing}body.dragging *{cursor:grabbing!important}
+.zone{min-height:170px}
+
+/* ===== hub: square tiles ===== */
+#hub{padding:110px 20px 100px;background:radial-gradient(circle at 12% 0,#1a3d9499,transparent 55%),radial-gradient(circle at 92% 75%,#d3202b66,transparent 50%),var(--night)}
+.hub-head{min-height:0;display:block;margin:0 auto 54px;padding:0;position:relative}
+.hub-head:after{display:none}
+.hub-head h2{font-size:clamp(3.2rem,9vw,6.5rem);line-height:.92}
+.road{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;max-width:1180px;margin:0 auto}
+.road:before{display:none}
+.stop{display:block;min-height:0;overflow:visible;margin:0;padding:0;position:relative;aspect-ratio:1/1}
+.stop .card,.stop:nth-child(even) .card{position:absolute;inset:0;height:auto;margin:0;border:0;border-radius:14px;clip-path:none;text-align:left;background:var(--night);box-shadow:0 12px 36px #0008;overflow:hidden}
+.stop:first-child .card{clip-path:none}
+.card:hover{transform:translateY(-6px)}
+.card .pic{position:absolute;inset:0;height:100%;background-position:center 22%;filter:saturate(1.05);transition:transform .8s var(--ease)}
+.card:hover .pic{transform:scale(1.07)}
+.card:before,.stop:nth-child(even) .card:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#070c22f2 8%,#070c2200 62%)}
+.card .txt,.stop:nth-child(even) .card .txt{position:absolute;z-index:2;left:0;right:0;bottom:0;max-width:none;padding:0 18px 18px;background:none;text-align:left;transform:none!important}
+.card small{font-size:1.15rem}
+.card h3{font-size:clamp(2.2rem,3.4vw,2.9rem);line-height:.92;margin:2px 0 6px}
+.card p{font-size:.88rem;max-width:none;margin:0;color:#ffffffd6}
+.stop:nth-child(even) .card p{margin-left:0}
+.card .txt:after{content:none}
+.stop .node{position:absolute;z-index:3;left:14px;top:14px;right:auto;bottom:auto;width:44px;height:44px;border-radius:50%;background:var(--night);border:3px solid var(--gold);color:var(--gold);-webkit-text-stroke:0;font-size:1.6rem;line-height:1;display:grid;place-items:center;transform:none!important;pointer-events:none}
+.stop:nth-child(even) .node{left:14px;right:auto}
+.stop.done .node{background:var(--brick);border-color:var(--brick);color:#fff;box-shadow:0 0 0 5px #d3202b44}
+.card .tag{z-index:3;top:16px;right:14px;font-size:.78rem;background:var(--brick);color:#fff}
+.stop.up .card{box-shadow:0 0 0 4px var(--brick),0 18px 44px #d3202b66}
+.stop.up:not(.done) .card .tag{display:block}
+.stop.up:not(.done) .card .tag:after{content:none}
+.finish{margin-top:60px;padding:0}
+.nextbtn{background:var(--navy);box-shadow:0 6px 24px #0e2a6b55}
+@media(max-width:760px){.road{grid-template-columns:1fr 1fr;gap:10px}.stop{padding-left:0}.card h3{font-size:1.9rem}.card p{display:none}.card .txt{padding:0 12px 12px!important}.stop .node{width:36px;height:36px;font-size:1.3rem}}
+@media(max-width:420px){.road{grid-template-columns:1fr}.card p{display:block}}
+/* ===== motion ===== */
+.scene .sc,.band .bt,.mtxt{opacity:0;transform:translateY(46px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.scene.in .sc,.band.in .bt,.mythsec.in .mtxt{opacity:1;transform:none}
+.mimg{transform:scale(1.08);transition:transform 2.2s var(--ease)}.mythsec.in .mimg{transform:none}
+.reading .txt p{transition:box-shadow .5s,padding .5s,margin .5s}
+.reading .txt p.now{box-shadow:inset 4px 0 0 var(--brick);padding-left:14px;margin-left:-4px}
+.tpanel{position:relative;overflow:hidden}
+.tpanel.go #tbody h4{animation:slideIn .6s var(--ease) both}
+.tpanel.go #tbody p{animation:slideIn .7s .08s var(--ease) both}
+.tpanel.go:after{content:"";position:absolute;top:0;bottom:0;width:6px;background:var(--brick);box-shadow:0 0 30px 6px #d3202b99;animation:blade .7s cubic-bezier(.5,0,.9,.4) forwards}
+@keyframes blade{from{left:-10px;opacity:1}to{left:100%;opacity:0}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.scene .sc,.band .bt,.mtxt,.mimg{opacity:1;transform:none;transition:none}.hub-head:after{animation:none}.tpanel.go:after{display:none}}
+/* Bebas scale-up */
+#cover h1{font-size:clamp(4rem,14vw,11rem)}.hero h1{font-size:clamp(4rem,15vw,12rem)}.scene .yr{font-size:clamp(6rem,21vw,17rem)}.band .big{font-size:clamp(6rem,24vw,19rem)}.band.paper .big{font-size:clamp(5rem,15vw,12rem)}
+.scene .tg,.hero .num,.btn,.tnav button,.card small{font-family:var(--display);font-weight:400}
+.btn{font-size:1.15rem;letter-spacing:.14em}.btn.small{font-size:1rem}
+.card small{display:none}.card h3{font-size:clamp(2rem,2.8vw,2.6rem)}
+</style></head><body>
+<header class="bar" id="bar">
+  <a href="#hub" id="homeBtn">← Contents</a>
+  <span class="title" id="barTitle">Two Revolutions</span>
+  <div class="dots" id="dots" aria-label="Parts finished"></div>
+  <button id="printBtn" class="hide-s" title="Download my answers as a PDF">Download PDF</button>
+</header>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast"></div>
+
+<!-- COVER -->
+<section class="view" id="cover" data-title="Two Revolutions">
+  <div class="bg split" id="coverBg"></div>
+  <div class="in">
+    <div class="kicker">US History · Compare &amp; contrast</div>
+    <h1>Two<br>Revolutions<em>America 1775 &nbsp;·&nbsp; France 1789</em></h1>
+    <p class="lede">Both fought a king in the name of liberty, and both were shaped by the same big ideas. But one ended with a Constitution and the other with an emperor. Follow the road from the Declaration of Independence to the guillotine, ask who was left out of each revolution's promises, and decide which was more radical.</p>
+    <div class="namebox"><input id="nameIn" type="text" placeholder="Type your name" aria-label="Your name" autocomplete="off"><button class="btn small" id="startBtn">Begin ▸</button></div>
+    <div class="how"><span>7 parts</span><span>Work through them in order</span><span>Tap dotted words for definitions</span><span>Answers save and download as a PDF</span></div>
+  </div>
+</section>
+
+<!-- HUB -->
+<section class="view" id="hub" data-title="Two Revolutions">
+  <div class="hub-head"><div class="kicker">Contents</div><h2>Seven parts, in order</h2><p>Start at Part 1 and work your way down. Each part has a reading or an activity, plus questions. Your answers are saved in this browser, and you can download them as a PDF at the end.</p></div>
+  <div class="road" id="road"></div>
+  <div class="finish"><div class="meter" style="background:#ffffff22"><i id="hubMeter"></i></div><p id="hubCount"></p><button class="btn" id="printBtn2">Download my answers (PDF)</button></div>
+</section>
+
+<!-- 1 CAUSES -->
+<section class="view chapter" id="causes" data-title="Why did each begin?">
+  <div class="hero"><div class="bg split" data-img1="boston-massacre-revere-animated.gif" data-img2="bastille.webp"></div><div class="in"><div class="num">Part 1</div><h1>Why Did<br>Each Begin?</h1><p>Two governments in trouble, two very different kinds of anger.</p></div></div>
+  <div class="page wide">
+    <div class="block reveal">
+      <h2>Read both</h2>
+      <p class="sub">Read the two causes side by side. As you read, notice <b>who the people were angry at</b> in each country.</p>
+      <div class="duo">
+        <div class="reading us" data-r="a_causes" data-title="America: why it began" data-min="2"></div>
+        <div class="reading fr" data-r="f_causes" data-title="France: why it began" data-min="2"></div>
+      </div>
+    </div>
+    <div class="block reveal">
+      <h2>Spot the difference</h2>
+      <p class="sub">Tap a cause to see which revolution it belongs to. Some belong to both.</p>
+      <div class="causes" id="causeGrid"></div>
+      <div class="qhead"><h3>Questions</h3><span class="bubble">3</span></div>
+      <div class="qcard" data-id="c1" data-label="Question 1"><span class="qt">In your own words, what was the main reason the American colonists rebelled? What was the main reason the French people did?</span></div>
+      <div class="qcard" data-id="c2" data-label="Question 2"><span class="qt">Who was the "enemy" in each revolution: a faraway government, or the people's own government and society? Explain with evidence from the readings.</span></div>
+      <div class="qcard" data-id="c3" data-label="Question 3"><span class="qt">Money was a problem in both countries. Explain how debt from war played a part in each revolution.</span></div>
+    </div>
+  </div>
+  <div class="mythsec">
+    <div class="mimg" style="background-image:url(../../assets/two-revolutions/marie-antoinette.webp)"></div>
+    <div class="mtxt">
+      <div class="kicker">Myth or fact?</div>
+      <h2>The queen who said<br>“Let them eat cake”</h2>
+      <p>Marie Antoinette was born in Austria and married the future Louis XVI at fourteen. By the 1780s many French people blamed her for the country's money troubles, and some called her "Madame Déficit." The most famous thing she supposedly said is "Let them eat cake," when she heard that the poor had no bread. Tap each statement to test it.</p>
+      <div class="mgrid" id="mythGrid"></div>
+    </div>
+  </div>
+  <div class="page wide">
+    <div class="block reveal">
+      <div class="qhead"><h3>Question</h3><span class="bubble">1</span></div>
+      <div class="qcard" data-id="c4" data-label="Question 4"><span class="qt">Even if the "cake" story is false, why do you think people believed it and kept repeating it? What does that tell you about how the French public felt about the royal family?</span></div>
+    </div>
+    <div class="chapter-end"><button class="btn donebtn" data-done="causes">Mark this part done ✓</button><a class="btn ghost" href="#hub" style="color:var(--navy)">Back to contents</a></div>
+  </div>
+</section>
+
+<!-- 2 EVENTS -->
+<section class="view chapter" id="events" data-title="Turning points">
+  <div class="hero type"><div class="bg split"></div><div class="in"><div class="num">Part 2</div><h1>Turning<br>Points</h1><p>Four moments when each revolution crossed the point of no return.</p></div></div>
+  <div class="scenes" id="scenes">
+    <div class="scene us" style="--img:url(../../assets/two-revolutions/bunker-hill-trumbull.webp)"><div class="sc"><span class="yr" data-count="1775" data-from="1705">1775</span><span class="tg">America</span><h3>Bunker Hill</h3><p>After the first shots at Lexington and Concord, colonial troops dig in outside Boston and fight the British army. The colonists lose the hill but show they can stand up to the best army in the world. There is no turning back to peace.</p></div></div>
+    <div class="scene us r" style="--img:url(../../assets/two-revolutions/trumbull-declaration.webp)"><div class="sc"><span class="yr" data-count="1776" data-from="1706">1776</span><span class="tg">America</span><h3>The colonies declare independence</h3><p>On July 4 Congress approves the Declaration of Independence. It says that people have rights, and that a government gets its power from the people it governs. The colonies are now saying they are free of the king.</p></div></div>
+    <div class="scene fr" style="--img:url(../../assets/two-revolutions/tennis-court-oath.webp)"><div class="sc"><span class="yr" data-count="1789" data-from="1719">1789</span><span class="tg">France</span><h3>The Tennis Court Oath</h3><p>Locked out of their meeting hall, members of the Third Estate gather on an indoor tennis court. They swear not to leave until France has a constitution. Ordinary people have just claimed the right to make the nation's rules.</p></div></div>
+    <div class="scene fr r" style="--img:url(../../assets/two-revolutions/bastille-color.webp)"><div class="sc"><span class="yr" data-count="1789" data-from="1719">1789</span><span class="tg">France</span><h3>The Bastille is stormed</h3><p>On July 14 a Paris crowd attacks a royal prison that stood for the king's power. Soldiers join the people. From this day on, the king can no longer count on his army to protect him.</p></div></div>
+  </div>
+  <div class="page wide">
+    <div class="block reveal">
+      <div class="next4"><b>What came next in France:</b> 1792 France becomes a republic &middot; 1793 Louis XVI is executed &middot; 1793–94 the Terror &middot; 1799 Napoleon takes power. You will meet each of these in the next stops.</div>
+      <div class="qhead"><h3>Questions</h3><span class="bubble">3</span></div>
+      <div class="qcard" data-id="e1" data-label="Question 1"><span class="qt">Which American turning point and which French turning point are the most alike? Explain how.</span></div>
+      <div class="qcard" data-id="e2" data-label="Question 2"><span class="qt">In America the fighting started with soldiers. In France the crowd won at the Bastille. Why might a revolution led by crowds in a capital city be harder to control?</span></div>
+      <div class="qcard" data-id="e3" data-label="Question 3"><span class="qt">Choose one turning point from the four scenes. Why was it a point of no return?</span></div>
+    </div>
+    <div class="chapter-end"><button class="btn donebtn" data-done="events">Mark this part done ✓</button><a class="btn ghost" href="#hub" style="color:var(--navy)">Back to contents</a></div>
+  </div>
+</section>
+
+<!-- 3 IDEAS -->
+<section class="view chapter" id="ideas" data-title="Ideas">
+  <div class="hero"><div class="bg split" data-img1="henry-portrait.webp" data-img2="rights-of-man-light.gif" data-pos1="center 0%" data-pos2="center 0%"></div><div class="in"><div class="num">Part 3</div><h1>Same Big<br>Ideas?</h1><p>Compare the Declaration of Independence (1776) with France's Declaration of the Rights of Man and of the Citizen (1789).</p></div></div>
+  <div class="page wide">
+    <div class="block reveal">
+      <h2>Two declarations</h2>
+      <p class="sub">The French writers knew the American Declaration, and the Marquis de Lafayette, a French hero of the American Revolution, helped draft the French one. Read each excerpt, then tap the idea it expresses. <b>Every idea appears on both sides.</b></p>
+      <div class="ideas" id="ideaGrid"></div>
+      <div class="mdone" id="ideaDone">You found it: all four big ideas appear in both documents. The revolutions fought for the same principles, so the interesting question is what each one did with them.</div>
+      <div class="qhead"><h3>Questions</h3><span class="bubble">2</span></div>
+      <div class="qcard" data-id="i1" data-label="Question 1"><span class="qt">What big idea do the two documents share? Pick one quote from each and explain how they say a similar thing.</span></div>
+      <div class="qcard" data-id="i2" data-label="Question 2"><span class="qt">Find one difference in how the two documents talk about rights or government (for example, where the rights come from, or what the document is about). Why might that difference exist?</span></div>
+    </div>
+    <div class="chapter-end"><button class="btn donebtn" data-done="ideas">Mark this part done ✓</button><a class="btn ghost" href="#hub" style="color:var(--navy)">Back to contents</a></div>
+  </div>
+</section>
+
+<!-- 4 TERROR -->
+<section class="view chapter" id="terror" data-title="The Terror">
+  <div class="hero"><div class="bg split" data-img1="robespierre.webp" data-img2="guillotine-execution.webp" data-pos1="center 8%" data-pos2="center 40%"></div><div class="in"><div class="num">Part 4</div><h1>The Terror</h1><p>Robespierre, the Committee of Public Safety, and the guillotine. How did a revolution for liberty turn on its own people?</p></div></div>
+  <div class="page wide">
+    <div class="block reveal">
+      <h2>Read about the Terror</h2>
+      <p class="sub">As you read, find <b>who held the power</b>, <b>who was in danger</b>, and <b>how people were punished</b>.</p>
+      <div class="sidesplit">
+        <div class="reading fr" data-r="terror" data-title="The Reign of Terror (1793–1794)" data-min="3"></div>
+        <div class="sideimg" style="background-image:url(../../assets/two-revolutions/robespierre.webp)"></div>
+      </div>
+    </div>
+  </div>
+  <div class="band paper" style="--img:url(../../assets/two-revolutions/guillotine-blade.gif)"><div class="bt"><span class="big" data-count="17000" data-fmt="c">17,000</span><p>official death sentences in ten months, from September 1793 to July 1794</p></div></div>
+  <div class="page wide">
+    <div class="block reveal">
+      <h2>How the Terror worked</h2>
+      <p class="sub">Tap through the four steps. Notice how quickly a person could go from ordinary life to the guillotine.</p>
+      <div class="tsteps" id="tsteps">
+        <div class="tnav" id="tnav"></div>
+        <div class="tpanel"><div id="tbody"></div></div>
+      </div>
+    </div>
+    <div class="block reveal">
+      <h2>Three voices on justice</h2>
+      <p class="sub">Robespierre said the Terror was justice. France's own Declaration of the Rights of Man, written four years earlier, said something different about arrests and trials. The American Declaration of Independence also listed taking away jury trials as a reason to break from Britain.</p>
+      <div class="ideas" style="grid-template-columns:repeat(3,1fr)" id="threeV">
+        <div class="ic fr"><div class="src">Robespierre, speech to the Convention, February 1794</div><blockquote>“Terror is nothing other than justice, prompt, severe, inflexible.”</blockquote></div>
+        <div class="ic fr"><div class="src">Rights of Man, Articles 7 and 9 (1789)</div><blockquote>No man may be accused, arrested, or detained except in cases set by law. Every man is “presumed innocent until he has been declared guilty.”</blockquote></div>
+        <div class="ic us"><div class="src">Declaration of Independence, 1776 (complaint against the king)</div><blockquote>“For depriving us in many cases, of the benefits of Trial by Jury.”</blockquote></div>
+      </div>
+      <div class="qhead"><h3>Questions</h3><span class="bubble">3</span></div>
+      <div class="qcard" data-id="t1" data-label="Question 1"><span class="qt">Why was the <span class="gl" data-t="committee of public safety">Committee of Public Safety</span> created in 1793? Name at least two dangers France faced.</span></div>
+      <div class="qcard" data-id="t2" data-label="Question 2"><span class="qt">Robespierre said the Terror was "justice." Use Article 7 or Article 9 of the Rights of Man to explain why his critics disagreed.</span></div>
+      <div class="qcard" data-id="t3" data-label="Question 3"><span class="qt">Compare how each revolution treated its opponents. Think about the Loyalists in America (60,000 to 80,000 left the country) and the people sent to the guillotine in France. Which revolution was harsher, and what is your evidence?</span></div>
+    </div>
+    <div class="chapter-end"><button class="btn donebtn" data-done="terror">Mark this part done ✓</button><a class="btn ghost" href="#hub" style="color:var(--navy)">Back to contents</a></div>
+  </div>
+</section>
+
+<!-- 5 LEFT OUT -->
+<section class="view chapter" id="left" data-title="Who was left out?">
+  <div class="hero type"><div class="bg split"></div><div class="in"><div class="num">Part 5</div><h1>Who Was<br>Left Out?</h1><p>The Declaration of Independence says "all men are created equal." Who did that leave out in 1776, and who did France leave out in 1789?</p></div></div>
+  <div class="page wide">
+    <div class="block reveal">
+      <h2>Equal… for whom?</h2>
+      <p class="sub">Thomas Jefferson wrote that <b>"all men are created equal."</b> But in 1776 most states let only white men who owned property vote. Tap each group to flip the card. The <b>blue side is America</b> and the <b>red side is France</b>.</p>
+      <div class="score left" id="leftGrid"></div>
+      <div class="mdone on" style="margin-top:18px">Both revolutions announced rights for everyone, and both left some people out at first. What changed over time is how long it took, and who had to fight for it.</div>
+      <div class="qhead"><h3>Questions</h3><span class="bubble">3</span></div>
+      <div class="qcard" data-id="l1" data-label="Question 1"><span class="qt">Choose two groups that were left out of the American Revolution's promises. For each, give one piece of evidence from the cards above.</span></div>
+      <div class="qcard" data-id="l2" data-label="Question 2"><span class="qt">Was "all men are created equal" true in 1776? Explain. Then name one way France also left people out of its Declaration of the Rights of Man.</span></div>
+      <div class="qcard" data-id="l3" data-label="Question 3"><span class="qt">Does leaving groups out make a revolution less radical, or just unfinished? Take a side and use evidence from this stop.</span></div>
+    </div>
+    <div class="chapter-end"><button class="btn donebtn" data-done="left">Mark this part done ✓</button><a class="btn ghost" href="#hub" style="color:var(--navy)">Back to contents</a></div>
+  </div>
+</section>
+
+<!-- 6 RESULTS -->
+<section class="view chapter" id="results" data-title="How did each end?">
+  <div class="hero"><div class="bg split" data-img1="washington-peale.webp" data-img2="napoleon-halo.gif" data-pos1="center 0%" data-pos2="center 0%"></div><div class="in"><div class="num">Part 6</div><h1>How Did<br>Each End?</h1><p>A president and a Constitution, or a general who took the crown.</p></div></div>
+  <div class="page wide">
+    <div class="block reveal">
+      <h2>Read both</h2>
+      <p class="sub">As you read, ask yourself: <b>Did the people who won get what they were fighting for?</b></p>
+      <div class="duo">
+        <div class="reading us" data-r="a_results" data-title="America: how it ended" data-min="2"></div>
+        <div class="reading fr" data-r="f_results" data-title="France: how it ended" data-min="2"></div>
+      </div>
+    </div>
+    <div class="block reveal">
+      <h2>Compare the results</h2>
+      <p class="sub">Tap a row to flip it and reveal what happened in each revolution.</p>
+      <div class="score" id="score"></div>
+      <div class="qhead"><h3>Questions</h3><span class="bubble">2</span></div>
+      <div class="qcard" data-id="r1" data-label="Question 1"><span class="qt">Compare how the American and French revolutions ended. Who was in charge at the end of each one?</span></div>
+      <div class="qcard" data-id="r2" data-label="Question 2"><span class="qt">Which revolution was more violent inside its own country? Use at least one fact as evidence.</span></div>
+    </div>
+    <div class="chapter-end"><button class="btn donebtn" data-done="results">Mark this part done ✓</button><a class="btn ghost" href="#hub" style="color:var(--navy)">Back to contents</a></div>
+  </div>
+</section>
+
+<!-- 5 COMPARE -->
+<section class="view chapter" id="claim" data-title="Compare &amp; claim">
+  <div class="hero"><div class="bg split" data-img1="henry-portrait.webp" data-img2="robespierre.webp" data-pos1="center 0%" data-pos2="center 5%"></div><div class="in"><div class="num">Part 7</div><h1>Which Was<br>More Radical?</h1><p>Sort the facts, then make your argument.</p></div></div>
+  <div class="page wide">
+    <div class="block reveal">
+      <h2>Sort the evidence</h2>
+      <p class="sub"><b>Drag</b> each fact into the zone where it belongs: <b>America only</b>, <b>France only</b>, or <b>Both</b>. You can drag a placed fact to another zone or back to the pile. (On a keyboard, press Enter on a fact, then click a zone.) Press <b>Check</b> to see how many are right. It will not tell you which ones, so use the readings and timeline.</p>
+      <div class="sorter" id="sorter">
+        <div class="sbank" id="sBank"></div>
+        <div class="szones">
+          <div class="zone us" data-z="us"><h4>America only</h4><div class="zl" id="z-us"></div></div>
+          <div class="zone both" data-z="both"><h4>Both</h4><div class="zl" id="z-both"></div></div>
+          <div class="zone fr" data-z="fr"><h4>France only</h4><div class="zl" id="z-fr"></div></div>
+        </div>
+        <div class="sbar"><button class="btn small" id="sCheck">Check my sort</button><button class="btn small ghost" id="sReset" style="color:var(--navy)">Start over</button><span id="sMsg" role="status"></span></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h2>Make your claim</h2>
+      <div class="panel" style="margin-bottom:18px"><span class="pill">Your question</span>
+        <p class="lead" style="font-size:1.4rem;margin:0">Which revolution was more <span class="gl" data-t="radical">radical</span>, the American or the French?</p>
+        <p style="margin:10px 0 0;font-size:.92rem;color:var(--muted)">Here, <b>radical</b> means it changed society deeply and quickly, tearing up the old system instead of repairing it. There is no single right answer. What matters is how well your evidence supports your claim.</p><p style="margin:10px 0 0;font-size:.92rem"><b>Tip:</b> drag any fact from the sorter above onto the <b>Evidence</b> boxes below to drop it in.</p></div>
+      <div class="build">
+        <div class="qcard" data-id="p1" data-label="1 · Claim" data-rows="2" data-ph="The ______ Revolution was more radical because…"><span class="qt">State your answer in one sentence.</span></div>
+        <div class="qcard" data-id="p2" data-label="2 · Evidence #1" data-rows="3" data-ph="One fact from the readings or timeline, and where you found it."></div>
+        <div class="qcard" data-id="p3" data-label="3 · Evidence #2" data-rows="3" data-ph="A second, different fact."></div>
+        <div class="qcard" data-id="p4" data-label="4 · Reasoning" data-rows="3" data-ph="Explain how your evidence proves your claim."><span class="qt">Why do your facts show your revolution was more radical?</span></div>
+        <div class="qcard" data-id="p5" data-label="5 · Other side" data-rows="3" data-ph="Someone might argue… but…"><span class="qt">What would a person who disagrees say, and how would you answer?</span></div>
+      </div>
+      <div class="qcard" data-id="p6" data-label="Final paragraph" data-rows="10" data-ph="Put your parts together into one paragraph: claim, evidence, reasoning, and the other side."><span class="qt">Write your finished paragraph.</span><div class="wc" id="wc">0 words</div></div>
+    </div>
+    <div class="chapter-end"><button class="btn donebtn" data-done="claim">Mark this part done ✓</button><button class="btn ghost" id="pdfEnd" style="color:var(--navy)">Download my answers (PDF)</button></div>
+  </div>
+</section>
+
+<footer class="f" id="foot">Your answers are saved only in this browser on this device. Use <b>Download PDF</b> to turn them in. Images are public-domain artworks; the readings were written for this class. Document excerpts: Declaration of Independence (1776) and the Declaration of the Rights of Man and of the Citizen (1789, English translation).</footer>
+
+<script>
+(function(){
+"use strict";
+const A="../../assets/two-revolutions/";
+const READINGS={"a_causes": "<p>By 1763 Britain had won the French and Indian War. The win left Britain with a huge debt and a big army to pay for in North America, so Parliament decided the colonists should help pay. Parliament passed new taxes, such as the Stamp Act and the Townshend Acts, and the colonists objected. The money was not the main problem. The colonists had no elected leaders in Parliament, and they believed only their own colonial assemblies could tax them. \"No taxation without representation\" became their slogan.</p><p>The colonists were not starving, and they were not stuck at the bottom of an unfair class system. Most were farmers, craftsmen, and merchants who owned land and ate well. They had also run their own towns and assemblies for more than a hundred years. Because of this, orders from a king and a Parliament across the ocean felt like an insult to rights they already believed they had.</p><p>Protests grew into boycotts, the Boston Massacre, and the Boston Tea Party. Each time the colonists pushed back, Britain answered with more soldiers and harsher laws, such as the Intolerable Acts. Colonial leaders then met at the First Continental Congress. When fighting began at Lexington and Concord in 1775, many of them had read Enlightenment writers. These writers said that people have natural rights and that a government gets its power from the people it governs. The ideas gave the colonists words to explain what they were doing.</p><p>So the main enemy was a faraway government that the colonists felt had broken the rules. It was not the society they lived in at home.</p>", "f_causes": "<p>In the 1780s France was one of the richest and strongest countries in Europe, but its government was almost broke. French kings had spent huge amounts on wars for many years. France had also paid for ships, soldiers, and loans to help the Americans fight Britain. By 1789 about half of the country's budget went just to paying interest on its debt. King Louis XVI needed more tax money, but the tax system was very unfair.</p><p>French society was split into three groups called estates. The First Estate was the clergy, the leaders of the Catholic Church. The Second Estate was the nobility. Both had special privileges, including not having to pay many taxes. The Third Estate was everyone else, from rich merchants and lawyers to city workers and poor farmers. This meant the people with the least power paid most of the taxes.</p><p>Hunger made people angrier. After several bad harvests, the price of bread shot up in 1789. Bread was the main food for ordinary families, and many spent most of their pay just to eat. At the same time, many educated people had read Enlightenment writers. These writers said that everyone has rights and that kings should not rule without the people's consent. They could see that France did not work that way.</p><p>Louis XVI called a meeting of the Estates-General, an assembly of all three estates that had not met in 175 years. He hoped it would approve new taxes. But the Third Estate had far more people and wanted votes counted by head. The other two estates wanted one vote per estate, which they could always win. That fight turned a money problem into a revolution.</p><p>So the main enemy was France's own government and its unequal system. It was not a faraway empire.</p>", "a_results": "<p>The fighting ended at Yorktown in 1781. In the Treaty of Paris, signed on September 3, 1783, Britain accepted that the United States was an independent country. George III stayed king of Britain. The colonists had not overthrown a king so much as walked away from his empire, and they kept using governments they had already built.</p><p>The new states wrote constitutions, and many added bills of rights. Some states let more men vote. The first national plan, the Articles of Confederation, was too weak, so leaders met in 1787 and wrote the Constitution. It set up a president, a Congress, and courts that could keep each other in check. George Washington became the first president in 1789.</p><p>But the promises of the Revolution did not reach everyone. Women could not vote. Enslaved people were not freed, even though the Declaration of Independence said that all men are created equal. Some northern states began to end slavery slowly, but the Constitution let it continue. Between 60,000 and 80,000 Loyalists, the colonists who stayed loyal to Britain, left the country.</p><p>Compared with France, the American Revolution was less violent at home and changed society more slowly. For that reason some historians call it a \"conservative\" revolution. Others say that creating a republic with no king was a very radical step for its time.</p>", "f_results": "<p>At first the French Revolution seemed to follow the American one. In 1789 the National Assembly ended the special privileges of the nobles and the clergy. It also passed the Declaration of the Rights of Man and of the Citizen. In 1791 it wrote a constitution that kept Louis XVI as a king with limited power. But the king secretly tried to flee the country, and in 1792 France went to war with Austria and Prussia. Many people decided they could not trust him, and soon France became a republic.</p><p>In January 1793 Louis XVI was executed by guillotine. The new republic was now fighting most of Europe while also fighting rebels inside France. Leaders such as Maximilien Robespierre and the Committee of Public Safety took almost total power. From September 1793 to July 1794 they ran the Reign of Terror. About 17,000 people were officially executed, and many more died in prisons and in revolts. The Terror ended when Robespierre himself was arrested and executed, because even other revolutionaries had come to fear him.</p><p>The revolution did bring lasting changes, such as equality before the law and the end of the three estates. But the government stayed unstable. In 1794 France ended slavery in its colonies, though Napoleon brought it back in 1802. Women did not win the vote. Olympe de Gouges, a writer who demanded equal rights for women, was executed in 1793.</p><p>In November 1799 a popular general named Napoleon Bonaparte took over the government. The revolution that began with a cry for liberty ended with one man ruling France.</p>", "terror": "<p>By 1793 France was in danger. It was at war with most of Europe, rebels were fighting inside the country, and food was still short. In April the National Convention, France's new government, created the Committee of Public Safety. This small group of twelve men had the power to protect the revolution by almost any means. One of them, Maximilien Robespierre, a lawyer, became its best-known voice. People called him \"the Incorruptible\" because he lived simply and refused bribes.</p><p>In September 1793 the Convention passed the Law of Suspects. It let officials arrest anyone who might be an enemy of liberty. That could be a noble, a priest, or just a person who said the wrong thing. Prisoners went to the Revolutionary Tribunal, a special court with quick trials. Many were found guilty and sent to the guillotine. The machine was first used in 1792. Doctors argued that a fast blade was a more equal and less painful death than the older punishments. But in 1793 and 1794 it became the symbol of the Terror.</p><p>Famous people did not escape. Louis XVI was executed on January 21, 1793. Marie Antoinette, the queen, was born in Austria and was widely hated in France. She was tried in October and executed on October 16, 1793. Even revolutionaries were not safe. Georges Danton, a hero of 1789, asked the leaders to ease the Terror. He was executed in April 1794. In all, about 17,000 people were officially sentenced to death, and many more died in prisons or in the fighting.</p><p>Robespierre said the Terror was a kind of justice that would save the republic. But other leaders feared they would be next. On July 27, 1794, they arrested him, and he was guillotined the next day. The Terror soon ended. France was left with a hard question: can a revolution for liberty be defended with fear?</p>"};
+const GLOSS={
+ radical:["Radical (in this lesson)","Change that is deep and fast: tearing up the old system instead of repairing it."],
+ parliament:["Parliament","The part of the British government that makes laws and passes taxes."],
+ estates:["Estates","The three social groups of old France: clergy, nobles, and everyone else."],
+ "estates-general":["Estates-General","An assembly of all three French estates that the king could call to advise him."],
+ enlightenment:["Enlightenment","A movement of thinkers who used reason to argue that people have natural rights."],
+ "natural rights":["Natural rights","Rights people are born with, which a government should not take away."],
+ clergy:["Clergy","Church leaders, such as priests and bishops."],
+ nobility:["Nobility","Families of high rank, such as dukes and counts, with special privileges."],
+ loyalists:["Loyalists","Colonists who stayed loyal to Britain."],
+ guillotine:["Guillotine","A machine with a falling blade used to carry out executions."],
+ republic:["Republic","A country led by elected leaders instead of a king."],
+ "reign of terror":["Reign of Terror","A period (1793–1794) when France's government used mass arrests and executions against its enemies."],
+ unalienable:["Unalienable","Cannot be taken away."],
+ imprescriptible:["Imprescriptible","Cannot be taken away."],
+ sovereignty:["Sovereignty","The highest power to rule a country."],
+ "consent of the governed":["Consent of the governed","The agreement of the people who are ruled."],
+ "articles of confederation":["Articles of Confederation","The first plan of government for the United States (1781)."],
+ "bill of rights":["Bill of rights","A list of rights that the government must respect."],
+ "committee of public safety":["Committee of Public Safety","A group of twelve men who ran France's government during the Terror (1793–1794)."],
+ "revolutionary tribunal":["Revolutionary Tribunal","A special French court that tried people accused of being enemies of the revolution."],
+ "law of suspects":["Law of Suspects","A 1793 law that let officials arrest anyone suspected of opposing the revolution."],
+ "active citizens":["Active citizens","In 1791 France, men who paid enough taxes to vote. Poorer men were called passive citizens."],
+ abolish:["Abolish","To end something completely."]
+};
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(){try{return JSON.parse(localStorage.getItem("two-rev-v1"))||{}}catch(e){return {}}},set(o){try{localStorage.setItem("two-rev-v1",JSON.stringify(o))}catch(e){}}};
+let S=Object.assign({name:"",visited:{},done:{},ans:{},sort:{}},store.get());
+const save=()=>store.set(S);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CH=[
+ {id:"causes",n:"Part 1",t:"Why Did Each Begin?",d:"A faraway government vs. an unequal society, plus a famous myth about a queen.",img:"boston-massacre-revere.webp"},
+ {id:"events",n:"Part 2",t:"Turning Points",d:"Four moments of no return, in America and in France.",img:"trumbull-declaration.webp"},
+ {id:"ideas",n:"Part 3",t:"Same Big Ideas?",d:"Compare two famous declarations of rights.",img:"rights-of-man-light.gif"},
+ {id:"terror",n:"Part 4",t:"The Terror",d:"Robespierre, the Committee of Public Safety, and the guillotine.",img:"robespierre.webp"},
+ {id:"left",n:"Part 5",t:"Who Was Left Out?",d:"“All men are created equal.” Which people did that leave out?",img:"tennis-court-oath.webp"},
+ {id:"results",n:"Part 6",t:"How Did Each End?",d:"A Constitution, or an emperor? Flip the scoreboard.",img:"napoleon-halo.gif"},
+ {id:"claim",n:"Part 7",t:"Which Was More Radical?",d:"Sort the evidence, then argue your claim.",img:"henry-portrait.webp"}
+];
+
+const road=$("#road");
+CH.forEach((c,i)=>{const el=document.createElement("div");el.className="stop";el.dataset.id=c.id;
+ el.innerHTML=`<div class="node">${i+1}</div><a class="card" href="#${c.id}"><span class="tag">Done ✓</span><div class="pic" style="background-image:url(${A}${c.img})"></div><div class="txt"><small>${c.n}</small><h3>${c.t}</h3><p>${c.d}</p></div></a>`;road.appendChild(el)});
+const dots=$("#dots");CH.forEach(c=>{const i=document.createElement("i");i.dataset.id=c.id;i.title=c.t;dots.appendChild(i)});
+function refreshProgress(){
+ let nd=0;CH.forEach(c=>{const d=!!S.done[c.id];if(d)nd++;
+  $(`.stop[data-id=${c.id}]`).classList.toggle("done",d);
+  const dt=$(`.dots i[data-id=${c.id}]`);dt.className=d?"d":(S.visited[c.id]?"v":"");
+  const b=$(`[data-done=${c.id}]`);if(b){b.classList.toggle("done",d);b.textContent=d?"Done ✓ (tap to undo)":"Mark this part done ✓"}});
+ $("#hubMeter").style.width=(nd/CH.length*100)+"%";
+ const nq=$$(".qcard.has").length,tq=$$(".qcard").length;
+ $("#hubCount").textContent=`${nd} of ${CH.length} parts done · ${nq} of ${tq} questions answered`;
+}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2600)}
+$$("[data-done]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.done;S.done[id]=!S.done[id];save();refreshProgress();if(S.done[id]){const ci=CH.findIndex(c=>c.id===id),nx=CH[ci+1];toast(nx?"Part complete. On to the next one!":"All parts done. Download your PDF!");setTimeout(()=>{if(location.hash==="#"+id)location.hash="#"+(nx?nx.id:"hub")},900)}}));
+
+/* ---------- glossary ---------- */
+const gKeys=Object.keys(GLOSS).sort((a,b)=>b.length-a.length);
+function glossify(html){const seen={};
+ return html.replace(new RegExp("\\b("+gKeys.join("|")+")\\b","gi"),(m)=>{const k=m.toLowerCase();if(seen[k])return m;seen[k]=1;return `<span class="gl" data-t="${k}" tabindex="0">${m}</span>`})}
+const tip=$("#tip");
+function showTip(el){const g=GLOSS[el.dataset.t];if(!g)return;tip.innerHTML=`<b>${g[0]}</b>${g[1]}`;tip.classList.add("on");
+ const r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+ let x=Math.min(Math.max(8,r.left+r.width/2-tw/2),innerWidth-tw-8),y=r.top-th-10;if(y<64)y=r.bottom+10;tip.style.left=x+"px";tip.style.top=y+"px"}
+function hideTip(){tip.classList.remove("on");$$(".gl.open").forEach(e=>e.classList.remove("open"))}
+document.addEventListener("mouseover",e=>{const g=e.target.closest(".gl");if(g)showTip(g)});
+document.addEventListener("mouseout",e=>{if(e.target.closest(".gl"))hideTip()});
+document.addEventListener("focusin",e=>{const g=e.target.closest(".gl");if(g)showTip(g)});
+document.addEventListener("focusout",hideTip);
+document.addEventListener("click",e=>{const g=e.target.closest(".gl");if(g){if(g.classList.contains("open")){hideTip()}else{hideTip();g.classList.add("open");showTip(g);}e.stopPropagation()}else hideTip()});
+$$(".gl[data-t]:not([tabindex])").forEach(g=>g.setAttribute("tabindex","0"));
+document.addEventListener("scroll",hideTip,true);
+$$(".chip[data-g]").forEach(c=>c.addEventListener("click",e=>{e.stopPropagation();const k=c.dataset.g;c.classList.add("on");const el=$(`#speech .gl[data-t=${k}]`);if(el){el.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});setTimeout(()=>showTip(el),400)}}));
+
+/* ---------- readings ---------- */
+$$(".reading").forEach(r=>{
+ const t=READINGS[r.dataset.r];
+ r.innerHTML=`<div class="head"><b>${r.dataset.title}</b><span>About ${r.dataset.min} min</span></div><div class="body"><div><div class="tools"><button data-s="-1" aria-label="Smaller text">A−</button><button data-s="1" aria-label="Larger text">A+</button></div><div class="txt">${glossify(t)}</div></div></div>`;
+ let size=1.06;$$(".tools button",r).forEach(b=>b.addEventListener("click",()=>{size=Math.min(1.6,Math.max(.9,size+ +b.dataset.s*.1));$(".txt",r).style.setProperty("--rs",size+"rem");r.style.setProperty("--rs",size+"rem")}));
+});
+
+/* ---------- question cards ---------- */
+$$(".qcard").forEach(q=>{
+ const id=q.dataset.id,qt=$(".qt",q);const rows=+q.dataset.rows||0;
+ q.insertAdjacentHTML("afterbegin",`<div class="ql">${q.dataset.label}</div>`);
+ const ta=document.createElement("textarea");ta.id="ta-"+id;ta.setAttribute("aria-label",q.dataset.label);ta.placeholder=q.dataset.ph||"Type your answer here…";if(rows)ta.rows=rows,ta.style.minHeight=(rows*24+20)+"px";
+ ta.value=S.ans[id]||"";q.appendChild(ta);const sv=document.createElement("div");sv.className="saved";q.appendChild(sv);
+ q.classList.toggle("has",!!ta.value.trim());
+ let tm;ta.addEventListener("input",()=>{S.ans[id]=ta.value;q.classList.toggle("has",!!ta.value.trim());clearTimeout(tm);tm=setTimeout(()=>{save();sv.textContent="Saved on this device";refreshProgress();setTimeout(()=>sv.textContent="",1800)},400)});
+});
+
+/* ---------- router ---------- */
+const views=$$(".view"),bar=$("#bar");
+function go(){
+ let h=(location.hash||"").slice(1);const ids=views.map(v=>v.id);if(!ids.includes(h))h="cover";
+ views.forEach(v=>v.classList.toggle("on",v.id===h));
+ const v=$("#"+h);$("#barTitle").textContent=h==="cover"||h==="hub"?"Two Revolutions":v.dataset.title;
+ bar.classList.toggle("hide",h==="cover");$("#homeBtn").style.visibility=h==="hub"?"hidden":"visible";
+ $("#foot").style.display=h==="cover"?"none":"block";
+ if(CH.some(c=>c.id===h)){S.visited[h]=1;save()}
+ 
+ refreshProgress();window.scrollTo(0,0);hideTip();
+ $$(".reveal",v).forEach(r=>{r.classList.remove("in");io.observe(r)});
+ if(h==="lex"&&!lexInit){lexInit=1;lexStep(0)}
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+addEventListener("hashchange",go);
+$("#startBtn").addEventListener("click",()=>{S.name=$("#nameIn").value.trim();save();location.hash="#hub"});
+$("#nameIn").value=S.name||"";$("#nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("#startBtn").click()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&location.hash!=="#hub"&&location.hash!==""&&location.hash!=="#cover"&&!e.target.closest("textarea,input"))location.hash="#hub"});
+/* hero parallax */
+addEventListener("scroll",()=>{if(reduce)return;const h=$(".view.on .hero .bg");if(h)h.style.transform=`translateY(${scrollY*.25}px)`;
+ const c=$("#coverBg");if(c&&$("#cover").classList.contains("on"))c.style.transform=`scale(1.06) translateY(${scrollY*.15}px)`},{passive:true});
+
+
+/* ---------- image halves for heroes ---------- */
+$$("[data-img1]").forEach(b=>{["1","2"].forEach(k=>{const d=document.createElement("div");d.className="h"+k;d.style.backgroundImage=`url(${A}${b.dataset["img"+k]})`;if(b.dataset["pos"+k])d.style.backgroundPosition=b.dataset["pos"+k];b.appendChild(d)})});
+{const cb=$("#coverBg");[["h1","bunker-hill-pyle-advance.webp"],["h2","bastille-color.webp"]].forEach(([c,f])=>{const d=document.createElement("div");d.className=c;d.style.backgroundImage=`url(${A}${f})`;cb.appendChild(d)});cb.style.position="absolute"}
+
+/* ---------- cause cards ---------- */
+const CAUSES=[
+ ["A war left the government deeply in debt","both","Britain's debt after the French and Indian War led to taxes on the colonies. France's debt, partly from helping America, led the king to call the Estates-General."],
+ ["Colonists had no elected representatives in Parliament","us","\"No taxation without representation.\""],
+ ["Society was split into estates with special privileges","fr","The clergy and nobles paid few taxes; the Third Estate paid most."],
+ ["Bread prices shot up and families went hungry","fr","Bad harvests in the 1780s made bread, the main food, very expensive."],
+ ["The people already ran their own local governments","us","Colonial assemblies and town meetings had governed for a hundred years."],
+ ["Enlightenment ideas about natural rights spread","both","Writers on both sides of the Atlantic argued that governments get power from the people."],
+ ["The people with the least power paid most of the taxes","fr","The Third Estate had far more people but could be outvoted by the other two estates."],
+ ["The government was far away, across an ocean","us","The king and Parliament in London made decisions for colonists thousands of miles away."]
+];
+{const g=$("#causeGrid");CAUSES.forEach(c=>{const b=document.createElement("button");b.className="cc";b.innerHTML=`<b>${c[0]}</b><span class="tagc">${c[1]==="us"?"America":c[1]==="fr"?"France":"Both"}</span><span class="d"></span>`;
+ b.addEventListener("click",()=>{const on=b.classList.toggle("rev");b.classList.toggle(c[1],on);$(".d",b).textContent=on?c[2]:""});g.appendChild(b)})}
+
+/* ---------- ideas ---------- */
+const TAGS=["Equality","Natural rights","Government's job","Power from the people"];
+const IDEAS=[
+ ["us","Declaration of Independence, 1776","“We hold these truths to be self-evident, that all men are created equal…”",0],
+ ["fr","Rights of Man, Article 2 (1789)","“The aim of all political association is the preservation of the natural and <span class='gl' data-t='imprescriptible'>imprescriptible</span> rights of man.”",2],
+ ["us","Declaration of Independence, 1776","“…that they are endowed by their Creator with certain <span class='gl' data-t='unalienable'>unalienable</span> Rights, that among these are Life, Liberty and the pursuit of Happiness.”",1],
+ ["fr","Rights of Man, Article 3 (1789)","“The principle of all <span class='gl' data-t='sovereignty'>sovereignty</span> resides essentially in the nation.”",3],
+ ["us","Declaration of Independence, 1776","“…that to secure these rights, Governments are instituted among Men…”",2],
+ ["fr","Rights of Man, Article 1 (1789)","“Men are born and remain free and equal in rights.”",0],
+ ["us","Declaration of Independence, 1776","“…deriving their just powers from the <span class='gl' data-t='consent of the governed'>consent of the governed</span>.”",3],
+ ["fr","Rights of Man, Article 2 (1789)","“These rights are liberty, property, security, and resistance to oppression.”",1]
+];
+{const g=$("#ideaGrid");let ok=0;IDEAS.forEach((q,i)=>{const c=document.createElement("div");c.className="ic "+q[0];
+ c.innerHTML=`<div class="src">${q[1]}</div><blockquote>${q[2]}</blockquote><div class="tags">${TAGS.map((t,k)=>`<button data-k="${k}">${t}</button>`).join("")}</div><div class="got">✓ ${TAGS[q[3]]}</div>`;
+ $$("button",c).forEach(b=>b.addEventListener("click",()=>{if(+b.dataset.k===q[3]){c.classList.add("ok");if(++ok===IDEAS.length)$("#ideaDone").classList.add("on")}else{b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad")}}));g.appendChild(c)})}
+
+/* ---------- scoreboard ---------- */
+const SCORE=[
+ ["The king","George III stayed king of Britain. The colonists left his empire instead of overthrowing him.","Louis XVI was put on trial and executed by guillotine on January 21, 1793."],
+ ["Who ended up in charge","A president and Congress under the Constitution of 1787. George Washington was the first president (1789).","Ten years of changing governments, then General Napoleon Bonaparte took power in 1799."],
+ ["Violence at home","Mostly a war against a foreign army, though Patriots and Loyalists also fought, and 60,000 to 80,000 Loyalists left.","About 17,000 official executions during the Reign of Terror, plus many more deaths in prisons and civil war."],
+ ["What lasted","A written Constitution with separate powers, and the Bill of Rights (1791).","Equality before the law and the end of the three estates; the Declaration of the Rights of Man became a model for others."]
+];
+const LEFT=[
+ ["Enslaved people","About one in five people in the colonies was enslaved. Jefferson's draft blamed the king for the slave trade, but Congress cut that passage. In 1775 Britain's Lord Dunmore offered freedom to enslaved people who joined the British. Slavery did not end nationwide until the 13th Amendment (1865).","The Convention abolished slavery in French colonies in 1794, after enslaved people in Saint-Domingue rose up. Napoleon brought slavery back in 1802."],
+ ["Women","In March 1776 Abigail Adams wrote to John Adams, “Remember the ladies.” He laughed it off. Women could not vote nationwide until the 19th Amendment (1920).","Olympe de Gouges wrote a Declaration of the Rights of Woman in 1791. She was executed in 1793, and women's political clubs were banned that year."],
+ ["Men without property","Most states required voters to own land or pay taxes, so many poor white men could not vote.","The 1791 constitution split men into active citizens, who paid enough tax to vote, and passive citizens, who could not."],
+ ["Native Americans","The Declaration complains about “merciless Indian Savages.” The Treaty of Paris (1783) handed over land without asking the native nations who lived there.","Not a main part of the French story at home, but France's colonies in the Americas depended on enslaved Africans and on land taken from native peoples."],
+ ["Opponents of the revolution","Loyalists were treated as enemies. Some had property taken, and 60,000 to 80,000 left the country.","“Suspects” could be arrested under the Law of Suspects, and about 17,000 were officially sentenced to death."]
+];
+{const s=$("#leftGrid");LEFT.forEach(r=>{const d=document.createElement("div");d.className="sr2";d.tabIndex=0;d.setAttribute("role","button");
+ d.innerHTML=`<div class="in2"><div class="a">${r[0]}<i>TAP TO FLIP</i></div><div class="b"><div class="u"><b>America</b>${r[1]}</div><div class="f"><b>France</b>${r[2]}</div></div></div>`;
+ const f=()=>d.classList.toggle("on");d.addEventListener("click",f);d.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}});s.appendChild(d)})}
+{const s=$("#score");SCORE.forEach(r=>{const d=document.createElement("div");d.className="sr2";d.tabIndex=0;d.setAttribute("role","button");
+ d.innerHTML=`<div class="in2"><div class="a">${r[0]}<i>TAP TO FLIP</i></div><div class="b"><div class="u"><b>America</b>${r[1]}</div><div class="f"><b>France</b>${r[2]}</div></div></div>`;
+ const f=()=>d.classList.toggle("on");d.addEventListener("click",f);d.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}});s.appendChild(d)})}
+
+/* ---------- myth or fact ---------- */
+const MYTHS=[
+ ["“Marie Antoinette said, ‘Let them eat cake.’”","myth","MYTH","No record shows she said it. A similar story about “a great princess” appears in Rousseau's Confessions, written around 1765, when Marie Antoinette was about ten years old and still living in Austria."],
+ ["She spent huge sums on gowns, jewels, and parties.","fact","MOSTLY FACT","She was known for lavish spending. But the royal court was a small part of the budget. Most of France's debt came from wars, including the war to help America."],
+ ["Many French people were ready to believe the story.","fact","FACT","People blamed the queen for the country's money problems and called her “Madame Déficit,” so a cruel story about her felt believable."]
+];
+{const g=$("#mythGrid");MYTHS.forEach(m=>{const b=document.createElement("button");b.className="mc";b.innerHTML=`<b>${m[0]}</b><span class="vd"></span><span class="d"></span>`;
+ b.addEventListener("click",()=>{const on=b.classList.toggle("rev");b.classList.toggle(m[1],on);$(".vd",b).textContent=on?m[2]:"TAP TO TEST";$(".d",b).textContent=on?m[3]:""});$(".vd",b).textContent="TAP TO TEST";g.appendChild(b)})}
+
+/* ---------- how the terror worked ---------- */
+const TSTEP=[
+ ["1. Suspected","A neighbor, a rival, or a local committee names someone as a “suspect.” Under the <span class='gl' data-t='law of suspects'>Law of Suspects</span> (September 1793), saying the wrong thing, hiding food, or being a noble or a priest could be enough."],
+ ["2. Arrested","Officials arrest the suspect and send them to a crowded prison. No judge has decided that they did anything wrong, so the Rights of Man's promise of “innocent until proven guilty” is ignored."],
+ ["3. Tried","The prisoner goes before the <span class='gl' data-t='revolutionary tribunal'>Revolutionary Tribunal</span>. Trials are fast, lawyers are limited, and a law passed in 1794 made the process even quicker."],
+ ["4. Executed","Those found guilty are usually taken to the <span class='gl' data-t='guillotine'>guillotine</span> in a public square. Crowds gather to watch. About 17,000 people were officially sentenced to death, from queens to ordinary farmers."]
+];
+{const nav=$("#tnav"),body=$("#tbody");const show=i=>{$$("button",nav).forEach((b,k)=>b.classList.toggle("on",k===i));const pn=$(".tpanel");pn.classList.remove("go");void pn.offsetWidth;pn.classList.add("go");const t=TSTEP[i];body.innerHTML=`<h4>${t[0]}</h4><p>${t[1]}</p>${i<3?'<button class="btn small tnext">Next step ▸</button>':''}`;const n=$(".tnext",body);if(n)n.addEventListener("click",()=>show(i+1));$$(".gl[data-t]:not([tabindex])",body).forEach(g=>g.setAttribute("tabindex","0"));if(window.__bindGl)window.__bindGl(body)};
+ TSTEP.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t[0];b.addEventListener("click",()=>show(i));nav.appendChild(b)});show(0)}
+
+/* ---------- evidence sorter ---------- */
+const FACTS=[
+ ["The government was across an ocean from the people who were angry at it.","us"],
+ ["The king kept his throne and was never put on trial.","us"],
+ ["The new government was set up by a written Constitution in 1787.","us"],
+ ["A foreign ally, France, joined the war in 1778 and helped win it.","us"],
+ ["The revolutionaries were already running their own local governments.","us"],
+ ["Society was split into three estates, and the first two paid few taxes.","fr"],
+ ["High bread prices and hunger pushed ordinary people to riot.","fr"],
+ ["A crowd stormed the Bastille, a royal prison, on July 14, 1789.","fr"],
+ ["The king was executed by guillotine in 1793.","fr"],
+ ["The Reign of Terror led to about 17,000 official executions in less than a year.","fr"],
+ ["The revolution ended when a general, Napoleon, took power in 1799.","fr"],
+ ["Leaders were inspired by Enlightenment ideas about natural rights.","both"],
+ ["War debt led to a fight over taxes and who had the power to decide them.","both"],
+ ["Each produced a famous declaration of rights.","both"],
+ ["Women were not given the right to vote.","both"],
+ ["A committee of twelve men, led in public by Robespierre, held near-total power.","fr"],
+ ["Enslaved people were left out of the promise that all men are created equal.","both"],
+ ["Loyalists were treated as enemies, but most were allowed to leave the country alive.","us"],
+ ["The revolutionaries said the people, not the king, should hold the power.","both"]
+];
+const ZN={us:"America only",fr:"France only",both:"Both"};
+let pick=null;
+function renderSort(){const bank=$("#sBank");bank.innerHTML="";["us","both","fr"].forEach(z=>$("#z-"+z).innerHTML="");
+ const order=FACTS.map((_,i)=>i);
+ if(!renderSort.o){renderSort.o=order.slice();for(let i=order.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[renderSort.o[i],renderSort.o[j]]=[renderSort.o[j],renderSort.o[i]]}}
+ renderSort.o.forEach(i=>{const b=document.createElement("button");b.className="fact"+(pick===i?" sel":"");b.textContent=FACTS[i][0];
+  const tap=()=>{const z=S.sort[i];if(z){delete S.sort[i];save();pick=null}else pick=(pick===i?null:i);renderSort()};
+  b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tap()}});
+  b.addEventListener("click",e=>e.stopPropagation());
+  b.addEventListener("pointerdown",e=>{if(e.button>0)return;const sx=e.clientX,sy=e.clientY;let g=null;try{b.setPointerCapture(e.pointerId)}catch(_){}
+   const target=ev=>{const el=document.elementFromPoint(ev.clientX,ev.clientY);if(!el)return null;const z=el.closest(".zone");if(z)return{zone:z.dataset.z,el:z};const bk=el.closest("#sBank");if(bk)return{zone:"",el:bk};const q=el.closest('.qcard[data-id="p2"],.qcard[data-id="p3"]');if(q)return{q:q,el:q};return null};
+   const clr=()=>$$(".hot").forEach(x=>x.classList.remove("hot"));
+   const mv=ev=>{if(!g&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){g=b.cloneNode(true);g.classList.add("ghost");g.classList.remove("sel");g.style.width=b.offsetWidth+"px";document.body.appendChild(g);b.classList.add("lift");document.body.classList.add("dragging")}
+    if(g){g.style.left=(ev.clientX-g.offsetWidth/2)+"px";g.style.top=(ev.clientY-20)+"px";clr();const t=target(ev);if(t)t.el.classList.add("hot");
+     const r=innerHeight;if(ev.clientY<90)scrollBy(0,-14);else if(ev.clientY>r-90)scrollBy(0,14)}};
+   const up=ev=>{b.removeEventListener("pointermove",mv);b.removeEventListener("pointerup",up);b.removeEventListener("pointercancel",up);clr();document.body.classList.remove("dragging");
+    if(!g){if(ev.type==="pointerup")tap();return}
+    g.remove();const t=target(ev);
+    if(t&&t.zone!==undefined){if(t.zone)S.sort[i]=t.zone;else delete S.sort[i];pick=null;save();$("#sMsg").textContent=""}
+    else if(t&&t.q){const ta=$("textarea",t.q);if(ta){ta.value=(ta.value.trim()?ta.value.trim()+"\n":"")+FACTS[i][0];ta.dispatchEvent(new Event("input",{bubbles:true}));toast("Added to "+t.q.dataset.label.replace(/^\d · /,""))}}
+    renderSort()};
+   b.addEventListener("pointermove",mv);b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up)});
+  (S.sort[i]?$("#z-"+S.sort[i]):bank).appendChild(b)});
+ if(!bank.children.length)bank.innerHTML='<span style="color:var(--muted);align-self:center">All facts sorted. Press Check.</span>'}
+$$("#sorter .zone").forEach(z=>z.addEventListener("click",()=>{if(pick===null)return;S.sort[pick]=z.dataset.z;pick=null;save();renderSort();$("#sMsg").textContent=""}));
+$("#sCheck").addEventListener("click",()=>{const n=Object.keys(S.sort).length;const m=$("#sMsg");
+ if(n<FACTS.length){m.textContent=`Sort all ${FACTS.length} facts first (${FACTS.length-n} left).`;return}
+ const r=FACTS.filter((f,i)=>S.sort[i]===f[1]).length;m.textContent=r===FACTS.length?`${r} of ${FACTS.length} correct. Perfect sort!`:`${r} of ${FACTS.length} correct. Reread, then try moving some.`;m.style.color=r===FACTS.length?"#2a8a4a":"var(--brick)"});
+$("#sReset").addEventListener("click",()=>{S.sort={};pick=null;save();renderSort();$("#sMsg").textContent=""});
+renderSort();
+{const ta=$("#ta-p6"),wc=$("#wc");const u=()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+" word"+(n===1?"":"s")};ta.addEventListener("input",u);u()}
+$("#pdfEnd").addEventListener("click",()=>$("#printBtn").click());
+$$(".gl[data-t]:not([tabindex])").forEach(g=>g.setAttribute("tabindex","0"));
+
+/* ---------- motion polish ---------- */
+function countUp(n){n.dataset.done=1;const to=+n.dataset.count,from=+(n.dataset.from||0),c=n.dataset.fmt==="c";const fm=v=>c?v.toLocaleString("en-US"):String(v);if(reduce){n.textContent=fm(to);return}
+ const t0=performance.now(),d=1500;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);n.textContent=fm(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+{const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");const n=$("[data-count]",e.target);if(n&&!n.dataset.done)countUp(n)}}),{threshold:.3});
+ $$(".scene,.band,.mythsec").forEach(s=>{if(!reduce){const n=$("[data-count]",s);if(n)n.textContent=n.dataset.fmt==="c"?"0":n.dataset.from}else s.classList.add("in");io2.observe(s)});
+ const pio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("now",e.isIntersecting)),{rootMargin:"-40% 0px -40% 0px"});
+ $$(".reading .txt p").forEach(p=>pio.observe(p))}
+
+/* ---------- ordered flow ---------- */
+{CH.forEach((c,i)=>{const nx=CH[i+1];if(!nx)return;const ce=$("#"+c.id+" .chapter-end");if(!ce)return;const a=document.createElement("a");a.className="btn nextbtn";a.href="#"+nx.id;a.textContent="Next: "+nx.t+" →";ce.insertBefore(a,ce.firstChild)});
+ const mark=()=>{const first=CH.find(c=>!S.done[c.id]);$$("#road .stop").forEach(s=>{const on=first&&s.dataset.id===first.id;s.classList.toggle("up",on);const t=$(".tag",s);if(t)t.textContent=on&&!S.done[s.dataset.id]?"Up next ▸":"Done ✓"})};
+ $$("[data-done]").forEach(b=>b.addEventListener("click",()=>setTimeout(mark,0)));addEventListener("hashchange",mark);mark()}
+
+/* ---------- PDF download (no libraries) ---------- */
+function toLatin(t){const m={"‘":"'","’":"'","“":'"',"”":'"',"–":"-","—":"-","…":"..."," ":" ","•":"*","→":"->","←":"<-","×":"x"};
+ return String(t).replace(/[^\x09\x0A\x20-\x7E¡-ÿ]/g,c=>m[c]||"?").replace(/\t/g," ")}
+function buildPDF(){
+ const W=612,H=792,M=56,CW=W-2*M,cv=document.createElement("canvas").getContext("2d");
+ const meas=(t,sz,b)=>{cv.font=(b?"bold ":"")+sz+"px Helvetica, Arial, sans-serif";return cv.measureText(t).width};
+ function wrap(text,sz,b,w){const out=[];toLatin(text).split("\n").forEach(par=>{if(!par.trim()){out.push("");return}let line="";par.split(/\s+/).forEach(wd=>{
+   if(meas(wd,sz,b)>w){if(line){out.push(line);line=""}let c="";for(const ch of wd){if(meas(c+ch,sz,b)>w){out.push(c);c=ch}else c+=ch}line=c;return}
+   const t=line?line+" "+wd:wd;if(meas(t,sz,b)>w){out.push(line);line=wd}else line=t});out.push(line)});return out}
+ const pages=[];let ops,y;
+ const np=()=>{ops=[];pages.push(ops);y=H-M};
+ const esc2=t=>t.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+ const text=(t,x,yy,sz,b,col)=>ops.push(`BT ${col||"0 0 0"} rg /${b?"F2":"F1"} ${sz} Tf ${x} ${yy.toFixed(1)} Td (${esc2(t)}) Tj ET`);
+ const line=(x1,y1,x2,y2,w,col)=>ops.push(`${col||"0.55 0.55 0.55"} RG ${w} w ${x1} ${y1.toFixed(1)} m ${x2} ${y2.toFixed(1)} l S`);
+ const need=h=>{if(y-h<M+16)np()};
+ np();
+ text("TWO REVOLUTIONS",M,y-22,22,true,"0.016 0.169 0.345");y-=34;
+ line(M,y,W-M,y,2,"0.937 0.608 0.047");y-=20;
+ text("Name: "+toLatin(S.name||"______________________________"),M,y,11,true);text("Date: ____________________",W-M-150,y,11,true);y-=14;
+ let total=0,answered=0;
+ $$(".chapter").forEach(ch=>{const qs=$$(".qcard",ch);if(!qs.length)return;
+  need(70);y-=22;text(toLatin(ch.dataset.title.replace(/&amp;/g,"&")).toUpperCase(),M,y,14,true,"0.72 0.227 0.149");y-=6;line(M,y,W-M,y,1,"0.72 0.227 0.149");y-=8;
+  qs.forEach(q=>{const qt=$(".qt",q),val=$("textarea",q).value.trim();total++;if(val)answered++;
+   const head=q.dataset.label+(qt?": "+qt.textContent:"");
+   const hl=wrap(head,11,true,CW);need(hl.length*14+36);y-=4;
+   hl.forEach(l=>{y-=14;text(l,M,y,11,true)});y-=4;
+   const al=val?wrap(val,11,false,CW-8):["","",""];
+   al.forEach(l=>{need(18);y-=16;if(l)text(l,M+8,y,11,false,"0.1 0.15 0.3");line(M,y-3.5,W-M,y-3.5,.4,"0.7 0.7 0.7")});y-=8})});
+ 
+ if(Object.keys(S.sort).length){need(60);y-=22;text("EVIDENCE SORT",M,y,14,true,"0.72 0.227 0.149");y-=6;line(M,y,W-M,y,1,"0.72 0.227 0.149");y-=8;
+  [["us","America only"],["both","Both"],["fr","France only"]].forEach(([z,nm])=>{need(30);y-=18;text(nm,M,y,11,true);FACTS.forEach((f,i)=>{if(S.sort[i]===z){wrap("- "+f[0],10.5,false,CW-12).forEach(l=>{need(15);y-=13;text(l,M+10,y,10.5,false)})}})})}
+ const pw=pages.length;
+ pages.forEach((o,i)=>o.push(`BT 0.45 0.45 0.45 rg /F1 8 Tf ${M} 28 Td (${esc2("Two Revolutions"+(S.name?" - "+toLatin(S.name):"")+" - page "+(i+1)+" of "+pw)}) Tj ET`));
+ const objs=[];const add=c=>{objs.push(c);return objs.length};
+ add("<< /Type /Catalog /Pages 2 0 R >>");add("PLACEHOLDER");
+ add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+ add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+ const kids=[];
+ pages.forEach(o=>{const st=o.join("\n");const c=add(`<< /Length ${st.length} >>\nstream\n${st}\nendstream`);
+  kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${c} 0 R >>`))});
+ objs[1]=`<< /Type /Pages /Kids [${kids.map(k=>k+" 0 R").join(" ")}] /Count ${kids.length} >>`;
+ let pdf="%PDF-1.4\n",offs=[];objs.forEach((o,i)=>{offs.push(pdf.length);pdf+=`${i+1} 0 obj\n${o}\nendobj\n`});
+ const xr=pdf.length;pdf+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offs.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+ const u=new Uint8Array(pdf.length);for(let i=0;i<pdf.length;i++)u[i]=pdf.charCodeAt(i)&255;
+ return {blob:new Blob([u],{type:"application/pdf"}),answered,total}}
+function downloadPDF(){try{const r=buildPDF();const a=document.createElement("a");const nm=(S.name||"my-answers").replace(/[^\w\-]+/g,"-");
+  a.href=URL.createObjectURL(r.blob);a.download="Two-Revolutions-"+nm+".pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast(`PDF ready: ${r.answered} of ${r.total} questions answered`)}catch(e){toast("Sorry, the PDF could not be made.");console.error(e)}}
+$("#printBtn").addEventListener("click",downloadPDF);$("#printBtn2").addEventListener("click",downloadPDF);
+window.__buildPDF=buildPDF;
+
+
+go();
+})();
+</script></body></html>
