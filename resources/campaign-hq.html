@@ -162,6 +162,103 @@ table.tb td{padding:7px 8px;border-bottom:1px solid var(--line2);vertical-align:
 .vtoggle button:first-child{border-radius:4px 0 0 4px}.vtoggle button:last-child{border-radius:0 4px 4px 0;margin-left:-2px}.vtoggle button.on{background:var(--navy);color:#fff}
 @media(max-width:1100px){.board,.hq{grid-template-columns:1fr}.nav a{padding:7px 8px;font-size:12px}.live .grid{grid-template-columns:1fr}}
 @media(max-width:640px){body{font-size:16px}.map{gap:3px}.t small{display:none}.logo{font-size:22px}.logo:before{width:26px;height:26px}.phases div{font-size:10px;padding:7px 2px}.nav a{font-size:11px;padding:6px 6px}.top .wrap{height:auto;padding:10px 14px;flex-wrap:wrap}.nav{margin-left:0;flex-wrap:wrap}.evrow b{font-size:24px}}
+/* election-night broadcast */
+.dp{transform-box:fill-box;transform-origin:center;animation:dpop .7s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes dpop{0%{transform:scale(0);opacity:0}55%{transform:scale(3.2);opacity:1}100%{transform:scale(1)}}
+.evrow b.bump{animation:bumpn .8s ease}
+@keyframes bumpn{0%{transform:scale(1)}35%{transform:scale(1.5);color:var(--red)}100%{transform:scale(1)}}
+.tv{position:fixed;z-index:200;font-family:var(--body)}
+.tv.out{opacity:0;transition:opacity .4s,transform .4s}
+.tvdot{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid #fff;flex:none;line-height:1;box-shadow:0 2px 8px #0004}
+.tv.call{left:50%;bottom:0;width:min(1060px,96vw);transform:translate(-50%,115%);background:#0b1020;color:#fff;border-radius:10px 10px 0 0;padding:18px 24px 20px;display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:8px 28px;box-shadow:0 -10px 50px #000a;border-top:6px solid;border-image:linear-gradient(90deg,#0a5f9c,#8b3fc7,#cf0a2a) 1;transition:transform .55s cubic-bezier(.2,.9,.25,1)}
+.tv.call.in{transform:translate(-50%,0)}.tv.call.out{transform:translate(-50%,115%);opacity:1}
+.tvtag{display:inline-block;font-family:var(--label);font-size:12px;letter-spacing:.14em;background:#cf0a2a;color:#fff;padding:5px 12px;border-radius:2px;animation:blink 1.4s infinite}
+.tvtag.win{animation:none;transform:scale(1.04)}
+.tvst b{display:block;font-family:var(--display);font-weight:400;font-size:52px;line-height:1.02;margin-top:10px}
+.tvst span{font-family:var(--label);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#9fb2d6}
+.tvrows{display:flex;flex-direction:column;gap:8px;justify-content:center}
+.tvrow{display:grid;grid-template-columns:34px minmax(120px,210px) 1fr 62px;gap:12px;align-items:center;transition:opacity .5s,filter .5s}
+.tvrow.lose{opacity:.28;filter:grayscale(.7)}
+.tvn{font-weight:700;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvbar{height:20px;background:#ffffff1a;border-radius:2px;overflow:hidden}
+.tvbar i{display:block;height:100%;width:0;background:var(--c);transition:width 1.5s cubic-bezier(.2,.8,.2,1)}
+.tvp{font-family:var(--display);font-weight:400;font-size:28px;text-align:right}
+.tvstamp{grid-column:1/-1;display:flex;align-items:center;gap:16px;max-height:0;overflow:hidden;opacity:0;transition:all .45s}
+.tvstamp b{font-family:var(--display);font-weight:400;font-size:34px;display:flex;align-items:center;gap:10px}
+.tvstamp em{font-style:normal;font-family:var(--label);font-size:12px;letter-spacing:.1em;color:#ffd978;text-transform:uppercase}
+.tv.call.won .tvstamp{max-height:64px;opacity:1;padding-top:6px;border-top:1px solid #ffffff2a}
+.tv.full{inset:0;display:grid;place-items:center;text-align:center;opacity:0;transition:opacity .6s;cursor:pointer;overflow:auto;padding:24px}
+.tv.full.in{opacity:1}
+.tv.full .fx{max-width:1100px;width:100%}
+.tv.full small{font-family:var(--label);font-size:14px;letter-spacing:.25em}
+.tv.full h1{font-family:var(--display);font-weight:400;line-height:1;margin:10px 0}
+.tv.intro{background:radial-gradient(ellipse at 50% 0%,#17335f,#0a1020 70%);color:#fff}
+.tv.intro h1{font-size:clamp(46px,8vw,104px)}.tv.intro h1 span{background:linear-gradient(90deg,#6db2ff,#ff5470);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tv.intro p{color:#b9c8e6;font-size:20px;margin:6px 0 24px}
+.stars.big{margin:0 auto 12px;max-width:520px}
+.introrows{display:flex;flex-direction:column;gap:14px;max-width:820px;margin:0 auto 24px;text-align:left}
+.irow{display:grid;grid-template-columns:44px minmax(150px,280px) 1fr 84px;gap:16px;align-items:center;opacity:0;transform:translateX(-40px);animation:irin .7s var(--d) forwards}
+@keyframes irin{to{opacity:1;transform:none}}
+.iname{font-weight:700;font-size:24px;line-height:1.1}.iname small{display:block;font-family:var(--body);font-weight:500;font-size:14px;letter-spacing:0;color:#9fb2d6;margin-top:3px}
+.ibar{height:26px;background:#ffffff1a;border-radius:3px;overflow:hidden}
+.ibar i{display:block;height:100%;width:0;background:var(--c);animation:ifill 1.6s calc(var(--d) + .3s) cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ifill{to{width:var(--w)}}
+.irow b{font-family:var(--display);font-weight:400;font-size:40px;text-align:right}
+.tv .click{opacity:.6;font-size:15px;margin-top:18px;animation:blink 2.4s infinite}
+.tv.runoff{background:radial-gradient(ellipse at center,#2a1740,#0a1020 75%);color:#fff}
+.tv.runoff h1{font-size:clamp(40px,7vw,90px)}
+.duel{display:flex;gap:30px;align-items:center;justify-content:center;margin:24px 0}
+.duel i{font-family:var(--display);font-style:normal;font-size:40px;color:#ff5470}
+.duel div{display:flex;flex-direction:column;align-items:center;gap:6px;animation:dz 1s ease backwards}
+.duel b{font-family:var(--display);font-weight:400;font-size:34px}.duel span{font-family:var(--label);font-size:20px;color:#ffd978}
+@keyframes dz{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.1)}}
+.tv.winner{background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--wc) 100%,#fff 12%),color-mix(in srgb,var(--wc) 75%,#000) 80%);color:var(--wi)}
+.tv.winner .fx{color:var(--wi)}
+.tv.winner h1{font-size:clamp(46px,9vw,120px);animation:rise 1s .35s backwards}
+.bigsym{font-size:clamp(110px,20vw,240px);line-height:1;animation:symin 1.2s cubic-bezier(.2,1.5,.4,1) backwards;filter:drop-shadow(0 12px 30px #0006)}
+@keyframes symin{0%{transform:scale(0) rotate(-40deg)}100%{transform:none}}
+@keyframes rise{0%{transform:translateY(40px);opacity:0}}
+.wins{font-family:var(--label);font-size:clamp(16px,2.4vw,28px);letter-spacing:.12em;text-transform:uppercase;animation:rise 1s .6s backwards}
+.evbig{font-family:var(--display);font-size:clamp(48px,8vw,100px);line-height:1.1;margin:10px 0;animation:rise 1s .8s backwards}
+.evbig span{font-family:var(--label);font-size:.2em;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.tv.winner q{display:block;font-size:24px;font-style:italic;margin:4px 0 14px;opacity:.95}
+.chips{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.chips span{display:inline-flex;align-items:center;gap:8px;background:#00000033;padding:6px 14px 6px 8px;border-radius:99px;font-weight:700}
+#confetti{position:fixed;inset:0;z-index:300;pointer-events:none}
+@media(max-width:760px){.tv.call{grid-template-columns:1fr}.tvst b{font-size:36px}.tvrow{grid-template-columns:30px minmax(80px,130px) 1fr 52px}}
+/* election night screen */
+.nroot{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% -10%,#16315c,#0a1020 65%);color:var(--ink);font-size:clamp(11px,1.65vh,22px);overflow:hidden}
+.nbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1.2vh 2vw;background:linear-gradient(90deg,#0b3a66,#2c2a63 50%,#7d0f27);box-shadow:0 2px 14px #0008}
+.nlogo{font-family:var(--label);letter-spacing:.14em;font-size:1.1em;color:#fff}.nstar{color:#ff5470}
+.nbar h1{font-family:var(--display);font-size:4.4vh;line-height:1;color:#fff;text-align:center}
+.nstat{justify-self:end;font-family:var(--label);letter-spacing:.1em;text-transform:uppercase;font-size:1em;background:#ffffff22;padding:.5em 1em;border-radius:3px;color:#fff}
+.nroot .stars{margin:.7vh 0;height:2.2vh;flex:none}
+.nstage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.5vw;padding:0 2vw 1.5vh}
+.nmap{min-height:0;display:flex;flex-direction:column;justify-content:center;background:#ffffff08;border-radius:6px;padding:1vh 1vw;overflow:hidden}
+.nmap .usmap{width:100%;height:auto;max-height:calc(100% - 9vh);flex:0 1 auto;margin:0 auto}
+.nmap .lbl{color:#9fb2d6}
+.nmap .smallrow .t{width:6.4vh;height:5.6vh}
+.nside{min-height:0;display:flex;flex-direction:column;gap:1.2vh;overflow:hidden}
+.nseat{background:#ffffff08;border-radius:6px;padding:1vh 1vw;flex:none}
+.nseat .hemi{width:100%;height:auto;max-height:33vh;margin:0 auto}
+.nlist{display:grid;grid-template-columns:1fr 1fr;gap:.8vh 1.6vw;background:#ffffff08;border-radius:6px;padding:1.2vh 1vw;align-content:start}
+.nlist .evrow{grid-template-columns:1.1em 1fr auto;gap:.6em}
+.nlist .evrow i{width:1.1em;height:1.1em}
+.nlist .evrow span{font-size:1.05em;font-weight:700;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nlist .evrow small{display:none}
+.nlist .evrow b{font-size:3.4vh}
+.nlist .stack,.nlist .stackcap{grid-column:1/-1}.nlist .stack{margin-top:.4vh;background:#ffffff1a;border-color:#ffffff33;height:1.8vh}
+.nlist .stack u{background:#fff}
+.ncalls{background:#ffffff08;border-radius:6px;padding:1vh 1vw;min-height:0;overflow:hidden;flex:1}
+.ncalls .kr{margin:0}.ncalls .kr h3{color:#6db2ff;margin-bottom:.4vh;font-family:var(--label);font-size:.8em;letter-spacing:.1em;text-transform:uppercase}.ncalls .row2{font-size:1em;padding:.45vh 0;border-color:#ffffff22}
+.nwait{grid-column:1/-1;display:grid;place-content:center;text-align:center;gap:1.4vh}
+.nwait h1{font-family:var(--display);font-size:11vh;line-height:1}.nwait h1 span{background:linear-gradient(90deg,#6db2ff,#ff5470);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nwait p{font-size:2.4vh;color:#b9c8e6}.nwait small{font-family:var(--label);letter-spacing:.25em}
+.nctl{position:fixed;left:50%;bottom:2vh;transform:translateX(-50%);z-index:120;display:flex;gap:.8vw;align-items:center;background:#0b1020f0;border:1px solid #2b3c68;padding:1vh 1.2vw;border-radius:99px;box-shadow:0 10px 40px #000a;transition:opacity .5s}
+.nctl.hide{opacity:0}.nctl:hover{opacity:1}
+.nctl .btn.big{font-size:2.2vh;padding:1.6vh 2.4vw}
+.nlink{color:#9fb2d6;font-size:.95em;text-decoration:none;padding:0 .6vw}.nlink:hover{color:#fff}
+.tv .btn{margin-top:1.4vh;font-size:2vh;padding:1.4vh 2.2vw}
 /* teacher desk */
 .tdesk{padding-bottom:60px;max-width:1120px}
 .thead{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin:6px 0 14px}
@@ -316,7 +413,8 @@ function makeApi(store,adminKey){
   if(a==="label"){const p=await store.get("party:"+b.pid);if(!p)return J(404,{error:"no party"});p.label=clampStr(b.label,30);await store.put("party:"+p.id,p);const rows=await store.list("code:");for(const r of rows)if(r.v.pid===p.id){r.v.label=p.label;await store.put(r.k,r.v)}return J(200,{ok:true})}
   if(a==="funds"){const amt=Math.max(0,Math.min(99,parseInt(b.amount,10)||0));const ps=await partiesList();for(const p of ps){if(b.pid==="all"||b.pid===p.id){p.funds=b.add?p.funds+amt:amt;await store.put("party:"+p.id,p)}}return J(200,{ok:true})}
   if(a==="score"){const pc=await store.get("piece:"+b.id);if(!pc)return J(404,{error:"no piece"});const s=b.score===null?null:Math.max(0,Math.min(5,parseInt(b.score,10)||0));pc.score=s;await store.put("piece:"+pc.id,pc);return J(200,{ok:true})}
-  if(a==="results"){if(!Array.isArray(b.results))return J(400,{error:"no results"});cfg.results=b.results.slice(0,102);cfg.revealed=0;cfg.phase="election";await store.put("cfg",cfg);return J(200,{cfg})}
+  if(a==="results"){if(!Array.isArray(b.results))return J(400,{error:"no results"});cfg.results=b.results.slice(0,102);cfg.revealed=0;cfg.phase="election";cfg.show=null;{const ch={};if(b.chances&&typeof b.chances==="object")for(const k of Object.keys(b.chances).slice(0,20)){const v=+b.chances[k];if(isFinite(v))ch[String(k).slice(0,12)]=Math.max(0,Math.min(1,v))}cfg.chances=ch}await store.put("cfg",cfg);return J(200,{cfg})}
+  if(a==="show"){if(!["intro","winner"].includes(b.kind))return J(400,{error:"bad kind"});cfg.show={kind:b.kind,ts:Date.now()};await store.put("cfg",cfg);return J(200,{cfg})}
   if(a==="reveal"){const len=(cfg.results||[]).length;cfg.revealed=Math.max(0,Math.min(len,parseInt(b.n,10)||0));cfg.phase=(len&&cfg.revealed>=len)?"done":"election";await store.put("cfg",cfg);return J(200,{cfg})}
   if(a==="delete_party"){const p=await store.get("party:"+b.pid);if(!p)return J(404,{error:"no party"});for(const r of await store.list("code:"))if(r.v.pid===p.id)await store.del(r.k);for(const x of await pieces())if(x.pid===p.id){await store.del("piece:"+x.id);await store.del("img:"+x.id)}await store.del("party:"+p.id);return J(200,{ok:true})}
   if(a==="seed"){ // practice parties so the board has something on it
@@ -424,6 +522,138 @@ function runElection(parties,cfg){
   const mu=Math.max(...o.map(x=>x.u));let z=0;const q=o.map(x=>{const e=Math.exp(MODEL.k*(x.u-mu));z+=e;return {id:x.id,e}});q.forEach(x=>x.p=x.e/z);q.sort((a,b)=>b.p-a.p);
   const d=drawFrom(q);r2.push({st:ab,w:d.w,roll:d.roll,p:Object.fromEntries(q.map(x=>[x.id,+x.p.toFixed(3)])),round:2})});
  return r1.concat(r2)}
+
+/* ===== election-night broadcast (runs on the projector / board page) ===== */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let SHOW={busy:false,seenTs:null,gen:0,overlayEl:null,hold:null};
+function tvEl(cls,html){const old=$(".tv."+cls);if(old)old.remove();const d=document.createElement("div");d.className="tv "+cls;d.innerHTML=html;document.body.appendChild(d);return d}
+function tvOff(el,ms=400){if(!el)return;el.classList.add("out");setTimeout(()=>el.remove(),ms)}
+function tvClear(){$$(".tv").forEach(x=>x.remove());const c=$("#confetti");if(c)c.remove()}
+function partyOf(id){return effParties().find(p=>p.id===id)}
+function dotOf(p,sz){return `<span class="tvdot" style="background:${p?p.color:"#888"};color:${p?inkOn(p.color):"#fff"};${sz?`width:${sz}px;height:${sz}px;font-size:${sz*.55}px`:""}">${esc(p?p.emoji:"★")}</span>`}
+async function playCall(r,fast){
+ const gen=SHOW.gen,st=ST_BY[r.st],ids=Object.keys(r.p).sort((a,b)=>r.p[b]-r.p[a]).slice(0,5);
+ const rows=ids.map(id=>{const p=partyOf(id);return `<div class="tvrow" data-id="${id}">${dotOf(p,34)}<span class="tvn">${esc(pname(p))}</span><div class="tvbar"><i style="--c:${p?p.color:"#888"}" data-w="${Math.round(r.p[id]*100)}"></i></div><b class="tvp">${Math.round(r.p[id]*100)}%</b></div>`}).join("");
+ const el=tvEl("call",`<div class="tvhead"><span class="tvtag">RACE ALERT</span><div class="tvst"><b>${esc(st.n)}</b><span>${st.ev} electoral votes</span></div></div><div class="tvrows">${rows}</div><div class="tvstamp"></div>`);
+ SHOW.overlayEl=el;await sleep(60);if(gen!==SHOW.gen)return;
+ el.classList.add("in");await sleep(fast?150:450);$$(".tvbar i",el).forEach(i=>i.style.width=i.dataset.w+"%");
+ await sleep(fast?700:1900);if(gen!==SHOW.gen)return;
+ const w=partyOf(r.w),upset=(r.p[r.w]||0)<.3;
+ $$(".tvrow",el).forEach(x=>x.classList.toggle("lose",x.dataset.id!==r.w));
+ el.querySelector(".tvstamp").innerHTML=`<span class="tvtag win" style="background:${w?w.color:"#888"};color:${w?inkOn(w.color):"#fff"}">PROJECTED WINNER</span><b>${dotOf(w,40)} ${esc(pname(w))}</b>${upset?`<em>UPSET · only ${Math.round((r.p[r.w]||0)*100)}% going in</em>`:""}`;
+ el.classList.add("won");return el}
+async function runoffCard(top){
+ const ps=top.map(([id,v])=>({p:partyOf(id),v}));
+ const el=tvEl("full runoff",`<div class="fx"><small>ROUND 1 COMPLETE</small><h1>No one reached 270</h1><div class="duel">${ps.map(x=>`<div>${dotOf(x.p,96)}<b>${esc(pname(x.p))}</b><span>${x.v} EV</span></div>`).join('<i>vs</i>')}</div><p>The top two parties head to a runoff. Every state votes again.</p><button class="btn live" id="runoffGo">Continue to the runoff ▶</button><p class="click">Click anywhere or press Space</p></div>`);
+ await sleep(60);el.classList.add("in");
+ await new Promise(res=>{SHOW.hold=()=>{SHOW.hold=null;res()};el.addEventListener("click",()=>SHOW.hold&&SHOW.hold())});
+ tvOff(el)}
+function confetti(cols,ms=9000){
+ let cv=$("#confetti");if(cv)cv.remove();cv=document.createElement("canvas");cv.id="confetti";document.body.appendChild(cv);const ctx=cv.getContext("2d");
+ const fit=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+"px";cv.style.height=innerHeight+"px"};fit();
+ const P=[],D=devicePixelRatio,mk=(x,y,vx,vy)=>P.push({x,y,vx,vy,w:7+Math.random()*9,h:4+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.35,c:cols[Math.floor(Math.random()*cols.length)],t:0});
+ for(let i=0;i<170;i++){const a=-Math.PI/2+(Math.random()-.5)*1.1,v=14+Math.random()*16;mk(0,innerHeight,Math.cos(a)*v*.9+3,Math.sin(a)*v);mk(innerWidth,innerHeight,Math.cos(a)*v*.9-3,Math.sin(a)*v)}
+ const t0=performance.now();let last=t0;
+ (function f(now){if(!$("#confetti"))return;const dt=Math.min(2,(now-last)/16.7);last=now;const el=now-t0;
+  if(el<ms-3000&&Math.random()<.5)for(let i=0;i<3;i++)mk(Math.random()*innerWidth,-20,(Math.random()-.5)*3,2+Math.random()*3);
+  ctx.clearRect(0,0,cv.width,cv.height);
+  for(let i=P.length-1;i>=0;i--){const q=P[i];q.vy+=.34*dt;q.vx*=.992;q.x+=q.vx*dt;q.y+=q.vy*dt;q.r+=q.vr*dt;q.t+=dt;
+   if(q.y>innerHeight+30){P.splice(i,1);continue}
+   ctx.save();ctx.translate(q.x*D,q.y*D);ctx.rotate(q.r);ctx.scale(1,Math.cos(q.r*1.7));ctx.fillStyle=q.c;ctx.fillRect(-q.w*D/2,-q.h*D/2,q.w*D,q.h*D);ctx.restore()}
+  if(el<ms&&P.length)requestAnimationFrame(f);else cv.remove()})(t0)}
+function finalTally(){const R2=resState();if(!R2)return null;const ro=R2.runoff;const list=ro?R2.all.filter(r=>r.round===2):R2.r1;const ev=tally(list);return {ev,rows:Object.entries(ev).sort((a,b)=>b[1]-a[1]),ro}}
+function winnerScreen(){
+ const ft=finalTally();if(!ft||!ft.rows.length)return;const [wid,wv]=ft.rows[0],run=ft.rows[1],w=partyOf(wid),tie=run&&run[1]===wv;
+ const cols=[w?w.color:"#f7d117","#f7d117","#ffffff",w?mixHex(w.color,"#ffffff",.45):"#fff"];
+ const bg=w?w.color:"#0b2a4a";
+ const el=tvEl("full winner",`<div class="fx"><small>${tie?"IT'S A TIE":ft.ro?"RUNOFF WINNER":"PROJECTED WINNER"}</small><div class="bigsym">${esc(w?w.emoji:"★")}</div><h1>${esc(pname(w))}</h1><div class="wins">${tie?"ties for the presidency":"wins the presidency"}</div><div class="evbig">${wv} <span>electoral votes</span></div>${w&&w.slogan?`<q>${esc(w.slogan)}</q>`:""}<div class="chips">${ft.rows.slice(1,5).map(([id,v])=>`<span>${dotOf(partyOf(id),26)} ${esc(pname(partyOf(id)))} <b>${v}</b></span>`).join("")}</div><p class="click">Click anywhere to close</p></div>`);
+ el.style.setProperty('--wc',bg);el.style.setProperty('--wi',w?inkOn(bg):'#fff');el.addEventListener("click",()=>{tvOff(el);const c=$("#confetti");if(c)c.remove()});
+ requestAnimationFrame(()=>el.classList.add("in"));if(!tie)setTimeout(()=>confetti(cols,10000),500)}
+function introScreen(){
+ const ch=S.snap.cfg.chances||{},ps=effParties().filter(inRace).map(p=>({p,v:ch[p.id]||0})).sort((a,b)=>b.v-a.v);
+ const none=ch.none||0,pe=projected(allOdds(effParties(),S.snap.cfg));
+ const el=tvEl("full intro",`<div class="fx"><div class="stars big"></div><small>CAMPAIGN HQ · ELECTION NIGHT</small><h1>Who gets to <span>270?</span></h1><p>Before a single vote is counted, here's how the numbers see it.</p><div class="introrows">${ps.map((x,i)=>`<div class="irow" style="--d:${.5+i*.28}s">${dotOf(x.p,44)}<span class="iname">${esc(pname(x.p))}<small>projected ${Math.round(pe[x.p.id]||0)} electoral votes</small></span><div class="ibar"><i style="--c:${x.p.color};--w:${Math.max(2,Math.round(x.v*100))}%"></i></div><b>${Math.round(x.v*100)}%</b></div>`).join("")}${none>.04?`<div class="irow" style="--d:${.5+ps.length*.28}s"><span class="tvdot" style="background:var(--mute);color:#fff;width:44px;height:44px">?</span><span class="iname">No one reaches 270 (runoff)</span><div class="ibar"><i style="--c:#8793ad;--w:${Math.round(none*100)}%"></i></div><b>${Math.round(none*100)}%</b></div>`:""}</div><p class="click">Click to begin</p></div>`);
+ requestAnimationFrame(()=>el.classList.add("in"));
+ const done=()=>{tvOff(el)};el.addEventListener("click",done);setTimeout(()=>{if(document.body.contains(el))done()},20000)}
+async function showPump(){
+ if(R()!=="board"&&R()!=="night"){return}
+ const cfg=S.snap.cfg;if(!cfg.results||!(cfg.phase==="election"||cfg.phase==="done")){S.showN=0;SHOW.busy=false;return}
+ const len=cfg.results.length;
+ if(typeof S.showN!=="number"){S.showN=cfg.revealed;SHOW.seenTs=cfg.show?cfg.show.ts:null;return}
+ // teacher cues (intro / winner replay)
+ if(cfg.show&&cfg.show.ts!==SHOW.seenTs){const fresh=(S.snap.ts||Date.now())-cfg.show.ts<90000;SHOW.seenTs=cfg.show.ts;if(fresh){if(cfg.show.kind==="intro")introScreen();else if(cfg.show.kind==="winner")winnerScreen()}}
+ if(cfg.revealed<S.showN){SHOW.gen++;if(SHOW.hold)SHOW.hold();SHOW.busy=false;tvClear();S.showN=cfg.revealed;S.fresh=null;refresh();return}
+ if(SHOW.busy||cfg.revealed===S.showN)return;
+ SHOW.busy=true;const gen=SHOW.gen;
+ try{
+  while(S.showN<S.snap.cfg.revealed&&gen===SHOW.gen){
+   const target=S.snap.cfg.revealed,next=S.showN+1,behind=target-next;
+   if(behind>5){S.showN=target-1;continue} // big jump: skip the per-state show, land on the last one
+   const r=cfg.results[next-1],intro=$(".tv.intro");if(intro)tvOff(intro,200);
+   const el=await playCall(r,behind>=1);if(gen!==SHOW.gen)return;
+   S.showN=next;S.fresh=r.st;S.popEv=true;refresh();
+   await sleep(behind>=1?700:3400);if(gen!==SHOW.gen)return;tvOff(el);await sleep(behind>=1?100:500);
+   const R1=cfg.results.filter(x=>x.round!==2).length;
+   if(next===R1&&len>R1){const ev=tally(cfg.results.filter(x=>x.round!==2));await runoffCard(Object.entries(ev).sort((a,b)=>b[1]-a[1]).slice(0,2))}
+   if(next===len){await sleep(300);winnerScreen()}
+  }
+ }finally{SHOW.busy=false}}
+
+/* ===== dedicated Election Night screen (#/night) ===== */
+function nightHasShow(){const c=S.snap.cfg;return !!(c.results&&(c.phase==="election"||c.phase==="done"))}
+function nightParts(){
+ const c=S.snap.cfg,R2=resState(),n=R2?RV():0,len=R2?R2.all.length:0;
+ const lp=liveCard(true);
+ const status=!nightHasShow()?"Waiting for election night":(n>=len?"All states called":(R2.runoff&&R2.rev2.length>0?`Runoff · call ${R2.rev2.length} of ${R2.all.filter(r=>r.round===2).length}`:`${R2.rev1.length} of ${R2.r1.length} states called`));
+ return {lp,status,R2,n,len}}
+function nightStage(P){
+ const {lp}=P||nightParts();
+ if(!nightHasShow()||!lp){return `<div class="nwait"><div class="stars big"></div><small>CAMPAIGN HQ</small><h1>Election <span>night</span></h1><p>${S.admin?"Everything is ready when you are.":"Waiting for the teacher to run the election."}</p></div>`}
+ return `<div class="nmap">${mapPane(true)}</div><div class="nside"><div class="nseat">${lp.svg}</div><div class="nlist">${lp.list}${lp.stack}</div><div class="ncalls">${lp.kr}</div></div>`}
+function nightCtl(){
+ const c=S.snap.cfg,R2=resState(),len=R2?R2.all.length:0,n=R2?c.revealed:0,ready=nightHasShow();
+ if(!S.admin)return `<a class="nlink" href="#/teacher">Teacher sign-in</a>`;
+ let b="";
+ if(!ready)b=`<button class="btn live big" id="nRun" ${S.snap.parties.filter(inRace).length?"":"disabled"}>Run the election</button>`;
+ else if(c.phase==="done"&&n>=len)b=`<button class="btn live" id="nWinner">🎉 Winner screen</button><button class="btn ghost" id="nReset">⟲ Start over</button>`;
+ else{
+  if(n===0)b+=`<button class="btn live" id="nIntro">▶ Start the broadcast</button>`;
+  b+=`<button class="btn" id="nNext">${n===0?"First state":"Next state"} ▶</button><button class="btn ${S.auto?"live":"ghost"}" id="nAuto">${S.auto?"■ Stop auto-run":"Auto-run"}</button>`;
+  if(n>0)b+=`<button class="btn ghost" id="nReset" title="Hide all results">⟲ Reset</button>`}
+ return b+`<a class="nlink" href="#/teacher">Exit</a>`}
+function nightView(){
+ const {status}=nightParts();
+ return `<div class="nroot" id="nightRoot"><div class="nbar"><div class="nlogo"><span class="nstar">★</span> CAMPAIGN HQ</div><h1>Election night</h1><div class="nstat" id="nStat">${status}</div></div><div class="stars"></div><div class="nstage" id="nStage">${nightStage()}</div><div class="nctl" id="nCtl">${nightCtl()}</div></div>`}
+function nightRefresh(){
+ const st=$("#nStage");if(!st)return;
+ const P=nightParts(),had=!!st.querySelector(".nmap"),has=nightHasShow()&&!!P.lp;
+ if(had!==has||!has){st.innerHTML=nightStage(P)}
+ else{$(".nmap",st).innerHTML=mapPane(true);$(".nseat",st).innerHTML=P.lp.svg;$(".nlist",st).innerHTML=P.lp.list+P.lp.stack;$(".ncalls",st).innerHTML=P.lp.kr}
+ $("#nStat").textContent=P.status;$("#nCtl").innerHTML=nightCtl()}
+function nightIdle(){return new Promise(res=>{const t0=Date.now();const iv=setInterval(()=>{if((!SHOW.busy&&S.showN===S.snap.cfg.revealed)||Date.now()-t0>120000){clearInterval(iv);res()}},120)})}
+async function nightNext(){const c=S.snap.cfg,len=(c.results||[]).length;if(SHOW.busy||c.revealed>=len)return;await reveal(c.revealed+1)}
+async function nightAuto(){
+ S.auto=true;nightRefresh();
+ while(S.auto){const c=S.snap.cfg,len=(c.results||[]).length;if(c.revealed>=len)break;
+  if(!SHOW.busy)await reveal(c.revealed+1);await sleep(150);await nightIdle();if(!S.auto)break;await sleep(1200)}
+ S.auto=false;nightRefresh()}
+async function nightClick(e){
+ const id=e.target.id;
+ try{
+ if(id==="nRun"){if(S.snap.cfg.phase!=="election")await adminCall("phase",{phase:"election"});await fetchState();const res=runElection(effParties(),S.snap.cfg);const ch=winChances(allOdds(effParties(),S.snap.cfg),2000);await adminCall("results",{results:res,chances:ch});await fetchState();return}
+ if(id==="nIntro"){await adminCall("show",{kind:"intro"});await fetchState();return}
+ if(id==="nNext"){await nightNext();return}
+ if(id==="nAuto"){if(S.auto){S.auto=false;nightRefresh()}else nightAuto();return}
+ if(id==="nWinner"){await adminCall("show",{kind:"winner"});await fetchState();return}
+ if(id==="nReset"){if(!confirm("Hide all results and start the count over?"))return;S.auto=false;await reveal(0);return}
+ }catch(err){toast(err.message)}}
+let nightHideT;
+function nightMouse(){const c=$("#nCtl");if(!c)return;c.classList.remove("hide");clearTimeout(nightHideT);nightHideT=setTimeout(()=>{if(nightHasShow()&&c)c.classList.add("hide")},3500)}
+document.addEventListener("mousemove",()=>{if(R()==="night")nightMouse()});
+document.addEventListener("keydown",e=>{if(R()!=="night"||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.key===" "||e.key==="Enter"||e.key==="ArrowRight"){e.preventDefault();const full=$(".tv.full.runoff,.tv.full.intro");if(full){full.click();return}if(S.admin&&!S.auto)nightNext()}
+ if(e.key==="Escape"){const full=$(".tv.full");if(full)full.click()}});
+document.addEventListener("click",e=>{if(R()==="night")nightClick(e)});
 /* ===== real state outlines (loaded at runtime; falls back to the tile map) ===== */
 const FIPS={"01":"AL","02":"AK","04":"AZ","05":"AR","06":"CA","08":"CO","09":"CT","10":"DE","11":"DC","12":"FL","13":"GA","15":"HI","16":"ID","17":"IL","18":"IN","19":"IA","20":"KS","21":"KY","22":"LA","23":"ME","24":"MD","25":"MA","26":"MI","27":"MN","28":"MS","29":"MO","30":"MT","31":"NE","32":"NV","33":"NH","34":"NJ","35":"NM","36":"NY","37":"NC","38":"ND","39":"OH","40":"OK","41":"OR","42":"PA","44":"RI","45":"SC","46":"SD","47":"TN","48":"TX","49":"UT","50":"VT","51":"VA","53":"WA","54":"WV","55":"WI","56":"WY"};
 const SMALL=["VT","NH","MA","RI","CT","NJ","DE","MD","DC"];
@@ -444,7 +674,7 @@ async function fetchState(){
   S.err=null}catch(e){S.err=e.message}
  refresh()}
 function recompute(){const ps=effParties();S.odds=allOdds(ps,S.snap.cfg)}
-let timer;function startPolling(){clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)fetchState()},MODE==="demo"?2500:7000)}
+let timer;function startPolling(){clearTimeout(timer);const go=async()=>{if(!document.hidden)await fetchState();const fast=(R()==="board"||R()==="teacher"||R()==="night")&&["election","done"].includes(S.snap.cfg.phase);timer=setTimeout(go,fast?1500:(MODE==="demo"?2500:7000))};timer=setTimeout(go,MODE==="demo"?2500:7000)}
 
 /* ===== router ===== */
 const R=()=>{const h=location.hash.replace(/^#\/?/,"")||"";return h.split("/")[0]||"home"};
@@ -463,6 +693,8 @@ function render(){
  if(MODE==="setup"&&r!=="teacher"){app.innerHTML=topbar()+`<div class="home"><h1>Almost <span>ready</span></h1><p>This site isn't connected to its database yet. Your teacher will finish setup.</p></div>`;return}
  recompute();S.phaseSeen=S.snap.cfg.phase;
  const EV=()=>`<div class="evwrap">${eventBar()}</div>`;
+ if(r==="night"&&MODE!=="setup"){document.documentElement.dataset.theme="dark";app.innerHTML=nightView();afterRender();nightMouse();return}
+ document.documentElement.dataset.theme=store_get("camp-theme")||"light";
  if(r==="board")app.innerHTML=topbar()+EV()+boardView();
  else if(r==="hq"&&S.me)app.innerHTML=topbar()+EV()+hqView();
  else if(r==="teacher")app.innerHTML=topbar()+EV()+teacherView();
@@ -470,7 +702,8 @@ function render(){
  afterRender()}
 function refresh(){ // called by the poller: update only what is safe to touch
  recompute();const r=R();
- if(r==="board"){const sel=$(".board");if(sel){$("#mapPane").innerHTML=mapPane();$("#sidePane").innerHTML=sidePane();$(".phasewrap").innerHTML=phaseBar();const ev=$(".evwrap");if(ev)ev.innerHTML=eventBar();afterRender();return}}
+ if(r==="night"){showPump();nightRefresh();return}
+ if(r==="board"){showPump();const sel=$(".board");if(sel){$("#mapPane").innerHTML=mapPane();$("#sidePane").innerHTML=sidePane();$(".phasewrap").innerHTML=phaseBar();const ev=$(".evwrap");if(ev)ev.innerHTML=eventBar();afterRender();return}}
  if(r==="hq"&&S.me){if(S.phaseSeen!==S.snap.cfg.phase){render();return}const ev=$(".evwrap");if(ev)ev.innerHTML=eventBar();const l=$("#hqLive");if(l)l.innerHTML=hqLive();refreshPickers();const c=$("#hqPieces");if(c)c.innerHTML=hqPieces();const lk=$("#hqLockMsg");if(lk)lk.innerHTML=hqLockMsg();return}
  if(r==="teacher"&&S.admin){const ev=$(".evwrap");if(ev)ev.innerHTML=eventBar();const ph=$(".phasewrap");if(ph)ph.innerHTML=phaseBar();const t=$("#tDyn");if(t&&!(document.activeElement&&t.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))){t.innerHTML=teacherDyn()}afterRender();return}
  if(r==="home"||!r){return}
@@ -495,17 +728,18 @@ function howItWorks(){return `<p style="font-size:16px">Every state has its own 
 
 /* ===== BOARD ===== */
 function boardView(){return `<div class="wrap"><div class="stars"></div><div class="phasewrap">${phaseBar()}</div><div class="board"><div id="mapPane">${mapPane()}</div><div id="sidePane">${sidePane()}</div></div></div>`}
+const RV=()=>{const c=S.snap.cfg;return ((R()==="board"||R()==="night")&&typeof S.showN==="number")?Math.min(S.showN,c.revealed):c.revealed};
 function resState(){const c=S.snap.cfg;if(!c.results||!(c.phase==="election"||c.phase==="done"))return null;
- const all=c.results,r1=all.filter(r=>r.round!==2),rev=all.slice(0,c.revealed);
- return {all,r1,rev1:rev.filter(r=>r.round!==2),rev2:rev.filter(r=>r.round===2),runoff:all.some(r=>r.round===2),r1done:c.revealed>=r1.length}}
+ const all=c.results,r1=all.filter(r=>r.round!==2),rev=all.slice(0,RV());
+ return {all,r1,rev1:rev.filter(r=>r.round!==2),rev2:rev.filter(r=>r.round===2),runoff:all.some(r=>r.round===2),r1done:RV()>=r1.length}}
 const tally=list=>{const ev={};list.forEach(r=>ev[r.w]=(ev[r.w]||0)+ST_BY[r.st].ev);return ev}
 function hemiDots(){const rows=9,R0=.55,tot=538,w=[];let sw=0;for(let i=0;i<rows;i++){const r=R0+(1-R0)*i/(rows-1);w.push(r);sw+=r}
  let cnt=w.map(r=>Math.round(tot*r/sw));let d=tot-cnt.reduce((a,b)=>a+b,0);for(let i=rows-1;d!==0;i=(i+rows-1)%rows){cnt[i]+=d>0?1:-1;d+=d>0?-1:1}
  const dots=[];cnt.forEach((n,i)=>{for(let j=0;j<n;j++){const a=Math.PI*(1-(j+.5)/n);dots.push({a,x:w[i]*Math.cos(a),y:-w[i]*Math.sin(a),r:w[i]})}});
  dots.sort((p,q)=>q.a-p.a||p.r-q.r);return dots}
 const HEMI=hemiDots();
-function liveCard(){
- const parties=effParties().filter(inRace);if(!parties.length)return "";
+function liveCard(night){
+ const parties=effParties().filter(inRace);if(!parties.length)return night?null:"";
  const R2=resState(),byId={};parties.forEach(p=>byId[p.id]=p);
  let ev={},called=0,sub="Projected electoral votes",rows=[];
  if(R2){const ro=R2.rev2.length>0,list=ro?R2.rev2:R2.rev1;ev=tally(list);called=Object.values(ev).reduce((a,b)=>a+b,0);sub=ro?"Runoff electoral votes":"Electoral votes called";
@@ -514,20 +748,24 @@ function liveCard(){
  else{const pr=projected(S.odds),ids=Object.keys(pr);let fl={},sum=0;ids.forEach(i=>{fl[i]=Math.floor(pr[i]);sum+=fl[i]});let left=Math.round(ids.reduce((a,i)=>a+pr[i],0))-sum;ids.slice().sort((a,b)=>(pr[b]%1)-(pr[a]%1)).forEach(i=>{if(left>0){fl[i]++;left--}});ev=fl;called=Object.values(fl).reduce((a,b)=>a+b,0);
   rows=STATES.map(s=>{const o=S.odds[s.ab]||[];return o.length>1?{n:s.n,ev:s.ev,w:o[0].id,pc:Math.round(o[0].p*100),gap:o[0].p-o[1].p}:null}).filter(Boolean).sort((a,b)=>a.gap-b.gap).slice(0,5)}
  const order=parties.map(p=>({p,v:ev[p.id]||0})).sort((a,b)=>b.v-a.v);
+ const prev=S.prevEv||{},pops=new Set(),bumped=new Set();let off=0;
+ if(R2&&S.prevEvOn){order.forEach(o=>{const add=o.v-(prev[o.p.id]||0);if(add>0&&add<=60){for(let k=0;k<add;k++)pops.add(off+o.v-1-k);bumped.add(o.p.id)}off+=o.v})}
+ S.prevEv=Object.fromEntries(order.map(o=>[o.p.id,o.v]));S.prevEvOn=!!R2;
  const seq=[];order.forEach(o=>{for(let i=0;i<o.v;i++)seq.push(o.p.color)});while(seq.length<538)seq.push((isDark()?"#2a3858":"#cfd9e6"));seq.length=538;
  const dr=3.1,W=470,H=262,cx=W/2,cy=H-18,Rr=W/2-14;
- const dots=HEMI.map((d,i)=>`<circle cx="${(cx+d.x*Rr).toFixed(1)}" cy="${(cy+d.y*Rr).toFixed(1)}" r="${dr}" fill="${seq[i]}"/>`).join("");
+ let pk=0;const dots=HEMI.map((d,i)=>{const pop=pops.has(i);return `<circle ${pop?`class="dp" style="animation-delay:${(pk++)*45}ms"`:""} cx="${(cx+d.x*Rr).toFixed(1)}" cy="${(cy+d.y*Rr).toFixed(1)}" r="${dr}" fill="${seq[i]}"/>`}).join("");
  const top=order[0];
  const svg=`<svg class="hemi" viewBox="0 0 ${W} ${H}" role="img" aria-label="Seat chart"><line x1="${cx}" y1="${cy-Rr-4}" x2="${cx}" y2="${cy-Rr*.4}" style="stroke:var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/>${dots}<text x="${cx}" y="${cy-30}" text-anchor="middle" font-size="42" style="fill:var(--ink)">${top?top.v:0}</text><text x="${cx}" y="${cy-10}" text-anchor="middle" font-family="Archivo Black" font-size="9" letter-spacing=".8" style="fill:var(--mute)">${sub.toUpperCase()}</text><text x="${cx}" y="${cy-Rr-8}" text-anchor="middle" font-family="Archivo Black" font-size="10" style="fill:var(--ink)">270 TO WIN</text></svg>`;
- const list=order.map(o=>`<div class="evrow"><i style="background:${o.p.color}"></i><span>${o.p.emoji||""} ${esc(o.p.name)}<small>${R2?"called":"projected"}</small></span><b>${o.v}</b></div>`).join("");
+ const list=order.map(o=>`<div class="evrow"><i style="background:${o.p.color}"></i><span>${o.p.emoji||""} ${esc(o.p.name)}<small>${R2?"called":"projected"}</small></span><b class="${bumped.has(o.p.id)?"bump":""}">${o.v}</b></div>`).join("");
  const stack=`<div class="stack">${order.map(o=>`<i style="width:${o.v/538*100}%;background:${o.p.color}"></i>`).join("")}<u></u></div><div class="stackcap"><span>${called} of 538</span><span>270 needed</span></div>`;
  const kr=rows.length?`<div class="kr"><h3>${R2?"Latest calls":"Key races"}</h3>${rows.map(r=>{const p=byId[r.w];return `<div class="row2"><i style="background:${p?p.color:"#888"}"></i><span><b>${esc(r.n)}</b> · ${r.ev} EV</span><span>${p?esc(p.name):""} ${r.pc}%</span></div>`}).join("")}</div>`:"";
+ if(night)return {svg,list,stack,kr,called};
  return `<div class="card live" style="margin-bottom:18px"><h2>Live results</h2><div class="grid"><div>${svg}</div><div class="evlist">${list}${stack}</div></div>${kr}</div>`}
-function mapPane(){
+function mapPane(night){
  const cfg=S.snap.cfg,R2=resState(),called={},ro=R2&&R2.rev2.length>0;
  if(R2){R2.rev1.forEach(r=>called[r.st]={...r,r:1});R2.rev2.forEach(r=>called[r.st]={...r,r:2})}
  const parties=effParties();const byId={};parties.forEach(p=>byId[p.id]=p);
- const latest=R2?(cfg.results[cfg.revealed-1]||{}).st:null;
+ const latest=R2?(cfg.results[RV()-1]||{}).st:null;
  const info={};
  STATES.forEach(s=>{
   const o=S.odds[s.ab]||[],lead=o[0];let bg="",ink="",cls="",upset=false;
@@ -538,7 +776,7 @@ function mapPane(){
   else{cls+=" none"}
   if(S.sel===s.ab)cls+=" sel";
   info[s.ab]={bg,ink,cls,upset}});
- const useGeo=GEO&&S.view==="map";
+ const useGeo=GEO&&(night||S.view==="map");
  const tile=(s,grid)=>{const x=info[s.ab];return `<button class="t${x.cls}${x.upset?" upset":""}" data-st="${s.ab}" style="${grid?`grid-column:${s.c+1};grid-row:${s.r+1};`:""}${x.bg?`background:${x.bg};color:${x.ink}`:""}" title="${esc(s.n)}"><b>${s.ab}</b><small>${s.ev}</small></button>`};
  let body;
  if(useGeo){
@@ -550,6 +788,7 @@ function mapPane(){
   body=`<svg class="usmap" viewBox="${bx-pad} ${by-pad} ${bw+pad*2} ${bh+pad*2}" role="img" aria-label="Map of the United States"><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.5" height="9" fill="#00000030"/></pattern></defs><g id="shapes">${paths}</g>${labels}</svg>
   <div class="lbl" style="margin:8px 0 4px">Small states and DC</div><div class="smallrow">${SMALL.map(ab=>tile(ST_BY[ab],false)).join("")}</div>`}
  else body=`<div class="map">${STATES.map(s=>tile(s,true)).join("")}</div>`;
+ if(night)return body;
  const legend=R2?`<div class="legend"><span><i style="background:var(--white);border:1px dashed var(--mute)"></i>Not yet called</span><span>! = upset (winner had under 30%)</span>${ro?`<span>Dim = round 1 result</span>`:""}</div>`
  :`<div class="legend"><span>Color = who's leading</span><span>Brighter = more confident</span><span><i style="background:repeating-linear-gradient(135deg,#777 0 4px,#bbb 4px 8px)"></i>Striped = toss-up</span><span>Click a state for details</span></div>`;
  const n1=R2?(ro?R2.rev2.length+" of "+R2.all.filter(r=>r.round===2).length:R2.rev1.length+" of "+R2.r1.length):"";
@@ -705,9 +944,9 @@ function tRun(){
  <div class="note">${nParties} of ${S.snap.parties.length} parties have picked positions. Going back to an earlier phase clears election results.</div></div>
  <div class="card sec"><h2>Breaking news</h2><p class="muted">Fire a news event to shift what voters care about in every state. Watch the map move.</p><div class="evs"><button class="ev ${!c.event?"on":""}" data-event=""><b>No event</b><small>Normal news cycle</small></button>${EVENTS.map(e=>`<button class="ev ${c.event===e.id?"on":""}" data-event="${e.id}"><b>${e.icon} ${e.name}</b><small>${e.desc}</small></button>`).join("")}</div></div>
  <div class="card sec"><h2>Election night</h2>
- ${c.results?`<p>Results are in. <b>${c.revealed}</b> of ${c.results.length} calls revealed${c.results.length>51?" (51 states, then a runoff round because nobody reached 270)":" (51 states)"}.</p><div class="night"><button class="btn" id="revNext">Call next state</button><button class="btn ghost" id="revAuto">${S.auto?"Stop auto":"Auto-call every 2 sec"}</button><button class="btn ghost" id="revAll">Reveal all</button><button class="btn ghost" id="revReset">Hide all</button><button class="btn live" id="reroll">Re-roll the election</button></div>`
+ ${c.results?`<p>Results are in. <b>${c.revealed}</b> of ${c.results.length} calls revealed${c.results.length>51?" (51 states, then a runoff round because nobody reached 270)":" (51 states)"}.</p><div class="night"><button class="btn live" id="openNight">📺 Open the Election Night screen</button><button class="btn" id="revNext">Call next state</button><button class="btn ghost" id="revAll">Reveal all</button><button class="btn ghost" id="revReset">Hide all</button>${c.phase==="done"?`<button class="btn ghost" id="showWinner">🎉 Replay winner screen</button>`:""}<button class="btn live" id="reroll">Re-roll the election</button></div>`
  :`<p class="muted">When phase 3 starts, run the election. Each state is decided by a weighted roll using the final odds. You can then call states one at a time on the projector.</p><div class="night"><button class="btn live" id="runElection" ${nParties<1?"disabled":""}>Run the election</button></div>`}
- <div class="note">Open <a href="#/board" target="_blank">The Map</a> on the projector. Students' screens update on their own.</div></div>`}
+ <div class="note">Put the <b>Election Night screen</b> on the projector. It has its own Next state, Auto-run, and Start buttons, so you can run the whole show from there. Students' screens update on their own.</div></div>`}
 function tCodes(){
  const rows=S.codes||[];
  const make=`<div class="card sec"><h2>Make codes</h2>
@@ -752,12 +991,18 @@ async function teacherClick(e){
   case"fundAdd":await adminCall("funds",{pid:"all",amount:+$("#fundAll").value,add:true});await loadCodes();await fetchState();toast("Funds added");$("#tDyn").innerHTML=teacherDyn();return;
   case"seedGo":{const n=Math.max(1,Math.min(10,+$("#seedN").value||5));await adminCall("seed",{n});await fetchState();toast("Added "+n+" practice part"+(n===1?"y":"ies"));return}
   case"wipe":if(confirm("Delete ALL parties, codes, ads, and results? This can't be undone.")){await adminCall("reset",{scope:"all"});S.codes=[];await fetchState();toast("Everything deleted")}return;
-  case"runElection":case"reroll":{const res=runElection(effParties(),S.snap.cfg);await adminCall("results",{results:res});S.auto=false;await fetchState();toast("Election run. Nothing revealed yet.");return}
+  case"runElection":case"reroll":{const res=runElection(effParties(),S.snap.cfg);const ch=winChances(allOdds(effParties(),S.snap.cfg),2000);await adminCall("results",{results:res,chances:ch});stopAuto();await fetchState();toast("Election run. Nothing revealed yet.");return}
   case"revNext":await reveal(S.snap.cfg.revealed+1);return;
   case"revAll":await reveal((S.snap.cfg.results||[]).length);return;
   case"revReset":await reveal(0);return;
-  case"revAuto":{if(S.auto){clearInterval(S.autoT);S.auto=false}else{S.auto=true;S.autoT=setInterval(async()=>{const n=S.snap.cfg.revealed+1;if(n>(S.snap.cfg.results||[]).length){clearInterval(S.autoT);S.auto=false;return}await reveal(n)},2000)}$("#tDyn").innerHTML=teacherDyn();return}
+  case"openNight":window.open(location.pathname+"#/night","_blank");return;
+  case"showWinner":await adminCall("show",{kind:"winner"});return;
  }}catch(err){toast(err.message)}}
+function stopAuto(){clearTimeout(S.autoT);S.auto=false}
+function startAuto(ms){S.auto=true;const step=async()=>{if(!S.auto)return;const cfg=S.snap.cfg,len=(cfg.results||[]).length,n=cfg.revealed+1;if(n>len){stopAuto();const t=$("#tDyn");if(t&&R()==="teacher")t.innerHTML=teacherDyn();return}
+  await reveal(n);if(n>=len){stopAuto();const t=$("#tDyn");if(t&&R()==="teacher")t.innerHTML=teacherDyn();return}
+  const r1=(cfg.results||[]).filter(r=>r.round!==2).length;S.autoT=setTimeout(step,ms+(n===r1&&len>r1?7000:0))};
+ step()}
 async function reveal(n){const max=(S.snap.cfg.results||[]).length;n=clamp(n,0,max);await adminCall("reveal",{n});S.fresh=S.snap.cfg.results&&S.snap.cfg.results[n-1]?S.snap.cfg.results[n-1].st:null;await fetchState()}
 
 /* ===== events & boot ===== */
