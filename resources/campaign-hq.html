@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campaign HQ: Run for President</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#0a0f1d;--bg2:#101830;--panel:#131d38;--panel2:#1a2646;--line:#2a3a66;--ink:#eef2ff;--mute:#9db0dc;--hot:#ffcf33;--live:#ff3b5c;--ok:#39d98a;--display:'Anton','Impact',sans-serif;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Barlow','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;min-height:100vh;
+background-image:linear-gradient(rgba(70,100,190,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(70,100,190,.07) 1px,transparent 1px),radial-gradient(1200px 600px at 70% -10%,#1b2b5c 0,transparent 60%);background-size:44px 44px,44px 44px,auto;background-attachment:fixed}
+button{font:inherit;cursor:pointer}a{color:var(--hot)}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.02em;text-transform:uppercase;margin:0}
+.wrap{max-width:1500px;margin:0 auto;padding:0 18px}
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:#070b17f2;backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.logo{font-family:var(--display);font-size:26px;letter-spacing:.04em;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{font-style:normal;background:var(--live);color:#fff;font-family:var(--cond);font-weight:800;font-size:14px;letter-spacing:.12em;padding:2px 8px;border-radius:3px;animation:blink 2.2s infinite}
+@keyframes blink{50%{opacity:.55}}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{font-family:var(--cond);font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-decoration:none;padding:6px 14px;border-radius:4px}
+.nav a.on,.nav a:hover{color:#fff;background:var(--panel2)}
+.demo{background:#3b2a00;color:#ffd978;font-family:var(--cond);font-weight:600;letter-spacing:.04em;text-align:center;padding:4px 10px;font-size:15px;border-bottom:1px solid #6b4d00}
+.ticker{background:var(--live);color:#fff;font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:17px;padding:5px 0;overflow:hidden;white-space:nowrap}
+.ticker .wrap{display:flex;gap:16px;align-items:center}
+.ticker b{background:#fff;color:var(--live);padding:0 8px;border-radius:2px}
+.phases{display:flex;gap:0;margin:16px 0}
+.phases div{flex:1;font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:16px;padding:7px 8px;text-align:center;background:var(--panel);color:var(--mute);border:1px solid var(--line);margin-left:-1px}
+.phases div.on{background:var(--hot);color:#1a1400;border-color:var(--hot)}
+.phases div.past{color:#fff;background:#1d2d5a}
+/* layout */
+.board{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;align-items:start;padding-bottom:50px}
+.card{background:linear-gradient(180deg,var(--panel),#101a33);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h2{font-size:24px;margin-bottom:10px;color:#fff}
+.card h3{font-size:18px;color:var(--hot);margin-bottom:6px}
+.lbl{font-family:var(--cond);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px;color:var(--mute)}
+.muted{color:var(--mute)}
+/* map */
+.mapbox{padding:14px 12px 10px}
+.map{display:grid;grid-template-columns:repeat(12,1fr);gap:5px}
+.t{aspect-ratio:1;border-radius:6px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #0000;cursor:pointer;padding:0;color:#fff;min-width:0;transition:transform .12s,border-color .12s,background .5s}
+.t:hover{transform:scale(1.07);z-index:3;border-color:#fff}
+.t.sel{border-color:var(--hot);box-shadow:0 0 0 2px var(--hot);z-index:4}
+.t b{font-family:var(--cond);font-size:clamp(11px,1.45vw,21px);font-weight:800;line-height:1;letter-spacing:.03em}
+.t small{font-family:var(--cond);font-size:clamp(9px,1vw,14px);font-weight:600;opacity:.9;line-height:1.1}
+.t.none{background:#17213f;color:#6f82b3}
+.t.toss{background-image:repeating-linear-gradient(135deg,#0000 0 6px,#ffffff22 6px 12px)}
+.t.pending{opacity:.28;filter:saturate(.3)}
+.t.fresh{animation:pop .8s}
+@keyframes pop{0%{transform:scale(1.5);z-index:9;box-shadow:0 0 0 8px #fff8}100%{transform:scale(1)}}
+.t.upset:after{content:"!";position:absolute;top:1px;right:4px;font-family:var(--display);font-size:14px;color:#fff;text-shadow:0 0 4px #000}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-family:var(--cond);font-size:15px;color:var(--mute);letter-spacing:.04em}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+/* standings */
+.bars{display:flex;flex-direction:column;gap:9px}
+.pr{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;border:2px solid #fff3}
+.pn{font-family:var(--cond);font-weight:700;font-size:19px;letter-spacing:.03em;line-height:1.1}
+.pn small{display:block;font-weight:500;font-size:14px;color:var(--mute);letter-spacing:0}
+.bar{height:11px;background:#0b1226;border-radius:6px;overflow:hidden;position:relative;margin-top:3px}
+.bar i{display:block;height:100%;border-radius:6px;transition:width .6s}
+.bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff;opacity:.8;left:50.19%}
+.pv{font-family:var(--display);font-size:24px;text-align:right;line-height:1}
+.pv small{font-family:var(--cond);font-size:13px;color:var(--mute);display:block;letter-spacing:.06em}
+.tabs{display:flex;gap:4px;margin-bottom:12px}
+.tabs button{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--mute);font-family:var(--cond);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:16px;padding:8px 4px;border-radius:6px}
+.tabs button.on{background:var(--hot);color:#1a1400;border-color:var(--hot)}
+.iw{display:grid;grid-template-columns:28px 1fr 74px;gap:8px;align-items:center;margin:5px 0;font-size:15px}
+.iw .bar{margin:0;height:9px}
+.mt{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:15px}
+.chip{display:inline-block;font-family:var(--cond);font-weight:700;letter-spacing:.06em;font-size:14px;background:var(--panel2);border:1px solid var(--line);padding:1px 8px;border-radius:99px;margin:2px 3px 2px 0}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px;margin-top:10px}
+/* forms */
+.btn{font-family:var(--cond);font-weight:800;font-size:18px;letter-spacing:.1em;text-transform:uppercase;border:0;border-radius:6px;padding:9px 18px;background:var(--hot);color:#1a1400}
+.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:var(--panel2);color:#fff;border:1px solid var(--line)}
+.btn.live{background:var(--live);color:#fff}.btn.ok{background:var(--ok);color:#00200f}
+.btn.sm{font-size:15px;padding:5px 11px}
+input[type=text],input[type=password],input[type=number],textarea,select{width:100%;background:#0a1226;border:2px solid var(--line);border-radius:6px;color:#fff;font:inherit;padding:9px 11px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--hot)}
+textarea{min-height:90px;resize:vertical}
+label.f{display:block;margin:12px 0 4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.home{max-width:760px;margin:6vh auto;text-align:center;padding:0 16px}
+.home h1{font-size:clamp(44px,8vw,92px);line-height:.95;margin-bottom:10px}
+.home h1 span{color:var(--hot)}
+.home p{color:var(--mute);font-size:19px}
+.codeIn{font-family:var(--display);font-size:34px;letter-spacing:.12em;text-align:center;text-transform:uppercase;padding:14px}
+.err{color:#ff8a9d;font-weight:600;min-height:24px;margin-top:8px}
+/* HQ */
+.hq{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;padding:18px 0 60px;align-items:start}
+.hqhead{display:flex;align-items:center;gap:14px;margin:18px 0 0}
+.hqhead .dot{width:54px;height:54px;font-size:28px}
+.hqhead h1{font-size:34px}
+.saved{font-family:var(--cond);color:var(--ok);font-weight:700;letter-spacing:.06em;margin-left:auto}
+.colors{display:flex;gap:7px;flex-wrap:wrap}.colors button{width:34px;height:34px;border-radius:50%;border:3px solid #0000}.colors button.on{border-color:#fff}
+.emojis{display:flex;gap:6px;flex-wrap:wrap}.emojis button{width:42px;height:42px;font-size:22px;background:var(--panel2);border:2px solid var(--line);border-radius:8px}.emojis button.on{border-color:var(--hot);background:#3a3410}
+.issue{border:1px solid var(--line);border-radius:10px;background:#0f1830;margin-bottom:14px;overflow:hidden}
+.issue>header{display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--panel2)}
+.issue>header h3{font-size:22px;color:#fff;margin:0}
+.issue>header .q{color:var(--mute);font-size:15px}
+.fbtn{margin-left:auto;font-family:var(--cond);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:14px;padding:5px 11px;border-radius:99px;border:2px solid var(--line);background:#0000;color:var(--mute)}
+.fbtn.on{background:var(--hot);color:#1a1400;border-color:var(--hot)}
+.opt{display:flex;gap:11px;align-items:flex-start;padding:9px 14px;cursor:pointer;border-top:1px solid #1d2b52}
+.opt:hover{background:#16224a}.opt.on{background:#233466}
+.opt input{margin-top:5px;accent-color:var(--hot);width:18px;height:18px;flex:none}
+.opt .n{font-family:var(--display);font-size:20px;color:var(--hot);width:18px;flex:none}
+.fact{padding:9px 14px;background:#0a1226;border-top:1px dashed var(--line);font-size:14.5px;color:var(--mute)}
+.fact b{color:#fff}
+.locked{opacity:.6;pointer-events:none}
+.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pc{background:#0f1830;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#0a1226}
+.pc .b{padding:9px 11px;font-size:15px}
+.pc .b p{margin:4px 0 0}
+.score{font-family:var(--display);color:var(--hot);font-size:20px}
+.tt{display:flex;gap:8px}.tt button{flex:1;background:var(--panel2);border:2px solid var(--line);color:#fff;border-radius:8px;padding:8px 4px;font-family:var(--cond);font-weight:700;font-size:16px;letter-spacing:.04em}
+.tt button.on{border-color:var(--hot);background:#3a3410}.tt button small{display:block;font-weight:500;color:var(--mute)}
+table.tb{width:100%;border-collapse:collapse;font-size:15px}
+table.tb th{font-family:var(--cond);letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:var(--mute);text-align:left;padding:6px 8px;border-bottom:2px solid var(--line)}
+table.tb td{padding:7px 8px;border-bottom:1px solid #1d2b52;vertical-align:middle}
+.code{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:17px;letter-spacing:.06em;color:var(--hot)}
+.sec{margin-bottom:18px}
+.evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ev{background:var(--panel2);border:2px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;color:#fff}
+.ev.on{border-color:var(--hot);background:#3a3410}.ev small{display:block;color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;padding:9px 18px;border-radius:99px;font-weight:700;z-index:99;box-shadow:0 8px 30px #0008}
+.slips{display:none}
+.night{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.evtot{display:grid;gap:8px}
+.big270{position:relative}
+.sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:1100px){.board,.hq{grid-template-columns:1fr}.nav a{padding:6px 8px;font-size:16px}}
+@media(max-width:640px){body{font-size:16px}.map{gap:3px}.t small{display:none}.logo{font-size:20px}.phases div{font-size:13px;padding:6px 2px}.nav a{font-size:14px;padding:5px 6px}.top .wrap{height:auto;padding:8px 14px;flex-wrap:wrap}.nav{margin-left:0;flex-wrap:wrap}}
+@media print{body{background:#fff;color:#000}.top,.demo,.ticker,.board,.home,#app{display:none!important}.slips{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}.slip{border:2px dashed #000;padding:14px;color:#000;page-break-inside:avoid}.slip h3{color:#000;font-size:20px}.slip .code{color:#000;font-size:30px;display:block;margin:6px 0}}
+
+.usmap{width:100%;height:auto;display:block;margin:4px 0}
+.sp{fill:#17213f;stroke:#0a0f1d;stroke-width:1.1;stroke-linejoin:round;cursor:pointer;transition:fill .5s}
+.sp:hover,.sp.hot{stroke:#fff;stroke-width:2.8;filter:drop-shadow(0 0 5px #000c)}
+.sp.sel{stroke:var(--hot);stroke-width:3.2}
+.sp.pending{opacity:.3}
+.sp.fresh{animation:flashp 1s}
+@keyframes flashp{0%{stroke:#fff;stroke-width:9}100%{stroke-width:1.1}}
+.sl{font-family:var(--cond);font-weight:800;text-anchor:middle;pointer-events:none;letter-spacing:.02em}
+.smallrow{display:flex;gap:6px;flex-wrap:wrap}
+.smallrow .t{aspect-ratio:auto;width:56px;height:52px;flex:none}
+.vtoggle{display:flex;gap:0}.vtoggle button{background:var(--panel2);color:var(--mute);border:1px solid var(--line);font-family:var(--cond);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;padding:4px 12px}
+.vtoggle button:first-child{border-radius:6px 0 0 6px}.vtoggle button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}.vtoggle button.on{background:var(--hot);color:#1a1400;border-color:var(--hot)}
+</style></head><body><div id="app"></div><div id="slips" class="slips"></div>
+<script>const ISSUES=[
+{id:"imm",icon:"🛂",name:"Immigration & the border",q:"What should the country do about immigration?",
+ opts:["Create a path to citizenship for most undocumented immigrants and raise legal immigration limits","Offer legal status to some (like people brought here as children) and keep current legal limits","Keep current levels of immigration and speed up the legal process, with enforcement at the border","Increase border enforcement, deport people who are here illegally, and lower legal immigration somewhat","Sharply cut legal immigration and deport everyone who is in the country illegally"],
+ fact:{t:"Gallup (June 2026): 35% of Americans want immigration kept at its present level, 31% want it increased, and 29% want it decreased. Gallup (2025): 78% favored a path to citizenship for people here illegally. Pew (April 2026): 38% call illegal immigration a very big problem.",u:"https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx"}},
+{id:"abo",icon:"⚖️",name:"Abortion",q:"What should the law say about abortion?",
+ opts:["Protect abortion as a legal right nationwide, with few restrictions","Keep it legal nationwide through the second trimester, with later limits for health and safety","Leave the decision to each state","Ban most abortions after about 15 weeks, with exceptions for rape, incest, and the mother's life","Ban nearly all abortions, with an exception only to save the mother's life"],
+ fact:{t:"Gallup (May 2026): 48% say abortion should be legal in all (33%) or most (15%) circumstances; 49% say it should be illegal (17%) or legal in only a few circumstances (32%). Views have barely moved since 2022.",u:"https://www.fox4news.com/news/americans-view-abortion-relatively-unchanged-new-poll-shows"}},
+{id:"gun",icon:"🎯",name:"Guns",q:"What should gun laws look like?",
+ opts:["Ban assault-style weapons and require background checks, registration, and licensing","Require universal background checks, allow red-flag laws, and add a waiting period","Require background checks on all sales and enforce the laws already on the books","Keep current laws and focus on mental health and school security","Loosen restrictions, such as carrying a concealed gun without a permit nationwide"],
+ fact:{t:"Gallup (October 2026): 56% want stricter gun-sale laws, 27% want them kept as they are, and 15% want them less strict, which is a record high for that answer. Gallup also found 54% support an assault-rifle ban.",u:"https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx"}},
+{id:"hea",icon:"🏥",name:"Health care",q:"How should Americans get and pay for health care?",
+ opts:["One government-run health insurance plan for everyone (\"Medicare for All\")","Add a public option next to private insurance and give larger subsidies","Keep the Affordable Care Act and work to lower prices and drug costs","Shift toward private plans, health savings accounts, and more competition among insurers","Cut government's role: repeal the ACA and reduce Medicaid spending"],
+ fact:{t:"Pew (April 2026): 73% of adults say the affordability of health care is a very big problem for the country, up 6 points from February 2025.",u:"https://www.pewresearch.org/politics/2026/05/11/americans-see-health-care-costs-deficit-inflation-as-big-problems-facing-the-nation/embed/"}},
+{id:"cli",icon:"🌎",name:"Climate & energy",q:"What should the country do about energy and climate?",
+ opts:["Move fast to clean energy and phase out fossil fuels by 2040 with large public investment","Use tax credits and rules to speed up clean energy, with natural gas as a bridge","Use every energy source (nuclear, gas, wind, solar) with moderate rules","Expand oil, gas, and coal production and cut climate regulations","Remove federal climate rules and subsidies and let the market decide"],
+ fact:{t:"Pew (November 2025): 36% of adults call climate change a very big problem for the country, with a huge gap between Democrats and Republicans.",u:"https://www.pewresearch.org/?p=303497"}},
+{id:"pol",icon:"🚔",name:"Policing & crime",q:"How should the country handle policing and crime?",
+ opts:["Move money from police to mental health and community programs, end cash bail, and shorten sentences","Reform policing with body cameras and limits on force, and use alternatives to prison for nonviolent crimes","Keep police funding at current levels and add training and accountability","Hire more police and give tougher sentences to repeat violent offenders","Maximum enforcement: more police, mandatory minimum sentences, and a bigger role for the death penalty"],
+ fact:{t:"Gallup (June 2025): 52% of White adults and 24% of Black adults have confidence in the police. Since 2024, Republicans' confidence in police rose 18 points while Democrats' fell 16.",u:"https://news.gallup.com/poll/692633/democrats-confidence-institutions-sinks-new-low.aspx"}},
+{id:"tax",icon:"💵",name:"Taxes & spending",q:"What should the government do about taxes and the budget?",
+ opts:["Raise taxes on high earners and corporations to pay for big new programs","Modestly raise taxes on the wealthy to cut the deficit and fund priorities","Keep tax rates where they are and trim wasteful spending","Cut taxes for most people and businesses and reduce federal spending","Make large tax cuts, shrink the federal government, and cut programs sharply"],
+ fact:{t:"Pew (February 2025): 63% of adults call inflation a very big problem and 57% say the same about the federal budget deficit. Pew (April 2026) found health care costs, the deficit, and inflation still ranked at the top.",u:"https://www.pewresearch.org/politics/2025/02/20/americans-continue-to-view-several-economic-issues-as-top-national-problems/"}},
+{id:"edu",icon:"🏫",name:"Schools & education",q:"How should the country fund and run schools?",
+ opts:["Increase public school funding and make community college free, with no vouchers","Raise teacher pay and school funding, and allow some charter schools","Keep today's mix of public, charter, and private options","Let education money follow students to private and religious schools (vouchers)","Fully universal school choice, and shrink the federal role in education"],
+ fact:{t:"Gallup and the Walton Family Foundation (August 2026): only 32% of adults are satisfied with K-12 education. EdChoice, a pro-school-choice group (2025): 67% of the public supports vouchers when given a description of them, but 51% do when it isn't described.",u:"https://www.ajc.com/news/2026/09/americans-satisfaction-with-schools-is-at-a-low-point-new-gallup-poll-shows/"}}
+];
+const ISS_IDS=ISSUES.map(i=>i.id);
+const EVENTS=[
+{id:"gas",icon:"⛽",name:"Gas and grocery prices spike",desc:"Families are squeezed. Voters care more about taxes, spending, and energy.",m:{tax:1.5,cli:1.35}},
+{id:"border",icon:"🛂",name:"Border crossings make headlines",desc:"Immigration jumps to the top of the news in every state.",m:{imm:1.6}},
+{id:"court",icon:"⚖️",name:"A major Supreme Court ruling",desc:"A big decision on abortion pushes the issue to the front.",m:{abo:1.6}},
+{id:"shoot",icon:"🎯",name:"A national debate over gun laws",desc:"Gun policy and policing dominate the evening news.",m:{gun:1.6,pol:1.25}},
+{id:"hosp",icon:"🏥",name:"Hospital bills scandal",desc:"A news series on medical debt puts health care first.",m:{hea:1.6}},
+{id:"school",icon:"🏫",name:"School test scores plunge",desc:"Parents are angry. Education takes center stage.",m:{edu:1.7}}
+];
+
+/* ===== helpers ===== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ISS_BY={};ISSUES.forEach(i=>ISS_BY[i.id]=i);
+const hex2=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mixHex=(a,b,pa)=>{const A=hex2(a),B=hex2(b);return "#"+A.map((v,i)=>Math.round(v*pa+B[i]*(1-pa)).toString(16).padStart(2,"0")).join("")};
+const lumOf=h=>{const [r,g,b]=hex2(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+const inkOn=h=>lumOf(h)>.34?"#0d1226":"#ffffff";
+let toastT;function toast(m){let t=$(".toast");if(!t){t=document.createElement("div");t.className="toast";document.body.appendChild(t)}t.textContent=m;t.style.display="block";clearTimeout(toastT);toastT=setTimeout(()=>t.style.display="none",2600)}
+const COLORS=["#ff6b35","#2ec4b6","#ffbf00","#7b5cff","#ff4d8d","#3a86ff","#7ddf64","#e4572e","#00b4d8","#c77dff"];
+const EMOJIS=["🦅","🌲","⚓","🌾","🤝","🔥","⭐","🛠️","🌊","🏔️","🚀","🦫"];
+const store_get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},store_set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const sget=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},sset=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
+
+/* ===== backend: live (Cloudflare) or demo (this browser only) ===== */
+/* Shared API logic. Runs inside the Cloudflare Pages Function (D1 store) and inside the page's demo mode (localStorage store). */
+const ISSUE_IDS=["imm","abo","gun","hea","cli","pol","tax","edu"];
+const PIECE_TYPES={button:{cost:1,label:"Campaign button"},shirt:{cost:2,label:"T-shirt"},ad:{cost:3,label:"Commercial"}};
+const PHASES=["platform","campaign","election","done"];
+const CODE_WORDS=["ELM","OAK","PINE","MAPLE","EAGLE","BELL","FLAG","STAR","RIVER","CEDAR","ORCA","LYNX","HAWK","BISON","FALCON","SUMMIT","HARBOR","PRAIRIE","CANYON","ASPEN"];
+const rid=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>"abcdefghjkmnpqrstuvwxyz23456789"[b%31]).join("")};
+function makeCode(){const a=new Uint8Array(3);crypto.getRandomValues(a);return CODE_WORDS[a[0]%CODE_WORDS.length]+"-"+(1000+((a[1]<<8|a[2])%9000))}
+const clampStr=(s,n)=>String(s==null?"":s).replace(/[\u0000-\u001f<>]/g,"").trim().slice(0,n);
+function makeApi(store,adminKey){
+ const J=(status,json)=>({status,json});
+ const getCfg=async()=>(await store.get("cfg"))||{phase:"platform",event:null,revealed:0,results:null};
+ async function pieces(){const rows=await store.list("piece:");return rows.map(r=>r.v)}
+ async function partiesList(){return (await store.list("party:")).map(r=>r.v).sort((a,b)=>a.n-b.n)}
+ async function partyByCode(code){code=clampStr(code,24).toUpperCase();const c=await store.get("code:"+code);if(!c)return null;const p=await store.get("party:"+c.pid);return p?{c,p,code}:null}
+ async function newParty(label){
+  const idx=((await store.get("counter"))||0)+1;await store.put("counter",idx);
+  const colors=["#ff6b35","#2ec4b6","#ffbf00","#7b5cff","#ff4d8d","#3a86ff","#7ddf64","#e4572e","#00b4d8","#c77dff"];
+  const p={id:"p"+idx,n:idx,label:label||("Group "+idx),name:"",color:colors[(idx-1)%colors.length],emoji:"★",slogan:"",stances:{},focus:[],funds:6,created:Date.now()};
+  await store.put("party:"+p.id,p);return p}
+ async function newCode(pid,label,fixed){let code=fixed;if(!code||(await store.get("code:"+code))){for(let i=0;i<20;i++){code=makeCode();if(!(await store.get("code:"+code)))break}}
+  await store.put("code:"+code,{pid,label});return code}
+ const pub=(p,pcs)=>{const mine=pcs.filter(x=>x.pid===p.id);return {id:p.id,label:p.label,name:p.name,color:p.color,emoji:p.emoji,slogan:p.slogan,stances:p.stances,focus:p.focus,funds:p.funds,spent:mine.reduce((s,x)=>s+x.cost,0),pieces:mine.map(x=>({id:x.id,type:x.type,issue:x.issue,text:x.text,score:x.score,hasImg:!!x.hasImg,cost:x.cost}))}};
+ async function snapshot(){const [cfg,ps,pcs]=await Promise.all([getCfg(),partiesList(),pieces()]);return {cfg,parties:ps.map(p=>pub(p,pcs)),ts:Date.now()}}
+ function cleanParty(inp,cfg,old){
+  const p={...old};
+  if("name" in inp)p.name=clampStr(inp.name,28);
+  if("slogan" in inp)p.slogan=clampStr(inp.slogan,70);
+  if("emoji" in inp)p.emoji=clampStr(inp.emoji,4)||"★";
+  if("color" in inp&&/^#[0-9a-f]{6}$/i.test(inp.color))p.color=inp.color;
+  if(cfg.phase==="platform"){
+   if(inp.stances&&typeof inp.stances==="object"){const s={};ISSUE_IDS.forEach(i=>{const v=parseInt(inp.stances[i],10);if(v>=1&&v<=5)s[i]=v});p.stances=s}
+   if(Array.isArray(inp.focus)){p.focus=[...new Set(inp.focus.filter(i=>ISSUE_IDS.includes(i)))].slice(0,3)}
+  }
+  return p}
+ async function admin(b){
+  if(!adminKey||b.key!==adminKey)return J(401,{error:"Wrong teacher key."});
+  const a=b.action,cfg=await getCfg();
+  if(a==="check")return J(200,{ok:true});
+  if(a==="gen_codes"){const fx=Array.isArray(b.fixed)?b.fixed.map(x=>clampStr(x,24).toUpperCase()):null;const n=fx?fx.length:Math.max(1,Math.min(20,parseInt(b.n,10)||1));const out=[];for(let i=0;i<n;i++){const p=await newParty();const code=await newCode(p.id,p.label,fx&&fx[i]);out.push({code,pid:p.id,label:p.label})}return J(200,{codes:out})}
+  if(a==="codes"){const rows=await store.list("code:");const ps=await partiesList();return J(200,{codes:rows.map(r=>{const p=ps.find(x=>x.id===r.v.pid)||{};return {code:r.k.slice(5),pid:r.v.pid,label:r.v.label,name:p.name||"",funds:p.funds,stances:Object.keys(p.stances||{}).length}}).sort((x,y)=>x.pid.localeCompare(y.pid,undefined,{numeric:true}))})}
+  if(a==="phase"){if(!PHASES.includes(b.phase))return J(400,{error:"bad phase"});cfg.phase=b.phase;if(b.phase==="platform"||b.phase==="campaign"){cfg.results=null;cfg.revealed=0}await store.put("cfg",cfg);return J(200,{cfg})}
+  if(a==="event"){cfg.event=b.event||null;await store.put("cfg",cfg);return J(200,{cfg})}
+  if(a==="label"){const p=await store.get("party:"+b.pid);if(!p)return J(404,{error:"no party"});p.label=clampStr(b.label,30);await store.put("party:"+p.id,p);const rows=await store.list("code:");for(const r of rows)if(r.v.pid===p.id){r.v.label=p.label;await store.put(r.k,r.v)}return J(200,{ok:true})}
+  if(a==="funds"){const amt=Math.max(0,Math.min(99,parseInt(b.amount,10)||0));const ps=await partiesList();for(const p of ps){if(b.pid==="all"||b.pid===p.id){p.funds=b.add?p.funds+amt:amt;await store.put("party:"+p.id,p)}}return J(200,{ok:true})}
+  if(a==="score"){const pc=await store.get("piece:"+b.id);if(!pc)return J(404,{error:"no piece"});const s=b.score===null?null:Math.max(0,Math.min(5,parseInt(b.score,10)||0));pc.score=s;await store.put("piece:"+pc.id,pc);return J(200,{ok:true})}
+  if(a==="results"){if(!Array.isArray(b.results))return J(400,{error:"no results"});cfg.results=b.results.slice(0,102);cfg.revealed=0;cfg.phase="election";await store.put("cfg",cfg);return J(200,{cfg})}
+  if(a==="reveal"){const len=(cfg.results||[]).length;cfg.revealed=Math.max(0,Math.min(len,parseInt(b.n,10)||0));cfg.phase=(len&&cfg.revealed>=len)?"done":"election";await store.put("cfg",cfg);return J(200,{cfg})}
+  if(a==="delete_party"){const p=await store.get("party:"+b.pid);if(!p)return J(404,{error:"no party"});for(const r of await store.list("code:"))if(r.v.pid===p.id)await store.del(r.k);for(const x of await pieces())if(x.pid===p.id){await store.del("piece:"+x.id);await store.del("img:"+x.id)}await store.del("party:"+p.id);return J(200,{ok:true})}
+  if(a==="seed"){ // practice parties so the board has something on it
+   const demo=[["Prairie Compact","🌾",{imm:3,abo:3,gun:4,hea:3,cli:4,pol:4,tax:4,edu:4},["gun","tax","cli"],"#ffbf00"],
+    ["Harbor Alliance","⚓",{imm:2,abo:1,gun:2,hea:2,cli:1,pol:2,tax:2,edu:2},["hea","cli","abo"],"#3a86ff"],
+    ["Liberty First","🦅",{imm:5,abo:5,gun:5,hea:4,cli:5,pol:5,tax:5,edu:5},["imm","tax","gun"],"#ff6b35"],
+    ["Common Ground","🤝",{imm:3,abo:3,gun:3,hea:3,cli:3,pol:3,tax:3,edu:3},["hea","tax","edu"],"#2ec4b6"],
+    ["Green Frontier","🌲",{imm:2,abo:2,gun:3,hea:2,cli:1,pol:3,tax:2,edu:2},["cli","hea","edu"],"#7ddf64"]];
+   for(const d of demo){const p=await newParty("Practice");p.name=d[0];p.emoji=d[1];p.stances=d[2];p.focus=d[3];p.color=d[4];p.funds=6;await store.put("party:"+p.id,p)}
+   return J(200,{ok:true})}
+  if(a==="reset"){
+   if(b.scope==="election"){cfg.results=null;cfg.revealed=0;cfg.phase="campaign";await store.put("cfg",cfg)}
+   else if(b.scope==="all"){for(const pre of ["party:","code:","piece:","img:"])for(const r of await store.list(pre))await store.del(r.k);await store.del("cfg");await store.del("counter")}
+   return J(200,{ok:true})}
+  return J(400,{error:"unknown action"})}
+ async function handle(method,path,body){
+  body=body||{};
+  if(path==="/ping")return J(200,{ok:true,mode:store.mode||"live"});
+  if(path==="/state"&&method==="GET")return J(200,await snapshot());
+  if(path.startsWith("/img/")&&method==="GET"){const d=await store.get("img:"+path.slice(5));return d?J(200,{img:d}):J(404,{error:"none"})}
+  if(path==="/login"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"That code isn't right. Check it and try again."});const pcs=await pieces();return J(200,{code:r.code,party:pub(r.p,pcs)})}
+  const cfg=await getCfg();
+  if(path==="/party"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});if(cfg.phase==="election"||cfg.phase==="done")return J(403,{error:"The election has started. Everything is locked."});const p=cleanParty(body.party||{},cfg,r.p);await store.put("party:"+p.id,p);return J(200,{ok:true})}
+  if(path==="/piece"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});if(cfg.phase!=="campaign")return J(403,{error:"Campaign pieces open during the Campaign phase."});
+   const t=PIECE_TYPES[(body.piece||{}).type];if(!t)return J(400,{error:"Pick a piece type."});const inp=body.piece;if(!ISSUE_IDS.includes(inp.issue))return J(400,{error:"Pick an issue to target."});
+   const text=clampStr(inp.text,280);if(text.length<8)return J(400,{error:"Write your message (at least a sentence)."});
+   const pcs=(await pieces()).filter(x=>x.pid===r.p.id);const spent=pcs.reduce((s,x)=>s+x.cost,0);if(spent+t.cost>r.p.funds)return J(403,{error:"Not enough campaign funds."});
+   if(pcs.length>=12)return J(403,{error:"That's the limit of 12 pieces."});
+   let img=null;if(typeof inp.img==="string"&&inp.img.startsWith("data:image/")){if(inp.img.length>220000)return J(413,{error:"Image too large."});img=inp.img}
+   const id="pc"+rid(7);const pc={id,pid:r.p.id,type:inp.type,issue:inp.issue,text,score:null,cost:t.cost,hasImg:!!img,created:Date.now()};
+   await store.put("piece:"+id,pc);if(img)await store.put("img:"+id,img);return J(200,{piece:pc})}
+  if(path==="/piece/delete"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});if(cfg.phase!=="campaign")return J(403,{error:"Locked."});const pc=await store.get("piece:"+body.id);if(!pc||pc.pid!==r.p.id)return J(404,{error:"Not found."});await store.del("piece:"+pc.id);await store.del("img:"+pc.id);return J(200,{ok:true})}
+  if(path==="/admin"&&method==="POST")return admin(body);
+  return J(404,{error:"not found"})}
+ return {handle}}
+
+let MODE="live",demoApi=null;
+function makeDemoStore(){
+ let m={};try{m=JSON.parse(localStorage.getItem("camp-demo-v1")||"{}")}catch(e){}
+ const save=()=>{try{localStorage.setItem("camp-demo-v1",JSON.stringify(m))}catch(e){}};
+ return {mode:"demo",
+  async get(k){m=load();return k in m?JSON.parse(m[k]):null},
+  async put(k,v){m=load();m[k]=JSON.stringify(v);save()},
+  async del(k){m=load();delete m[k];save()},
+  async list(p){m=load();return Object.keys(m).filter(k=>k.startsWith(p)).map(k=>({k,v:JSON.parse(m[k])}))}};
+ function load(){try{return JSON.parse(localStorage.getItem("camp-demo-v1")||"{}")}catch(e){return m}}}
+async function boot(){
+ try{const c=new AbortController();setTimeout(()=>c.abort(),3000);const r=await fetch("/api/ping",{signal:c.signal});
+  const j=await r.json().catch(()=>null);
+  if(r.ok&&j&&j.ok){MODE="live"}else if(r.status===503&&j&&j.error==="setup"){MODE="setup"}else throw 0}
+ catch(e){MODE="demo"}
+ if(MODE==="demo"){demoApi=makeApi(makeDemoStore(),"demo");
+  try{const r=await demoApi.handle("POST","/admin",{key:"demo",action:"codes"});if(!r.json.codes.length)await demoApi.handle("POST","/admin",{key:"demo",action:"gen_codes",fixed:["DEMO-1001","DEMO-1002","DEMO-1003","DEMO-1004","DEMO-1005","DEMO-1006"]})}catch(e){}}
+}
+async function api(method,path,body){
+ if(MODE==="demo"){const r=await demoApi.handle(method,path,body);if(r.status>=400)throw Object.assign(new Error(r.json.error||"Error"),{status:r.status});return r.json}
+ const res=await fetch("/api"+path,{method,headers:{"content-type":"application/json"},body:method==="POST"?JSON.stringify(body||{}):undefined});
+ let j={};try{j=await res.json()}catch(e){}
+ if(!res.ok)throw Object.assign(new Error(j.error||"Server error"),{status:res.status});return j}
+
+/* ===== the odds model ===== */
+const STATES=[{"ab":"CA","n":"California","ev":54,"m":-20.1,"c":0,"r":4,"lean":{"imm":2.15,"abo":2.1,"gun":2.3,"hea":2.48,"cli":2.27,"pol":2.2,"tax":2.42,"edu":2.59},"w":{"imm":1.01,"abo":0.57,"gun":0.71,"hea":0.95,"cli":0.62,"pol":0.63,"tax":1.1,"edu":0.62}},{"ab":"TX","n":"Texas","ev":40,"m":13.7,"c":3,"r":5,"lean":{"imm":3.55,"abo":3.6,"gun":3.8,"hea":3.21,"cli":4.07,"pol":3.24,"tax":3.29,"edu":3.18},"w":{"imm":1.1,"abo":0.62,"gun":0.62,"hea":1.1,"cli":0.78,"pol":0.66,"tax":1.15,"edu":0.73}},{"ab":"FL","n":"Florida","ev":30,"m":13.1,"c":9,"r":6,"lean":{"imm":3.51,"abo":3.55,"gun":3.49,"hea":3.3,"cli":3.46,"pol":3.5,"tax":3.64,"edu":3.3},"w":{"imm":0.86,"abo":0.58,"gun":0.71,"hea":1.1,"cli":0.71,"pol":0.64,"tax":1.1,"edu":0.65}},{"ab":"NY","n":"New York","ev":28,"m":-12.6,"c":9,"r":2,"lean":{"imm":2.55,"abo":2.53,"gun":2.1,"hea":2.58,"cli":2.7,"pol":2.75,"tax":2.5,"edu":2.85},"w":{"imm":0.79,"abo":0.61,"gun":0.63,"hea":1.06,"cli":0.57,"pol":0.76,"tax":0.98,"edu":0.61}},{"ab":"IL","n":"Illinois","ev":19,"m":-10.9,"c":5,"r":2,"lean":{"imm":2.47,"abo":2.41,"gun":2.67,"hea":2.88,"cli":2.45,"pol":2.8,"tax":2.73,"edu":2.62},"w":{"imm":0.81,"abo":0.63,"gun":0.67,"hea":0.97,"cli":0.54,"pol":0.73,"tax":1.08,"edu":0.6}},{"ab":"PA","n":"Pennsylvania","ev":19,"m":1.7,"c":8,"r":2,"lean":{"imm":3.03,"abo":3.1,"gun":3.21,"hea":2.96,"cli":3.23,"pol":2.84,"tax":3.02,"edu":2.85},"w":{"imm":0.83,"abo":0.55,"gun":0.6,"hea":1.08,"cli":0.64,"pol":0.64,"tax":1.03,"edu":0.61}},{"ab":"OH","n":"Ohio","ev":17,"m":11.2,"c":7,"r":2,"lean":{"imm":3.16,"abo":2.5,"gun":3.31,"hea":3.54,"cli":3.35,"pol":3.17,"tax":3.45,"edu":3.1},"w":{"imm":0.74,"abo":0.75,"gun":0.62,"hea":1.01,"cli":0.51,"pol":0.59,"tax":1.08,"edu":0.57}},{"ab":"GA","n":"Georgia","ev":16,"m":2.2,"c":8,"r":5,"lean":{"imm":3.23,"abo":3.25,"gun":2.94,"hea":3.3,"cli":2.97,"pol":3.02,"tax":2.85,"edu":3.25},"w":{"imm":0.78,"abo":0.61,"gun":0.66,"hea":0.96,"cli":0.6,"pol":0.68,"tax":0.91,"edu":0.61}},{"ab":"NC","n":"North Carolina","ev":16,"m":3.2,"c":7,"r":4,"lean":{"imm":3.03,"abo":2.89,"gun":3.12,"hea":3.27,"cli":2.94,"pol":3.09,"tax":3.35,"edu":3.09},"w":{"imm":0.82,"abo":0.65,"gun":0.66,"hea":0.93,"cli":0.6,"pol":0.66,"tax":0.98,"edu":0.6}},{"ab":"MI","n":"Michigan","ev":15,"m":1.4,"c":7,"r":1,"lean":{"imm":3.26,"abo":2.6,"gun":3.21,"hea":2.8,"cli":3.26,"pol":3.25,"tax":3.06,"edu":3.18},"w":{"imm":0.74,"abo":0.62,"gun":0.6,"hea":1.08,"cli":0.53,"pol":0.71,"tax":0.94,"edu":0.57}},{"ab":"NJ","n":"New Jersey","ev":14,"m":-5.9,"c":9,"r":3,"lean":{"imm":2.81,"abo":2.79,"gun":2.47,"hea":2.91,"cli":2.87,"pol":2.89,"tax":2.93,"edu":3.02},"w":{"imm":0.95,"abo":0.65,"gun":0.6,"hea":1.0,"cli":0.52,"pol":0.82,"tax":1.09,"edu":0.57}},{"ab":"VA","n":"Virginia","ev":13,"m":-5.8,"c":8,"r":4,"lean":{"imm":2.56,"abo":2.81,"gun":2.82,"hea":2.76,"cli":2.59,"pol":3.0,"tax":2.91,"edu":2.77},"w":{"imm":0.77,"abo":0.63,"gun":0.67,"hea":0.97,"cli":0.53,"pol":0.59,"tax":0.91,"edu":0.64}},{"ab":"WA","n":"Washington","ev":12,"m":-18.2,"c":0,"r":2,"lean":{"imm":2.2,"abo":2.42,"gun":2.39,"hea":2.4,"cli":2.29,"pol":2.25,"tax":2.21,"edu":2.52},"w":{"imm":0.73,"abo":0.62,"gun":0.71,"hea":1.01,"cli":0.6,"pol":0.71,"tax":1.0,"edu":0.58}},{"ab":"AZ","n":"Arizona","ev":11,"m":5.5,"c":1,"r":5,"lean":{"imm":3.26,"abo":2.56,"gun":2.98,"hea":3.07,"cli":3.35,"pol":3.01,"tax":3.08,"edu":3.16},"w":{"imm":1.04,"abo":0.62,"gun":0.67,"hea":1.03,"cli":0.6,"pol":0.71,"tax":0.93,"edu":0.73}},{"ab":"IN","n":"Indiana","ev":11,"m":19.0,"c":6,"r":2,"lean":{"imm":3.47,"abo":3.9,"gun":3.69,"hea":3.45,"cli":3.85,"pol":3.73,"tax":3.8,"edu":3.51},"w":{"imm":0.74,"abo":0.59,"gun":0.63,"hea":1.07,"cli":0.54,"pol":0.7,"tax":0.93,"edu":0.63}},{"ab":"MA","n":"Massachusetts","ev":11,"m":-25.2,"c":10,"r":2,"lean":{"imm":2.03,"abo":2.13,"gun":1.87,"hea":2.32,"cli":1.85,"pol":2.35,"tax":2.25,"edu":2.41},"w":{"imm":0.78,"abo":0.61,"gun":0.59,"hea":1.07,"cli":0.59,"pol":0.69,"tax":1.09,"edu":0.6}},{"ab":"TN","n":"Tennessee","ev":11,"m":29.7,"c":6,"r":4,"lean":{"imm":4.06,"abo":4.23,"gun":3.99,"hea":3.84,"cli":4.09,"pol":3.98,"tax":3.73,"edu":3.85},"w":{"imm":0.85,"abo":0.56,"gun":0.89,"hea":1.03,"cli":0.6,"pol":0.72,"tax":0.94,"edu":0.66}},{"ab":"CO","n":"Colorado","ev":10,"m":-11.0,"c":2,"r":4,"lean":{"imm":2.88,"abo":2.63,"gun":2.78,"hea":2.69,"cli":2.39,"pol":2.82,"tax":2.64,"edu":2.84},"w":{"imm":0.87,"abo":0.6,"gun":0.64,"hea":1.08,"cli":0.7,"pol":0.66,"tax":0.97,"edu":0.56}},{"ab":"MD","n":"Maryland","ev":10,"m":-28.5,"c":8,"r":3,"lean":{"imm":1.87,"abo":1.75,"gun":1.65,"hea":2.23,"cli":1.76,"pol":2.31,"tax":2.32,"edu":2.35},"w":{"imm":0.82,"abo":0.58,"gun":0.61,"hea":1.03,"cli":0.54,"pol":0.75,"tax":1.06,"edu":0.62}},{"ab":"MN","n":"Minnesota","ev":10,"m":-4.2,"c":4,"r":2,"lean":{"imm":2.88,"abo":2.71,"gun":2.91,"hea":2.88,"cli":2.94,"pol":2.98,"tax":2.95,"edu":2.96},"w":{"imm":0.74,"abo":0.54,"gun":0.68,"hea":1.08,"cli":0.59,"pol":0.68,"tax":0.91,"edu":0.57}},{"ab":"MO","n":"Missouri","ev":10,"m":18.4,"c":5,"r":3,"lean":{"imm":3.41,"abo":2.8,"gun":3.7,"hea":3.7,"cli":3.92,"pol":3.38,"tax":3.45,"edu":3.6},"w":{"imm":0.78,"abo":0.62,"gun":0.72,"hea":1.0,"cli":0.53,"pol":0.72,"tax":0.98,"edu":0.65}},{"ab":"WI","n":"Wisconsin","ev":10,"m":0.9,"c":5,"r":1,"lean":{"imm":3.07,"abo":3.2,"gun":3.02,"hea":3.09,"cli":2.97,"pol":2.85,"tax":3.16,"edu":3.25},"w":{"imm":0.76,"abo":0.59,"gun":0.63,"hea":1.07,"cli":0.55,"pol":0.62,"tax":1.04,"edu":0.61}},{"ab":"AL","n":"Alabama","ev":9,"m":30.5,"c":7,"r":5,"lean":{"imm":4.25,"abo":4.17,"gun":4.19,"hea":3.92,"cli":4.19,"pol":4.15,"tax":4.16,"edu":3.99},"w":{"imm":0.76,"abo":0.62,"gun":0.83,"hea":1.06,"cli":0.51,"pol":0.66,"tax":1.01,"edu":0.54}},{"ab":"SC","n":"South Carolina","ev":9,"m":17.9,"c":9,"r":5,"lean":{"imm":3.68,"abo":3.77,"gun":3.74,"hea":3.7,"cli":3.71,"pol":3.76,"tax":3.36,"edu":3.59},"w":{"imm":0.85,"abo":0.58,"gun":0.69,"hea":0.97,"cli":0.54,"pol":0.64,"tax":1.03,"edu":0.66}},{"ab":"KY","n":"Kentucky","ev":8,"m":30.5,"c":6,"r":3,"lean":{"imm":4.22,"abo":3.64,"gun":4.25,"hea":3.66,"cli":4.21,"pol":4.07,"tax":4.18,"edu":3.54},"w":{"imm":0.73,"abo":0.62,"gun":0.77,"hea":0.91,"cli":0.57,"pol":0.64,"tax":0.91,"edu":0.66}},{"ab":"LA","n":"Louisiana","ev":8,"m":22.0,"c":5,"r":5,"lean":{"imm":3.64,"abo":4.08,"gun":3.78,"hea":3.78,"cli":4.54,"pol":3.68,"tax":3.78,"edu":3.48},"w":{"imm":0.88,"abo":0.65,"gun":0.78,"hea":0.94,"cli":0.7,"pol":0.79,"tax":0.91,"edu":0.58}},{"ab":"OR","n":"Oregon","ev":8,"m":-14.3,"c":0,"r":3,"lean":{"imm":2.44,"abo":2.33,"gun":2.3,"hea":2.59,"cli":2.7,"pol":2.47,"tax":2.48,"edu":2.64},"w":{"imm":0.84,"abo":0.55,"gun":0.7,"hea":0.91,"cli":0.71,"pol":0.68,"tax":0.9,"edu":0.55}},{"ab":"CT","n":"Connecticut","ev":7,"m":-14.5,"c":10,"r":3,"lean":{"imm":2.3,"abo":2.63,"gun":2.46,"hea":2.43,"cli":2.25,"pol":2.48,"tax":2.45,"edu":2.81},"w":{"imm":0.87,"abo":0.64,"gun":0.65,"hea":1.03,"cli":0.51,"pol":0.66,"tax":0.98,"edu":0.61}},{"ab":"OK","n":"Oklahoma","ev":7,"m":34.3,"c":4,"r":5,"lean":{"imm":3.98,"abo":4.09,"gun":4.28,"hea":3.94,"cli":4.65,"pol":4.3,"tax":4.06,"edu":3.77},"w":{"imm":0.8,"abo":0.57,"gun":0.68,"hea":1.06,"cli":0.69,"pol":0.7,"tax":1.09,"edu":0.56}},{"ab":"AR","n":"Arkansas","ev":6,"m":30.6,"c":5,"r":4,"lean":{"imm":4.21,"abo":4.08,"gun":4.28,"hea":3.75,"cli":4.38,"pol":3.94,"tax":3.81,"edu":3.72},"w":{"imm":0.84,"abo":0.57,"gun":0.78,"hea":1.04,"cli":0.6,"pol":0.65,"tax":0.96,"edu":0.62}},{"ab":"IA","n":"Iowa","ev":6,"m":13.2,"c":4,"r":3,"lean":{"imm":3.34,"abo":3.59,"gun":3.57,"hea":3.38,"cli":3.73,"pol":3.49,"tax":3.27,"edu":3.4},"w":{"imm":0.83,"abo":0.66,"gun":0.68,"hea":0.91,"cli":0.54,"pol":0.69,"tax":1.04,"edu":0.61}},{"ab":"KS","n":"Kansas","ev":6,"m":16.1,"c":4,"r":4,"lean":{"imm":3.68,"abo":3.03,"gun":3.73,"hea":3.66,"cli":3.84,"pol":3.69,"tax":3.5,"edu":3.48},"w":{"imm":0.87,"abo":0.7,"gun":0.6,"hea":0.98,"cli":0.53,"pol":0.65,"tax":0.91,"edu":0.6}},{"ab":"MS","n":"Mississippi","ev":6,"m":22.9,"c":6,"r":5,"lean":{"imm":3.95,"abo":4.11,"gun":3.76,"hea":3.46,"cli":3.89,"pol":3.61,"tax":3.97,"edu":3.59},"w":{"imm":0.8,"abo":0.59,"gun":0.82,"hea":1.17,"cli":0.5,"pol":0.71,"tax":0.98,"edu":0.61}},{"ab":"NV","n":"Nevada","ev":6,"m":3.1,"c":1,"r":3,"lean":{"imm":2.9,"abo":3.34,"gun":3.27,"hea":3.22,"cli":3.13,"pol":3.08,"tax":3.29,"edu":3.32},"w":{"imm":0.85,"abo":0.57,"gun":0.71,"hea":1.09,"cli":0.51,"pol":0.61,"tax":0.99,"edu":0.65}},{"ab":"UT","n":"Utah","ev":6,"m":21.6,"c":1,"r":4,"lean":{"imm":3.76,"abo":3.87,"gun":3.85,"hea":3.64,"cli":3.89,"pol":3.94,"tax":3.53,"edu":3.63},"w":{"imm":0.73,"abo":0.64,"gun":0.7,"hea":0.94,"cli":0.57,"pol":0.64,"tax":1.03,"edu":0.76}},{"ab":"NE","n":"Nebraska","ev":5,"m":20.5,"c":3,"r":4,"lean":{"imm":3.92,"abo":3.86,"gun":4.06,"hea":3.76,"cli":4.02,"pol":3.52,"tax":3.79,"edu":3.33},"w":{"imm":0.74,"abo":0.6,"gun":0.63,"hea":1.01,"cli":0.57,"pol":0.64,"tax":0.95,"edu":0.65}},{"ab":"NM","n":"New Mexico","ev":5,"m":-6.0,"c":2,"r":5,"lean":{"imm":2.63,"abo":2.81,"gun":2.84,"hea":2.91,"cli":2.99,"pol":2.88,"tax":2.71,"edu":3.01},"w":{"imm":1.13,"abo":0.59,"gun":0.6,"hea":1.01,"cli":0.65,"pol":0.59,"tax":1.08,"edu":0.56}},{"ab":"HI","n":"Hawaii","ev":4,"m":-23.1,"c":0,"r":6,"lean":{"imm":2.3,"abo":2.32,"gun":2.24,"hea":2.35,"cli":1.92,"pol":2.41,"tax":2.28,"edu":2.6},"w":{"imm":0.77,"abo":0.55,"gun":0.59,"hea":0.95,"cli":0.65,"pol":0.63,"tax":1.01,"edu":0.57}},{"ab":"ID","n":"Idaho","ev":4,"m":36.5,"c":1,"r":2,"lean":{"imm":4.0,"abo":4.4,"gun":4.66,"hea":3.84,"cli":4.35,"pol":4.06,"tax":4.22,"edu":4.05},"w":{"imm":0.82,"abo":0.56,"gun":0.82,"hea":1.09,"cli":0.59,"pol":0.59,"tax":0.94,"edu":0.65}},{"ab":"ME","n":"Maine","ev":4,"m":-6.9,"c":10,"r":0,"lean":{"imm":2.85,"abo":2.7,"gun":2.54,"hea":2.62,"cli":2.72,"pol":2.93,"tax":2.97,"edu":2.69},"w":{"imm":0.84,"abo":0.61,"gun":0.59,"hea":1.1,"cli":0.53,"pol":0.61,"tax":1.08,"edu":0.58}},{"ab":"MT","n":"Montana","ev":4,"m":19.9,"c":2,"r":2,"lean":{"imm":3.88,"abo":2.93,"gun":3.96,"hea":3.48,"cli":3.61,"pol":3.56,"tax":3.53,"edu":3.27},"w":{"imm":0.79,"abo":0.54,"gun":0.79,"hea":1.03,"cli":0.55,"pol":0.71,"tax":0.96,"edu":0.63}},{"ab":"NH","n":"New Hampshire","ev":4,"m":-2.8,"c":10,"r":1,"lean":{"imm":2.98,"abo":2.91,"gun":2.79,"hea":2.85,"cli":3.0,"pol":2.76,"tax":3.14,"edu":2.69},"w":{"imm":0.82,"abo":0.58,"gun":0.69,"hea":1.05,"cli":0.53,"pol":0.62,"tax":1.26,"edu":0.58}},{"ab":"RI","n":"Rhode Island","ev":4,"m":-13.8,"c":11,"r":3,"lean":{"imm":2.74,"abo":2.32,"gun":2.34,"hea":2.67,"cli":2.56,"pol":2.43,"tax":2.53,"edu":2.87},"w":{"imm":0.79,"abo":0.6,"gun":0.63,"hea":1.0,"cli":0.55,"pol":0.63,"tax":0.97,"edu":0.63}},{"ab":"WV","n":"West Virginia","ev":4,"m":41.9,"c":7,"r":3,"lean":{"imm":4.54,"abo":4.68,"gun":4.8,"hea":3.9,"cli":4.8,"pol":4.37,"tax":4.48,"edu":3.99},"w":{"imm":0.83,"abo":0.61,"gun":0.93,"hea":1.08,"cli":0.81,"pol":0.71,"tax":1.0,"edu":0.58}},{"ab":"AK","n":"Alaska","ev":3,"m":13.1,"c":0,"r":0,"lean":{"imm":3.47,"abo":3.57,"gun":4.05,"hea":3.57,"cli":4.02,"pol":3.52,"tax":3.54,"edu":3.11},"w":{"imm":0.78,"abo":0.65,"gun":0.87,"hea":0.95,"cli":0.73,"pol":0.65,"tax":1.03,"edu":0.6}},{"ab":"DE","n":"Delaware","ev":3,"m":-14.7,"c":10,"r":4,"lean":{"imm":2.65,"abo":2.19,"gun":2.55,"hea":2.37,"cli":2.35,"pol":2.73,"tax":2.63,"edu":2.73},"w":{"imm":0.77,"abo":0.66,"gun":0.63,"hea":1.08,"cli":0.58,"pol":0.65,"tax":0.95,"edu":0.55}},{"ab":"DC","n":"District of Columbia","ev":3,"m":-83.8,"c":9,"r":4,"lean":{"imm":1.98,"abo":1.86,"gun":1.55,"hea":2.07,"cli":1.88,"pol":1.97,"tax":2.0,"edu":1.98},"w":{"imm":0.73,"abo":0.62,"gun":0.86,"hea":1.05,"cli":0.51,"pol":0.9,"tax":0.96,"edu":0.59}},{"ab":"ND","n":"North Dakota","ev":3,"m":36.5,"c":3,"r":2,"lean":{"imm":4.0,"abo":4.67,"gun":4.69,"hea":4.22,"cli":4.8,"pol":4.38,"tax":4.34,"edu":3.8},"w":{"imm":0.72,"abo":0.59,"gun":0.79,"hea":1.09,"cli":0.84,"pol":0.7,"tax":1.02,"edu":0.55}},{"ab":"SD","n":"South Dakota","ev":3,"m":29.2,"c":3,"r":3,"lean":{"imm":3.74,"abo":4.17,"gun":4.62,"hea":4.04,"cli":3.98,"pol":3.83,"tax":3.72,"edu":3.61},"w":{"imm":0.8,"abo":0.65,"gun":0.85,"hea":1.03,"cli":0.56,"pol":0.67,"tax":0.91,"edu":0.6}},{"ab":"VT","n":"Vermont","ev":3,"m":-31.5,"c":9,"r":1,"lean":{"imm":1.85,"abo":2.01,"gun":2.22,"hea":2.38,"cli":1.8,"pol":1.95,"tax":1.96,"edu":2.0},"w":{"imm":0.76,"abo":0.62,"gun":0.67,"hea":0.92,"cli":0.6,"pol":0.59,"tax":0.97,"edu":0.6}},{"ab":"WY","n":"Wyoming","ev":3,"m":45.8,"c":2,"r":3,"lean":{"imm":4.75,"abo":4.66,"gun":4.8,"hea":4.03,"cli":4.8,"pol":4.69,"tax":4.53,"edu":4.26},"w":{"imm":0.72,"abo":0.63,"gun":0.87,"hea":1.05,"cli":0.81,"pol":0.64,"tax":1.05,"edu":0.64}}];
+const ST_BY={};STATES.forEach(s=>ST_BY[s.ab]=s);
+const MODEL={k:14,focus:.035,mushy:.09,cap:.08,pieceMax:.04};
+const inRace=p=>p&&p.stances&&Object.keys(p.stances).length>0;
+const evMult=cfg=>{const e=EVENTS.find(x=>x.id===(cfg&&cfg.event));return e?e.m:{}};
+function stateWeights(s,cfg){const m=evMult(cfg);return ISS_IDS.map(i=>s.w[i]*(m[i]||1))}
+function stateOdds(s,parties,cfg){
+ const run=parties.filter(inRace);if(!run.length)return [];
+ const wi=stateWeights(s,cfg),tot=wi.reduce((a,b)=>a+b,0),mx=Math.max(...wi);
+ const top=wi.map((w,i)=>[w,ISS_IDS[i]]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
+ const out=run.map(p=>{
+  let match=0;ISS_IDS.forEach((id,k)=>{const pos=p.stances[id]||3;match+=wi[k]*(1-Math.abs(pos-s.lean[id])/4)});match/=tot;
+  const focus=(p.focus||[]).filter(f=>top.includes(f)).length*MODEL.focus;
+  let boost=0;(p.pieces||[]).forEach(pc=>{if(pc.score){const k=ISS_IDS.indexOf(pc.issue);boost+=(pc.score/5)*MODEL.pieceMax*(wi[k]/mx)}});boost=Math.min(boost,MODEL.cap);
+  const mushy=ISS_IDS.filter(i=>(p.stances[i]||3)===3).length>=5?MODEL.mushy:0;
+  return {id:p.id,match,focus,boost,mushy,u:match+focus+boost-mushy}});
+ const mu=Math.max(...out.map(o=>o.u));let z=0;out.forEach(o=>{o.e=Math.exp(MODEL.k*(o.u-mu));z+=o.e});out.forEach(o=>o.p=o.e/z);
+ out.top=top;return out.sort((a,b)=>b.p-a.p)}
+function allOdds(parties,cfg){const o={};STATES.forEach(s=>o[s.ab]=stateOdds(s,parties,cfg));return o}
+function projected(odds){const ev={};STATES.forEach(s=>(odds[s.ab]||[]).forEach(o=>ev[o.id]=(ev[o.id]||0)+s.ev*o.p));return ev}
+function winChances(odds,n=1500){
+ const tally={none:0};let any=false;
+ for(let k=0;k<n;k++){const ev={};STATES.forEach(s=>{const o=odds[s.ab];if(!o||!o.length)return;any=true;let r=Math.random(),w=o[o.length-1].id;for(const x of o){if(r<x.p){w=x.id;break}r-=x.p}ev[w]=(ev[w]||0)+s.ev});
+  let best=null;for(const id in ev)if(ev[id]>=270)best=id;tally[best||"none"]=(tally[best||"none"]||0)+1}
+ const r={};for(const id in tally)r[id]=tally[id]/n;return any?r:{}}
+const ELECTION_ORDER=[...STATES].sort((a,b)=>b.c-a.c||a.r-b.r).map(s=>s.ab);
+function drawFrom(list,k){let roll=Math.random(),r=roll;let w=list[list.length-1].id;for(const x of list){if(r<x.p){w=x.id;break}r-=x.p}return {w,roll:+roll.toFixed(3)}}
+function runElection(parties,cfg){
+ const odds=allOdds(parties,cfg);const r1=[];
+ ELECTION_ORDER.forEach(ab=>{const o=odds[ab];if(!o||!o.length)return;const d=drawFrom(o);
+  r1.push({st:ab,w:d.w,roll:d.roll,p:Object.fromEntries(o.map(x=>[x.id,+x.p.toFixed(3)])),round:1})});
+ const ev={};r1.forEach(r=>ev[r.w]=(ev[r.w]||0)+ST_BY[r.st].ev);
+ const top=Object.entries(ev).sort((a,b)=>b[1]-a[1]);
+ if(top.length<2||top[0][1]>=270)return r1;
+ const two=[top[0][0],top[1][0]];const r2=[];
+ ELECTION_ORDER.forEach(ab=>{const o=(odds[ab]||[]).filter(x=>two.includes(x.id));if(o.length<2)return;
+  const mu=Math.max(...o.map(x=>x.u));let z=0;const q=o.map(x=>{const e=Math.exp(MODEL.k*(x.u-mu));z+=e;return {id:x.id,e}});q.forEach(x=>x.p=x.e/z);q.sort((a,b)=>b.p-a.p);
+  const d=drawFrom(q);r2.push({st:ab,w:d.w,roll:d.roll,p:Object.fromEntries(q.map(x=>[x.id,+x.p.toFixed(3)])),round:2})});
+ return r1.concat(r2)}
+/* ===== real state outlines (loaded at runtime; falls back to the tile map) ===== */
+const FIPS={"01":"AL","02":"AK","04":"AZ","05":"AR","06":"CA","08":"CO","09":"CT","10":"DE","11":"DC","12":"FL","13":"GA","15":"HI","16":"ID","17":"IL","18":"IN","19":"IA","20":"KS","21":"KY","22":"LA","23":"ME","24":"MD","25":"MA","26":"MI","27":"MN","28":"MS","29":"MO","30":"MT","31":"NE","32":"NV","33":"NH","34":"NJ","35":"NM","36":"NY","37":"NC","38":"ND","39":"OH","40":"OK","41":"OR","42":"PA","44":"RI","45":"SC","46":"SD","47":"TN","48":"TX","49":"UT","50":"VT","51":"VA","53":"WA","54":"WV","55":"WI","56":"WY"};
+const SMALL=["VT","NH","MA","RI","CT","NJ","DE","MD","DC"];
+let GEO=null;
+GEO={"box":[0,0,975.0,630.5],"shapes":{"AL":{"d":"M695.0,377.6L688.6,377.1L657.6,379.7L651.9,381.3L649.7,384.0L649.1,388.4L649.2,402.2L651.4,413.5L650.9,415.8L648.3,419.9L647.7,422.8L647.7,457.5L651.1,483.6L652.2,486.9L653.9,488.3L655.7,488.5L660.4,487.4L666.0,490.8L669.1,490.9L670.8,489.6L671.6,487.3L671.6,483.7L670.0,477.7L670.2,476.4L671.5,475.3L678.6,473.5L710.5,470.4L714.2,468.9L716.1,466.2L716.7,460.3L715.6,449.4L716.4,440.8L715.9,436.5L709.6,419.8L698.9,382.3L697.3,379.1Z","label":{"cx":681.0,"cy":439.8,"w":69.6,"h":115.3,"r":33.7}},"AK":{"d":"M220.2,570.4L219.2,571.4L219.2,573.3L217.8,574.7L217.8,576.1L222.1,576.6L223.5,575.2L223.5,571.8L222.1,570.4ZM196.3,555.2L194.9,556.6L194.9,560.4L196.3,561.8L198.7,561.8L201.1,559.5L201.1,556.6L199.2,555.2ZM173.5,554.2L171.6,555.6L171.1,559.0L172.5,560.4L175.4,560.4L176.3,559.9L177.3,556.1L176.3,554.7ZM136.1,468.9L131.5,468.2L119.6,469.2L91.0,466.0L84.8,466.4L78.6,468.7L73.5,471.9L70.3,474.9L65.1,481.6L59.1,485.9L57.5,487.9L57.2,489.5L57.7,491.7L63.8,500.3L64.9,504.1L63.4,505.7L50.8,511.7L49.6,513.5L49.9,516.3L53.1,523.0L55.6,525.6L59.1,526.4L66.7,525.7L70.1,526.0L72.2,527.4L72.9,530.4L72.0,532.7L70.2,534.6L59.9,538.9L57.4,540.9L52.6,548.0L51.7,550.9L51.7,553.2L57.0,566.8L59.8,569.3L66.8,571.9L70.5,578.1L73.5,579.3L85.6,580.8L87.5,581.6L88.7,582.9L88.9,586.7L86.3,592.3L83.9,595.6L79.1,599.7L77.6,601.7L77.6,604.2L79.5,605.9L82.3,606.1L84.4,605.3L88.4,600.2L103.2,588.4L106.0,588.2L108.7,591.2L110.3,592.0L112.0,591.9L113.3,591.0L113.8,589.9L113.3,588.4L109.5,585.4L108.4,583.8L107.6,578.0L108.7,573.4L114.2,564.4L115.6,564.5L119.9,568.3L123.7,568.6L126.7,567.3L130.1,564.4L131.6,562.1L133.6,556.6L136.3,554.4L138.9,554.3L144.6,558.1L150.6,559.3L159.9,557.9L162.0,556.7L163.1,555.2L163.5,552.2L162.7,548.0L143.1,479.9L140.0,472.1L138.2,470.0Z","label":{"cx":112.0,"cy":518.5,"w":115.8,"h":141.5,"r":40.7}},"AZ":{"d":"M165.8,309.3L164.2,310.5L163.0,312.4L160.8,322.1L159.2,325.3L156.7,326.5L149.4,326.3L147.7,327.4L146.4,329.5L145.6,344.5L143.8,355.0L146.7,366.4L146.8,369.6L146.0,371.6L141.8,377.1L135.9,389.6L135.1,393.2L135.3,400.5L134.4,402.4L130.9,406.9L130.6,408.9L131.1,410.5L134.1,413.8L143.4,419.8L195.4,449.5L201.1,451.1L224.5,454.6L232.0,455.4L236.3,454.6L237.9,453.1L239.0,450.2L242.2,429.8L254.7,338.8L255.6,329.3L255.0,325.3L253.1,323.1L249.2,321.7L223.0,317.9L172.5,309.0L168.3,308.7Z","label":{"cx":195.9,"cy":389.8,"w":126.8,"h":147.7,"r":51.9}},"AR":{"d":"M607.6,349.2L605.9,348.4L603.3,348.1L596.1,349.7L578.5,349.3L565.7,350.7L539.0,350.8L535.9,351.3L531.0,353.2L526.9,353.2L525.5,353.9L524.8,355.4L524.7,357.9L527.9,381.7L528.2,415.9L529.6,419.3L535.3,424.0L537.8,430.9L539.4,431.5L544.6,431.0L553.8,433.1L579.5,433.2L588.9,432.4L591.4,431.6L592.9,430.4L593.9,427.3L593.0,418.4L594.0,413.2L598.1,404.6L602.4,397.7L606.7,387.5L611.0,380.5L615.0,366.5L614.7,361.8L609.7,357.5L608.9,351.5Z","label":{"cx":564.7,"cy":387.4,"w":92.0,"h":85.8,"r":36.9}},"CA":{"d":"M16.7,151.8L14.4,154.3L12.7,162.0L9.7,169.6L2.5,180.6L0.8,184.9L1.0,189.7L4.6,198.7L5.3,202.5L2.8,214.4L2.5,220.6L3.6,225.9L8.8,236.8L11.2,247.1L13.3,249.6L17.8,252.4L19.1,254.3L18.6,257.2L14.4,262.4L14.2,267.8L15.5,271.9L20.1,278.6L20.0,280.7L17.9,287.4L18.5,292.6L24.4,308.3L30.7,322.1L31.1,326.0L30.4,334.5L31.1,337.5L34.1,340.5L47.6,346.5L56.2,355.6L63.2,359.4L65.3,361.2L68.7,366.7L75.5,373.2L80.8,380.8L82.9,386.0L83.9,395.8L84.7,397.8L86.3,399.3L90.1,400.6L132.4,405.5L135.0,404.8L136.9,403.1L137.6,401.2L136.1,394.9L136.7,391.8L143.2,379.0L148.2,372.9L149.2,370.6L148.7,366.0L143.2,349.8L139.2,342.6L71.6,240.7L70.4,237.3L70.2,234.5L70.9,230.2L84.5,177.3L84.9,173.5L84.3,170.6L82.8,168.7L79.5,167.1L34.3,154.1L23.4,151.4L19.6,151.2Z","label":{"cx":69.6,"cy":311.7,"w":150.6,"h":255.4,"r":40.4}},"CO":{"d":"M269.5,231.6L268.3,233.7L267.2,237.8L260.9,282.1L256.5,318.3L256.7,320.9L257.8,322.9L260.8,324.3L268.3,325.6L283.1,327.2L297.4,329.5L315.5,330.9L335.5,333.4L379.8,336.5L382.8,336.2L384.9,335.0L386.2,332.9L386.8,329.3L387.1,318.3L388.3,308.8L388.5,296.9L389.7,287.4L390.9,256.9L391.9,248.8L391.6,244.7L390.0,242.3L386.0,240.8L361.7,239.5L340.2,237.1L322.6,235.7L276.4,230.1L272.3,230.1Z","label":{"cx":310.7,"cy":282.6,"w":136.8,"h":107.7,"r":48.6}},"CT":{"d":"M914.5,170.4L911.9,168.9L907.8,168.7L893.1,172.1L888.6,174.2L886.9,177.0L886.5,181.6L887.5,188.5L889.4,192.3L892.3,194.4L895.1,194.5L903.5,190.3L912.0,187.1L915.3,185.1L917.0,182.7L917.6,178.7L916.6,174.0Z","label":{"cx":896.8,"cy":181.6,"w":31.9,"h":28.1,"r":10.4}},"DE":{"d":"M862.1,244.5L860.8,246.7L860.9,249.7L865.3,263.0L866.7,264.5L868.9,265.4L872.0,265.3L874.9,264.2L876.3,262.8L876.8,260.9L875.2,256.5L867.2,245.6L864.5,244.1Z","label":{"cx":870.2,"cy":259.7,"w":18.1,"h":23.4,"r":6.4}},"FL":{"d":"M668.2,474.9L667.5,477.1L668.1,479.7L671.9,486.6L673.9,488.5L678.1,489.1L690.0,487.2L696.7,488.0L703.4,490.4L715.5,497.7L718.7,498.9L722.4,499.0L726.7,497.7L730.9,495.1L736.8,490.3L738.8,489.4L742.9,489.7L747.6,492.2L758.1,501.9L767.9,508.8L774.9,518.0L775.1,519.8L772.8,524.5L772.7,528.4L773.8,531.5L778.0,536.1L778.0,544.2L779.1,548.5L783.1,554.2L790.3,559.2L800.2,575.2L802.3,577.0L809.7,581.0L816.5,590.0L819.0,591.9L822.1,592.4L826.8,591.8L829.9,590.6L832.3,588.5L833.5,585.6L836.1,572.3L835.9,568.7L834.6,564.0L835.3,555.2L834.2,549.0L819.9,522.8L815.9,510.9L807.2,499.4L801.6,490.8L798.1,484.2L792.7,470.5L789.9,466.9L786.2,465.8L781.5,466.3L779.7,468.1L778.5,472.1L777.2,472.8L771.5,471.9L764.4,471.8L729.6,474.1L725.0,473.3L717.6,469.9L711.0,469.4L672.5,472.9L670.0,473.5Z","label":{"cx":802.0,"cy":537.5,"w":170.1,"h":127.7,"r":22.8}},"GA":{"d":"M699.3,377.1L697.9,380.4L698.5,386.5L708.8,423.6L714.6,437.5L715.0,440.3L714.1,447.9L714.3,451.8L717.2,466.5L718.8,470.3L720.9,473.1L723.6,474.8L727.2,475.4L762.4,473.0L768.5,471.0L776.0,471.1L781.9,467.7L787.0,466.5L789.0,465.4L790.5,462.1L792.5,453.2L793.4,445.6L795.8,438.8L796.0,435.7L795.1,433.1L790.5,425.3L780.6,411.4L758.9,391.8L751.7,383.8L744.3,378.7L740.6,373.9L738.7,372.5L735.3,371.8L730.5,372.0L703.4,375.5Z","label":{"cx":751.5,"cy":435.6,"w":99.6,"h":104.4,"r":37.0}},"HI":{"d":"M367.6,602.2L364.7,603.1L362.5,605.4L360.5,609.5L359.8,613.3L360.5,617.1L363.7,623.4L364.6,627.7L366.0,629.2L367.9,629.6L370.8,628.6L381.3,621.7L383.4,619.2L384.0,616.6L382.5,611.6L378.4,606.1L373.1,603.3ZM350.2,586.6L348.9,589.1L349.7,592.3L352.3,593.3L355.2,592.1L356.3,589.8L355.4,587.4L353.1,586.0ZM310.5,572.1L309.3,574.4L310.0,577.3L312.7,578.8L315.5,578.1L316.6,575.9L315.6,572.9L313.0,571.4ZM277.0,560.4L275.5,562.5L275.9,565.4L278.4,567.1L281.3,566.6L282.8,564.1L282.1,561.2L279.9,559.8Z","label":{"cx":370.7,"cy":613.8,"w":25.7,"h":29.5,"r":10.9}},"ID":{"d":"M173.8,21.9L171.5,23.5L169.8,27.2L159.5,72.9L158.8,79.1L158.7,88.6L160.6,98.2L160.5,100.5L157.9,105.8L152.9,113.3L147.3,120.2L145.7,123.4L145.4,126.7L146.5,134.4L143.6,144.4L136.3,177.2L136.7,179.7L138.3,181.9L141.1,183.2L163.5,188.3L220.6,198.9L232.5,200.6L236.0,200.3L237.9,198.9L239.0,196.6L241.8,182.5L246.9,147.7L246.5,142.1L244.6,139.2L241.9,137.9L222.6,138.1L217.4,136.8L215.7,135.0L209.5,122.5L206.2,109.8L204.5,108.3L199.0,107.6L197.0,106.1L196.5,104.2L196.8,101.9L201.2,90.6L201.7,86.4L200.4,83.3L195.5,76.7L186.7,60.5L184.0,45.7L186.0,31.0L185.8,26.9L184.7,24.6L182.3,23.0L177.3,21.8Z","label":{"cx":180.6,"cy":153.4,"w":112.0,"h":180.6,"r":38.1}},"IL":{"d":"M600.6,206.2L597.0,207.9L595.3,210.8L595.4,213.4L597.4,220.2L596.0,225.3L593.0,229.0L586.8,232.8L585.1,234.9L584.9,244.9L579.9,255.9L578.6,260.2L578.3,264.0L579.0,268.3L580.7,272.5L583.6,276.6L595.1,288.9L601.8,293.6L602.7,296.5L601.6,305.0L602.5,309.5L605.4,313.1L612.6,318.3L615.2,320.9L617.4,324.5L620.6,332.3L622.3,333.5L624.4,333.8L634.1,331.8L637.4,329.7L642.8,321.1L646.4,307.4L650.5,298.3L651.7,293.1L649.4,250.7L645.9,220.2L643.7,214.5L640.7,209.8L637.9,207.5L633.1,205.2L624.7,204.5L614.3,205.7Z","label":{"cx":616.2,"cy":260.2,"w":74.3,"h":130.6,"r":33.8}},"IN":{"d":"M691.5,216.6L687.1,216.1L676.7,217.0L657.6,219.9L652.1,222.6L648.3,228.5L647.0,232.6L646.8,237.8L647.9,251.5L649.4,257.5L649.2,264.5L650.0,272.6L649.3,281.2L650.7,290.2L650.0,294.0L646.1,303.1L645.5,306.8L646.2,309.6L648.1,311.4L652.9,312.1L661.4,311.8L681.0,306.2L683.7,303.7L693.0,290.8L698.1,286.8L699.6,284.7L700.4,281.6L700.4,275.9L697.9,249.7L694.2,220.8L693.2,218.1Z","label":{"cx":674.3,"cy":263.5,"w":55.8,"h":96.7,"r":25.2}},"IA":{"d":"M599.3,216.4L597.3,213.0L593.3,208.2L584.4,199.8L582.7,196.3L580.8,188.0L579.2,186.0L576.9,184.9L572.3,184.4L554.3,184.5L551.3,185.0L546.6,186.7L538.0,185.9L494.7,185.9L490.5,186.8L488.7,189.1L488.3,203.5L488.8,206.8L498.9,237.8L501.1,251.4L502.7,254.0L505.3,255.4L529.0,255.9L539.9,255.0L557.1,254.8L566.6,253.7L576.6,254.5L580.3,253.7L584.0,251.1L586.6,246.8L587.4,243.5L586.9,237.5L587.5,235.1L589.3,233.3L595.2,230.2L598.3,226.3L600.0,221.1Z","label":{"cx":530.9,"cy":220.6,"w":112.9,"h":72.0,"r":35.3}},"KS":{"d":"M390.3,268.4L389.5,271.7L388.4,287.8L389.2,301.0L387.5,305.4L387.0,308.8L387.1,315.4L388.0,321.7L386.1,326.4L385.6,329.3L386.1,333.7L388.0,336.0L390.9,336.7L407.9,338.3L421.7,338.3L429.4,337.2L434.5,339.3L440.3,339.8L473.7,339.7L483.3,337.3L487.5,336.9L513.7,337.0L522.0,338.2L523.9,336.8L524.7,330.7L524.3,292.6L523.0,288.9L517.8,281.1L515.7,272.9L512.2,269.7L508.9,268.7L505.1,268.3L449.9,268.5L442.7,269.8L435.4,267.0L417.9,266.8L405.5,265.9L393.8,266.2L391.5,267.0Z","label":{"cx":458.0,"cy":304.0,"w":139.6,"h":74.3,"r":36.2}},"KY":{"d":"M753.5,308.4L752.0,305.3L745.0,295.9L741.6,288.2L738.5,285.1L733.9,283.7L723.9,284.6L718.6,284.3L714.6,282.9L708.4,279.0L703.6,278.8L701.1,280.2L697.2,284.5L691.0,289.8L682.2,302.6L680.4,304.3L673.6,306.3L666.6,309.1L660.5,310.4L651.0,311.4L645.9,313.6L644.1,315.7L641.1,321.3L635.5,328.6L633.5,330.0L629.2,331.6L627.8,332.9L626.5,337.0L626.0,343.7L627.1,345.6L629.3,346.5L638.6,346.8L643.2,345.9L648.9,343.1L652.0,342.4L675.7,340.0L687.2,339.6L705.3,337.2L716.2,336.7L728.2,335.1L734.8,332.4L740.6,328.0L752.4,314.3L753.7,311.2Z","label":{"cx":710.0,"cy":310.2,"w":129.6,"h":69.1,"r":27.2}},"LA":{"d":"M631.9,514.7L631.4,519.4L632.8,521.3L634.8,521.8L637.6,519.0L640.0,519.4L640.5,517.5L638.6,515.1L636.2,514.2ZM538.2,434.8L537.2,436.4L536.7,439.4L537.0,456.0L541.1,467.0L545.1,475.1L546.2,479.9L543.9,499.4L542.5,506.0L542.7,508.0L543.7,509.5L546.7,510.6L556.6,511.2L565.2,513.6L569.5,514.1L574.6,513.5L581.4,510.5L584.6,510.5L587.2,511.7L591.8,515.2L599.0,522.2L601.5,523.4L604.3,523.9L608.0,523.4L618.0,520.0L626.0,512.7L627.2,510.9L627.8,508.4L627.6,494.2L625.5,487.5L621.7,481.8L618.3,479.4L614.7,478.3L604.7,478.0L592.9,479.2L590.0,478.5L588.2,476.5L587.8,473.6L588.7,469.4L594.8,457.0L596.5,449.4L595.9,443.7L593.4,435.8L591.8,433.4L588.0,431.9L579.6,431.9L576.8,432.6L572.3,435.3L569.4,435.8L555.2,433.2L542.4,433.3L539.8,433.8Z","label":{"cx":565.7,"cy":460.3,"w":92.0,"h":92.9,"r":24.7}},"ME":{"d":"M939.7,31.6L935.9,31.7L928.9,34.4L922.9,34.4L921.1,35.3L919.6,37.4L915.6,49.6L913.0,65.3L913.0,74.3L910.4,82.4L908.0,92.9L907.9,96.3L908.6,100.1L918.1,130.0L920.3,134.0L923.2,135.5L925.9,135.1L927.7,133.4L930.8,124.4L932.8,121.1L940.1,116.2L944.7,111.6L945.8,109.3L947.3,103.0L949.0,100.2L951.6,98.5L960.7,96.2L964.8,94.3L972.1,88.0L974.3,83.8L974.2,80.7L973.0,78.3L966.6,73.9L962.5,67.6L957.8,64.3L956.0,62.2L948.8,40.0L947.0,36.0L943.8,33.1Z","label":{"cx":936.9,"cy":77.7,"w":68.1,"h":105.8,"r":23.9}},"MD":{"d":"M794.5,252.3L795.1,256.1L796.4,257.2L797.9,257.4L800.1,256.9L802.5,255.4L803.8,253.7L804.3,251.8L802.8,249.4L799.2,248.6L796.2,249.6ZM815.0,249.3L815.2,252.6L818.4,255.5L822.0,256.6L829.5,256.8L837.9,260.9L839.1,263.7L838.5,271.3L839.7,273.2L841.8,274.5L846.3,275.6L850.5,275.7L858.0,273.0L860.1,272.8L862.6,273.6L867.2,276.4L870.2,276.8L874.5,275.4L877.0,272.3L877.3,268.9L876.2,266.4L874.2,265.1L868.7,263.4L866.4,260.9L859.6,240.5L858.5,238.8L856.9,237.7L852.5,237.7L827.4,242.9L824.9,243.9L822.0,246.4L816.5,247.8Z","label":{"cx":849.2,"cy":252.1,"w":64.3,"h":41.0,"r":13.1}},"MA":{"d":"M942.3,169.3L940.0,171.5L939.9,174.4L942.0,176.4L945.0,176.4L947.0,174.4L947.0,171.1L945.3,169.3ZM935.9,165.9L934.2,161.9L928.1,155.4L926.6,147.3L925.3,145.9L923.4,145.3L920.6,146.1L915.7,149.5L913.0,150.7L889.0,156.2L886.1,158.7L885.0,163.0L885.1,168.1L885.9,170.9L887.8,172.7L890.7,173.3L896.8,172.8L909.7,169.7L917.3,168.7L920.2,169.4L926.1,173.5L930.2,174.1L932.4,173.2L934.5,171.3L935.7,168.7Z","label":{"cx":896.8,"cy":163.5,"w":51.9,"h":31.0,"r":9.5}},"MI":{"d":"M689.1,123.1L683.4,122.5L679.8,123.9L678.3,126.0L674.8,133.8L672.7,140.7L671.3,141.8L665.0,143.6L663.3,145.6L662.1,148.7L659.3,163.5L659.1,173.9L660.0,179.7L663.7,189.2L665.0,194.4L664.9,202.1L661.8,214.4L662.6,217.5L664.7,219.0L667.7,219.2L685.3,217.4L698.6,217.1L714.5,214.0L716.8,212.4L718.5,210.0L722.0,201.2L729.9,186.6L730.3,183.0L729.6,178.7L724.8,163.5L722.2,159.5L719.4,158.1L715.9,158.4L712.9,160.2L707.6,166.0L706.1,166.5L705.0,165.9L705.2,163.6L709.3,154.9L710.4,149.2L710.0,141.5L706.8,131.8L705.3,130.0L702.8,128.4ZM592.4,112.4L593.5,115.4L596.8,117.5L621.9,123.8L625.2,125.2L630.7,129.9L635.0,137.9L637.6,139.0L640.2,137.5L644.8,129.9L649.1,126.4L660.0,121.3L672.1,117.4L686.2,117.2L689.6,116.6L691.7,115.0L692.4,111.9L691.6,107.0L689.8,104.6L687.0,103.9L679.9,104.4L675.0,100.9L672.7,100.2L659.1,102.8L648.6,107.7L645.2,108.1L641.9,107.6L638.7,106.1L632.2,101.2L626.0,98.6L624.9,96.8L624.4,91.2L623.1,90.0L621.7,89.8L617.4,91.7L607.1,100.9L595.5,106.9L593.2,109.5Z","label":{"cx":691.5,"cy":191.1,"w":72.0,"h":98.2,"r":26.7}},"MN":{"d":"M481.3,58.5L480.2,60.1L479.9,62.1L480.5,79.1L483.7,92.0L485.9,114.4L488.5,125.2L488.3,128.4L485.6,134.4L485.2,137.2L486.1,140.0L489.2,145.4L490.1,148.7L490.4,178.7L491.4,183.3L493.2,184.1L500.4,183.0L518.5,183.1L530.4,185.5L537.5,185.8L555.6,185.7L563.4,183.4L569.5,184.6L573.7,184.8L577.6,183.5L578.6,182.0L578.9,179.6L578.1,176.4L576.6,173.9L565.2,163.9L556.9,157.9L554.4,154.7L552.8,148.7L552.4,133.9L553.6,130.8L558.5,124.2L559.8,114.0L561.6,110.1L581.9,89.9L593.4,82.1L594.7,79.5L594.0,77.0L590.8,75.2L580.4,74.0L571.8,75.4L569.5,75.2L547.1,65.6L542.8,65.0L534.2,65.7L526.1,63.8L523.0,62.5L520.7,60.8L517.5,54.1L516.5,53.2L513.2,56.3L511.1,57.1L486.1,57.2L483.0,57.7Z","label":{"cx":522.8,"cy":102.9,"w":116.8,"h":135.3,"r":38.6}},"MS":{"d":"M645.5,381.3L613.3,383.3L608.8,384.6L605.2,388.1L604.4,390.3L603.9,395.6L597.9,401.4L593.4,409.6L592.3,413.2L592.7,424.6L592.2,435.6L595.1,446.5L595.4,449.9L594.4,453.7L589.3,462.2L587.5,466.5L586.7,472.2L587.6,476.5L589.5,478.5L593.3,479.3L604.3,479.3L614.3,478.0L619.6,478.7L622.1,481.2L623.6,487.5L625.2,490.6L627.2,492.7L629.7,493.7L638.6,492.0L648.3,491.3L650.6,489.9L651.7,486.9L651.7,480.4L649.6,469.4L649.1,458.4L645.4,442.2L645.9,437.5L649.2,431.5L649.5,424.1L649.4,394.1L648.2,383.2L647.2,381.9Z","label":{"cx":621.4,"cy":420.3,"w":65.8,"h":114.4,"r":28.6}},"MO":{"d":"M505.8,256.1L504.8,258.9L505.8,263.0L508.6,267.6L513.8,273.6L515.8,282.5L521.2,290.1L522.4,293.1L522.9,324.4L523.6,327.2L526.0,330.9L526.6,333.3L524.3,344.5L524.6,348.1L525.8,350.6L527.4,351.6L530.0,352.0L546.0,352.0L548.9,351.5L553.0,348.9L555.3,348.5L567.6,350.7L578.4,350.5L585.4,348.7L591.9,349.7L601.8,349.9L604.8,350.5L606.3,351.7L607.5,357.9L609.2,359.8L611.1,360.4L613.7,360.2L617.1,358.2L618.7,355.4L620.6,348.7L624.9,342.4L625.2,339.7L624.4,336.4L620.7,329.3L618.5,322.2L616.8,319.1L614.8,316.9L607.8,311.8L604.3,307.3L603.6,304.5L604.1,296.9L603.3,293.2L602.1,291.8L596.1,288.2L591.4,281.2L582.7,271.2L580.4,266.4L578.6,257.9L576.8,255.2L575.0,254.0L572.3,253.3L560.4,253.1L555.5,253.5L550.2,255.8L542.3,254.5L508.6,254.8Z","label":{"cx":561.8,"cy":309.8,"w":122.0,"h":108.2,"r":39.5}},"MT":{"d":"M186.2,27.6L182.6,40.5L182.3,48.1L186.0,64.2L193.8,78.0L198.2,83.8L199.3,86.1L199.0,89.6L195.5,100.1L195.4,106.5L197.1,109.0L203.0,110.7L204.7,112.2L207.1,121.5L208.9,126.2L214.2,134.2L217.7,137.7L220.7,139.1L224.5,139.9L236.3,139.9L245.3,137.0L251.9,133.6L255.9,133.1L305.0,139.9L352.2,144.7L361.1,144.5L363.5,143.5L364.9,142.0L365.8,139.1L367.2,125.3L368.5,102.9L372.1,65.3L372.0,55.9L371.2,53.5L370.0,52.1L366.8,51.1L337.9,48.4L288.3,42.0L248.3,35.9L193.5,25.3L189.0,25.4Z","label":{"cx":248.8,"cy":84.3,"w":190.6,"h":120.6,"r":48.6}},"NE":{"d":"M360.2,195.3L359.5,198.3L358.2,217.8L357.0,226.8L357.0,233.5L357.7,236.9L359.8,239.2L363.6,240.5L371.7,241.1L380.5,240.4L388.6,243.4L390.4,246.5L392.3,263.4L393.5,264.9L399.7,264.8L404.1,266.8L408.4,267.3L416.9,267.2L424.4,265.7L430.6,267.9L436.0,268.3L453.6,268.1L462.4,265.8L466.9,265.6L470.2,266.3L475.1,269.2L479.9,269.7L502.7,269.6L505.9,268.8L507.4,267.2L507.5,263.0L502.8,251.6L500.9,243.3L498.7,239.2L498.4,231.1L493.0,215.4L491.0,211.3L488.8,208.3L485.5,205.4L481.8,203.2L474.6,200.9L463.7,200.6L455.6,197.6L451.3,196.9L426.5,195.9L408.9,196.2L401.7,194.6L376.9,193.3L367.4,192.2L362.9,192.8Z","label":{"cx":443.7,"cy":232.6,"w":152.0,"h":78.2,"r":36.2}},"NV":{"d":"M87.5,170.5L84.7,172.5L82.9,176.3L71.1,222.1L68.8,233.5L69.5,241.1L72.3,246.8L135.6,341.6L138.0,344.6L140.3,346.4L142.7,347.1L145.3,346.8L146.5,345.9L146.8,344.4L145.0,339.2L145.0,337.1L148.8,329.8L151.4,328.3L156.6,328.9L159.0,328.5L160.9,326.5L162.2,322.6L177.5,242.1L184.0,211.1L186.0,198.3L185.7,193.8L184.1,191.6L180.5,190.1L121.5,177.4L94.4,170.7L90.1,170.1Z","label":{"cx":126.3,"cy":232.1,"w":118.2,"h":179.2,"r":52.8}},"NH":{"d":"M904.9,92.0L903.2,92.3L901.7,93.9L900.0,101.0L900.9,106.2L904.5,113.3L903.6,114.1L898.9,115.6L897.2,117.7L896.8,126.8L895.4,135.8L896.9,151.2L898.3,153.5L900.8,154.4L912.6,152.5L917.7,150.8L923.3,146.2L925.0,143.7L925.6,141.5L924.8,137.8L919.3,128.2L909.3,96.8L907.2,93.2Z","label":{"cx":909.2,"cy":139.6,"w":31.9,"h":64.3,"r":13.7}},"NJ":{"d":"M870.8,196.2L868.3,197.0L866.7,198.4L864.4,204.0L864.0,208.7L864.5,212.9L865.7,216.1L869.0,221.3L869.6,224.0L868.6,227.3L863.9,234.6L863.2,238.7L864.4,242.2L867.1,244.7L872.1,246.5L877.2,246.9L879.8,246.2L881.9,244.5L886.3,236.4L887.7,230.2L887.6,218.8L886.7,215.9L883.5,211.1L884.7,204.1L883.7,200.8L881.8,199.0L878.2,197.4L874.0,196.3Z","label":{"cx":876.4,"cy":234.5,"w":25.7,"h":51.9,"r":10.4}},"NM":{"d":"M257.0,324.7L255.4,326.7L254.6,329.8L251.0,354.1L247.1,386.0L241.0,426.5L238.4,447.9L238.6,452.5L239.6,455.1L243.6,457.2L251.0,458.0L253.9,456.5L257.0,451.0L259.5,449.4L282.1,450.7L285.7,450.3L291.0,448.1L293.6,447.6L351.2,452.9L354.3,452.8L356.5,451.8L358.3,448.7L359.6,441.8L360.9,421.3L363.5,397.9L364.7,372.7L366.2,355.5L368.1,342.6L368.0,339.0L367.0,336.4L364.3,334.9L353.6,333.4L343.1,332.9L303.6,328.9L262.6,323.7L259.4,323.7Z","label":{"cx":305.5,"cy":387.4,"w":130.6,"h":135.8,"r":58.6}},"NY":{"d":"M903.3,199.4L902.0,198.1L899.6,197.6L892.1,199.9L887.7,203.0L886.8,204.9L887.1,206.7L888.5,208.3L890.8,208.9L897.3,207.2L902.7,203.5L903.7,201.2ZM871.2,107.7L869.3,106.7L866.8,106.7L851.1,110.3L845.9,112.1L841.8,115.1L836.8,121.0L828.7,133.9L828.4,137.7L830.4,145.3L829.7,148.9L827.1,152.1L821.4,156.8L818.2,158.6L814.4,159.7L803.4,160.0L795.3,161.4L790.7,163.0L787.9,164.8L786.6,166.6L786.2,168.8L787.7,174.9L787.6,177.7L786.0,181.0L779.0,190.3L778.5,193.3L779.7,195.7L782.6,197.0L787.7,196.8L813.0,192.3L844.9,185.6L850.6,184.9L855.3,186.1L863.3,192.9L873.5,197.9L881.1,199.4L884.3,198.8L886.5,197.6L888.2,194.7L888.6,189.7L887.4,179.7L883.6,163.4L885.0,155.8L884.7,152.0L882.3,142.6L877.9,133.4L875.6,118.7Z","label":{"cx":856.8,"cy":154.9,"w":111.5,"h":94.4,"r":27.4}},"NC":{"d":"M879.5,328.2L878.0,325.9L872.8,323.0L873.1,317.4L872.0,314.6L869.5,312.9L865.4,312.3L859.2,313.0L835.4,318.0L802.0,324.1L770.2,328.9L766.7,330.6L761.4,336.8L757.4,340.4L747.0,346.0L738.1,354.1L728.0,360.4L722.2,367.5L721.4,370.7L722.6,372.2L725.8,373.0L739.6,372.0L748.2,369.8L762.0,363.8L779.1,362.5L782.9,363.5L788.9,367.1L791.6,367.9L804.4,366.8L809.2,367.4L813.9,369.8L830.6,381.2L834.9,382.6L839.6,382.1L843.3,380.7L845.9,378.7L851.6,369.3L856.8,363.7L860.8,360.6L868.3,356.8L870.2,355.2L870.8,352.3L868.7,346.7L868.7,343.9L869.9,342.0L874.4,339.2L877.1,336.3L879.4,331.7Z","label":{"cx":832.0,"cy":347.4,"w":160.6,"h":71.5,"r":28.8}},"ND":{"d":"M372.6,54.9L371.1,62.4L370.6,73.9L367.0,110.1L367.2,119.0L368.1,121.3L369.5,122.6L376.5,124.5L394.6,126.1L417.0,127.2L433.7,127.3L445.1,128.6L467.5,128.6L478.4,126.2L486.9,126.9L488.6,125.9L489.1,120.6L485.9,108.7L485.3,99.2L483.9,93.6L484.0,86.7L481.1,74.3L480.5,62.5L479.7,60.1L478.0,58.4L474.7,57.7L468.3,59.6L464.2,59.9L461.3,59.3L456.8,56.6L453.6,55.9L437.0,55.8L429.1,57.0L421.7,55.0L412.7,54.9L405.7,55.7L399.7,53.6L381.7,52.5L375.3,52.9Z","label":{"cx":442.2,"cy":92.0,"w":122.9,"h":76.7,"r":36.3}},"OH":{"d":"M765.8,203.7L762.8,202.6L758.6,203.5L754.4,206.1L745.7,213.3L737.2,216.5L732.4,216.8L719.6,214.0L713.9,213.6L698.7,216.0L696.1,216.9L694.5,218.1L693.4,221.7L693.9,228.7L696.4,246.8L698.1,265.9L699.4,274.3L701.0,277.0L712.1,283.4L716.7,285.0L722.9,285.8L734.1,285.7L742.4,288.9L744.5,288.6L746.6,287.2L748.0,284.8L751.1,275.9L758.2,267.1L766.4,259.9L768.3,256.8L769.5,252.6L770.4,246.8L771.2,227.8L768.0,208.8L767.1,205.7Z","label":{"cx":729.6,"cy":249.7,"w":79.1,"h":88.2,"r":33.0}},"OK":{"d":"M367.9,338.0L367.2,340.8L367.7,344.1L369.5,346.3L372.3,347.6L395.5,349.7L412.2,350.0L418.3,350.9L421.3,352.3L422.8,355.2L423.5,360.4L421.8,370.3L421.8,390.3L422.3,394.9L423.6,397.4L425.3,399.0L432.4,401.8L437.9,405.3L441.8,406.5L452.2,407.9L474.2,416.4L483.2,415.2L492.3,416.5L501.3,414.8L510.9,414.6L514.7,415.1L520.8,417.4L523.5,417.8L525.8,417.2L527.2,415.5L528.0,409.8L527.8,372.2L524.4,343.8L523.5,341.5L521.8,340.1L516.1,339.3L457.5,339.3L452.8,339.7L445.7,341.4L436.4,338.5L422.3,338.5L414.3,340.0L407.3,337.1L396.5,337.0L388.8,338.5L383.7,336.0L378.4,335.5L371.0,335.9L369.1,336.6Z","label":{"cx":489.9,"cy":377.4,"w":161.5,"h":83.4,"r":38.6}},"OR":{"d":"M48.3,58.8L45.7,62.5L42.0,73.4L28.4,106.3L15.9,127.7L14.9,131.5L13.9,142.0L14.1,146.2L15.2,149.0L17.1,150.8L20.5,152.2L67.2,165.6L92.0,172.0L128.7,180.4L132.8,180.7L135.9,179.7L138.0,176.2L144.6,147.3L148.1,136.8L148.2,124.4L160.5,106.7L163.1,101.5L163.2,97.3L161.1,93.0L158.3,90.3L154.8,88.7L129.6,82.5L102.0,81.7L93.4,80.5L82.9,77.6L71.1,76.7L68.5,75.5L66.5,73.5L64.4,64.4L61.6,60.6L58.1,58.7L54.3,57.6L51.1,57.6Z","label":{"cx":97.7,"cy":126.8,"w":150.6,"h":124.4,"r":45.9}},"PA":{"d":"M865.6,193.3L861.3,187.9L858.0,185.1L854.4,183.8L849.7,183.6L844.0,184.2L786.8,195.4L782.5,195.5L775.7,194.2L771.2,195.8L767.4,199.9L766.6,202.6L766.5,205.9L772.8,244.9L774.7,251.0L776.7,252.6L780.1,252.7L825.8,244.7L855.4,238.3L859.2,236.9L866.2,232.9L870.6,228.6L872.0,223.5L871.2,220.3L867.1,213.9L865.8,210.6L865.7,206.3L867.1,197.8Z","label":{"cx":830.6,"cy":215.4,"w":106.7,"h":70.5,"r":28.4}},"RI":{"d":"M918.5,168.0L916.8,168.7L915.9,169.8L915.5,174.4L917.2,180.9L918.5,182.2L920.2,182.5L921.9,181.8L923.3,179.8L923.8,173.0L922.1,169.2L920.4,168.1Z","label":{"cx":919.2,"cy":171.6,"w":9.5,"h":16.7,"r":4.8}},"SC":{"d":"M744.5,369.9L742.3,372.3L741.0,375.0L741.0,377.3L742.3,379.7L749.6,385.1L756.8,393.6L767.1,401.9L778.9,413.5L791.4,430.3L793.1,431.8L795.1,432.5L798.2,432.0L801.7,429.5L807.7,422.1L822.4,406.7L824.7,403.1L827.1,395.5L831.2,387.9L832.2,384.6L831.8,381.0L829.4,377.8L820.6,371.2L813.9,367.1L810.6,366.0L806.8,365.6L793.0,366.4L790.3,365.4L785.1,362.1L782.4,361.3L770.1,361.9L757.2,363.6L751.0,366.0Z","label":{"cx":797.7,"cy":393.6,"w":93.4,"h":72.9,"r":27.1}},"SD":{"d":"M366.6,125.6L365.6,129.2L360.8,182.5L361.2,189.0L362.1,190.9L363.6,192.3L367.0,193.3L382.2,194.7L395.6,194.2L404.1,195.8L412.6,195.7L420.0,194.3L425.0,196.7L428.9,197.2L439.8,197.1L450.1,195.0L452.7,196.0L458.1,201.0L462.2,202.7L473.2,202.4L484.1,204.6L487.0,204.0L489.2,202.0L490.5,197.3L489.7,188.2L490.7,180.6L490.8,171.1L490.4,166.4L488.3,159.1L488.0,153.9L489.7,143.0L488.2,137.2L487.7,131.4L486.2,129.3L481.7,128.3L464.6,128.2L453.8,130.1L447.2,127.7L442.2,127.3L430.8,127.3L423.9,128.6L416.9,126.0L388.9,124.8L377.4,123.5L370.0,123.7L368.0,124.4Z","label":{"cx":405.1,"cy":160.1,"w":130.6,"h":82.0,"r":34.6}},"TN":{"d":"M764.4,332.2L762.8,330.3L759.5,329.8L707.7,336.6L684.9,338.5L678.8,340.1L671.4,339.4L664.3,339.6L651.1,341.7L643.6,344.8L636.5,345.9L632.1,347.7L625.7,347.1L622.2,347.5L620.2,348.8L618.8,351.0L613.9,366.4L611.4,372.3L610.7,376.0L611.2,380.1L612.5,382.6L614.3,383.6L619.5,382.0L626.2,383.0L632.4,383.0L647.1,382.0L667.6,379.4L689.6,378.2L716.6,374.9L720.8,372.4L729.5,362.3L738.8,356.3L749.7,346.6L760.9,340.4L763.8,336.4Z","label":{"cx":701.5,"cy":356.9,"w":155.4,"h":55.8,"r":20.5}},"TX":{"d":"M368.7,347.5L366.6,349.1L365.7,352.3L364.6,366.0L365.4,375.9L363.3,381.8L362.0,404.1L361.0,412.2L361.7,420.7L359.6,426.2L358.2,446.0L357.0,449.6L353.9,451.4L347.9,451.7L296.0,446.7L292.9,447.3L290.8,448.6L289.8,450.7L290.3,453.3L295.1,460.9L306.3,473.5L314.3,481.0L317.3,484.7L323.5,495.3L322.9,501.9L323.7,505.1L325.9,508.4L329.3,511.7L343.1,521.1L346.4,522.4L349.3,522.7L352.0,522.1L354.5,520.4L361.9,510.2L366.5,506.9L370.3,506.2L383.6,507.9L386.3,509.1L391.2,513.3L399.5,522.8L401.8,527.1L409.0,544.1L416.9,555.5L423.2,562.6L426.6,575.2L430.7,584.2L432.9,587.5L436.6,590.1L448.9,595.6L458.0,597.5L465.5,600.7L469.0,600.7L471.0,598.9L471.6,595.6L468.4,580.9L468.2,574.7L471.3,559.5L473.0,556.1L490.9,538.9L494.2,537.6L500.4,537.2L503.7,536.4L509.4,533.5L514.6,529.8L520.4,523.5L521.9,516.2L522.7,514.9L524.1,514.6L530.4,515.4L535.1,514.5L540.4,512.0L542.9,508.8L543.5,505.7L543.0,499.6L547.4,486.1L547.8,479.4L546.1,472.3L535.3,449.6L537.0,438.9L537.0,427.0L536.3,423.2L535.2,421.6L533.4,420.5L516.1,413.6L505.6,413.3L491.8,415.0L483.7,414.2L474.6,414.5L462.4,411.5L455.4,407.7L445.1,405.7L429.8,399.7L424.7,395.7L422.5,390.7L421.4,377.5L423.1,370.2L423.1,356.5L422.7,352.9L421.3,350.7L418.7,349.6L413.6,349.3L402.7,350.8L395.4,348.0L374.6,347.0Z","label":{"cx":453.7,"cy":479.9,"w":260.2,"h":255.4,"r":68.6}},"UT":{"d":"M187.9,193.3L186.0,195.3L184.7,199.7L172.3,261.1L165.4,298.3L165.0,304.0L165.8,307.3L167.1,308.7L169.3,309.8L187.8,313.4L248.7,323.1L252.4,323.3L254.8,322.6L257.0,319.9L258.6,313.1L268.5,239.2L268.6,234.0L267.8,230.8L266.6,229.4L264.3,228.5L243.0,225.2L239.5,224.3L237.4,223.1L236.5,221.6L236.2,219.6L237.1,204.6L236.2,201.8L234.1,200.1L228.7,198.8L191.2,192.7Z","label":{"cx":217.3,"cy":271.2,"w":104.4,"h":132.0,"r":46.7}},"VT":{"d":"M897.2,99.9L891.6,100.3L879.3,103.5L873.9,106.4L872.5,108.0L871.8,109.9L872.0,113.4L874.5,121.5L875.3,129.6L876.5,134.4L881.5,144.9L883.9,154.0L885.3,155.9L887.5,156.8L891.1,156.9L894.6,155.9L896.4,154.5L897.5,151.9L897.4,147.5L895.5,142.0L897.5,131.0L898.0,122.0L899.1,118.2L902.7,111.5L903.2,108.7L902.7,105.4L901.3,102.5L899.5,100.7Z","label":{"cx":886.4,"cy":114.4,"w":33.4,"h":58.1,"r":12.8}},"VA":{"d":"M871.4,283.4L868.2,278.7L864.8,277.8L862.7,278.4L860.6,280.1L857.4,285.6L855.4,285.8L853.5,284.1L849.6,277.8L841.9,273.8L840.4,272.4L839.6,270.0L839.6,262.8L837.6,259.6L832.5,257.4L819.3,254.2L816.4,254.2L814.4,255.9L810.7,263.5L801.8,276.4L799.8,278.2L795.5,280.5L793.7,282.5L789.2,292.6L786.9,300.6L784.5,303.8L774.6,309.9L769.1,312.1L763.9,312.9L755.8,311.5L751.5,312.9L747.0,316.4L742.9,321.2L739.7,326.6L739.4,330.4L741.5,332.6L744.9,333.2L762.5,330.2L774.9,329.4L815.8,323.2L848.7,317.0L866.7,312.9L869.1,311.7L870.4,310.2L870.8,308.2L870.3,306.3L867.9,304.0L860.4,301.7L859.3,300.2L859.2,298.3L861.2,294.8L870.9,288.0L871.8,286.1Z","label":{"cx":823.0,"cy":294.5,"w":135.3,"h":81.0,"r":27.0}},"WA":{"d":"M50.5,7.3L49.4,9.7L49.1,12.9L50.3,20.5L50.3,30.0L51.9,41.5L51.2,44.7L48.4,50.7L48.2,53.1L50.1,55.8L58.1,60.5L61.6,63.7L63.2,66.8L64.6,74.1L66.7,77.0L70.1,78.3L80.5,79.0L90.5,81.9L101.5,83.5L105.2,83.3L111.2,80.8L114.3,80.4L122.2,83.4L132.0,84.7L151.0,89.1L154.6,89.4L156.6,88.6L157.5,83.6L160.3,76.2L170.5,31.5L170.8,24.4L170.1,22.0L168.9,20.5L164.8,18.8L136.8,12.0L96.7,1.3L92.1,0.6L88.3,1.7L86.2,4.0L86.0,12.4L85.2,17.6L83.7,21.9L81.8,23.3L77.2,17.5L64.8,12.3L56.3,6.7L52.8,5.9Z","label":{"cx":116.3,"cy":43.8,"w":124.4,"h":90.5,"r":36.5}},"WV":{"d":"M813.5,252.0L810.9,251.0L807.7,251.1L799.3,254.8L797.3,255.2L795.6,254.5L792.2,251.1L790.3,250.4L779.7,251.1L772.8,249.5L770.1,250.2L764.3,258.6L757.0,265.4L754.0,273.6L750.0,278.8L743.7,289.6L742.9,292.2L743.0,295.5L746.0,301.6L749.9,305.9L758.2,312.5L762.1,314.2L767.2,314.1L772.9,313.0L783.3,306.7L785.6,304.6L787.3,302.0L795.8,282.6L802.8,276.9L813.1,264.0L814.5,260.7L815.1,256.9L814.7,253.9Z","label":{"cx":769.1,"cy":289.7,"w":73.4,"h":66.2,"r":21.1}},"WI":{"d":"M559.9,110.9L558.4,113.6L557.2,122.2L551.4,129.3L549.9,133.0L549.9,135.8L551.6,143.0L552.4,154.8L553.2,156.9L555.1,159.2L573.5,173.9L576.2,177.0L578.3,182.5L581.1,197.7L583.1,201.5L589.0,205.8L595.7,207.2L602.0,206.8L607.2,204.4L615.2,205.7L622.8,205.8L634.6,204.7L637.6,203.6L638.9,201.7L639.3,198.7L637.6,184.4L641.4,162.5L642.3,153.0L641.3,149.7L637.2,144.5L634.0,131.2L632.4,128.2L628.3,124.9L624.2,122.7L598.1,116.1L578.7,105.5L573.7,105.9Z","label":{"cx":603.3,"cy":153.4,"w":94.4,"h":102.9,"r":35.1}},"WY":{"d":"M249.4,133.0L247.8,136.4L234.9,215.9L234.9,221.0L236.3,224.0L239.8,225.7L254.0,228.4L304.0,234.8L337.4,238.1L347.9,237.3L353.2,239.1L355.8,238.1L357.1,235.7L358.0,230.2L360.9,190.1L363.4,167.3L364.4,151.1L364.1,148.0L362.9,146.0L360.9,144.8L356.9,144.0L321.7,140.8L257.8,131.9L252.3,131.6Z","label":{"cx":304.0,"cy":186.3,"w":130.6,"h":109.1,"r":48.6}}}};
+/* ===== app state ===== */
+const S={view:store_get("camp-view")||"tiles",snap:{cfg:{phase:"platform",event:null,revealed:0,results:null},parties:[]},me:null,tab:"standings",sel:null,admin:null,imgs:{},odds:{},fresh:null,teacherTab:"run"};
+try{const m=JSON.parse(sget("camp-me")||"null");if(m)S.me=m}catch(e){}
+S.admin=sget("camp-admin")||null;
+const partyById=id=>S.snap.parties.find(p=>p.id===id);
+const pname=p=>p?(p.name||p.label||"Unnamed party"):"?";
+const effParties=()=>{ // snapshot parties, with the logged-in party's local edits applied
+ if(!S.me)return S.snap.parties;
+ return S.snap.parties.map(p=>p.id===S.me.party.id?{...p,name:S.me.party.name,color:S.me.party.color,emoji:S.me.party.emoji,stances:S.me.party.stances,focus:S.me.party.focus}:p)};
+async function fetchState(){
+ try{const j=await api("GET","/state");S.snap=j;if(S.me){const mine=j.parties.find(p=>p.id===S.me.party.id);if(mine){S.me.party.funds=mine.funds;S.me.party.spent=mine.spent;S.me.party.pieces=mine.pieces}}
+  S.err=null}catch(e){S.err=e.message}
+ refresh()}
+function recompute(){const ps=effParties();S.odds=allOdds(ps,S.snap.cfg)}
+let timer;function startPolling(){clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)fetchState()},MODE==="demo"?2500:7000)}
+
+/* ===== router ===== */
+const R=()=>{const h=location.hash.replace(/^#\/?/,"")||"";return h.split("/")[0]||"home"};
+function go(r){location.hash="#/"+r}
+window.addEventListener("hashchange",()=>{render()});
+function topbar(){
+ const r=R();const link=(h,t)=>`<a href="#/${h}" class="${r===h?"on":""}">${t}</a>`;
+ const demo=MODE==="demo"?`<div class="demo">DEMO MODE · nothing here is shared yet. Everything you try stays in this browser. Teacher key: <b>demo</b> · Team codes: <b>DEMO-1001</b> to <b>DEMO-1006</b></div>`:"";
+ return `${demo}<header class="top"><div class="wrap"><a class="logo" href="#/board">Campaign HQ <i>LIVE</i></a><nav class="nav">${link("board","The Map")}${link(S.me?"hq":"home",S.me?"My Party":"Join")}${link("teacher","Teacher")}</nav></div></header>`}
+function phaseBar(){const P=[["platform","1 · Build platform"],["campaign","2 · Campaign"],["election","3 · Election night"],["done","4 · Debrief"]];const i=P.findIndex(p=>p[0]===S.snap.cfg.phase);return `<div class="phases">${P.map((p,k)=>`<div class="${k===i?"on":k<i?"past":""}">${p[1]}</div>`).join("")}</div>`}
+function eventBar(){const e=EVENTS.find(x=>x.id===S.snap.cfg.event);return e?`<div class="ticker"><div class="wrap"><b>BREAKING</b><span>${e.icon} ${esc(e.name)} — ${esc(e.desc)}</span></div></div>`:""}
+
+/* ===== render dispatcher ===== */
+function render(){
+ const r=R();const app=$("#app");
+ if(MODE==="setup"&&r!=="teacher"){app.innerHTML=topbar()+`<div class="home"><h1>Almost <span>ready</span></h1><p>This site isn't connected to its database yet. Your teacher will finish setup.</p></div>`;return}
+ recompute();S.phaseSeen=S.snap.cfg.phase;
+ const EV=()=>`<div class="evwrap">${eventBar()}</div>`;
+ if(r==="board")app.innerHTML=topbar()+EV()+boardView();
+ else if(r==="hq"&&S.me)app.innerHTML=topbar()+EV()+hqView();
+ else if(r==="teacher")app.innerHTML=topbar()+EV()+teacherView();
+ else app.innerHTML=topbar()+homeView();
+ afterRender()}
+function refresh(){ // called by the poller: update only what is safe to touch
+ recompute();const r=R();
+ if(r==="board"){const sel=$(".board");if(sel){$("#mapPane").innerHTML=mapPane();$("#sidePane").innerHTML=sidePane();$(".phasewrap").innerHTML=phaseBar();const ev=$(".evwrap");if(ev)ev.innerHTML=eventBar();afterRender();return}}
+ if(r==="hq"&&S.me){if(S.phaseSeen!==S.snap.cfg.phase){render();return}const ev=$(".evwrap");if(ev)ev.innerHTML=eventBar();const l=$("#hqLive");if(l)l.innerHTML=hqLive();const c=$("#hqPieces");if(c)c.innerHTML=hqPieces();const lk=$("#hqLockMsg");if(lk)lk.innerHTML=hqLockMsg();return}
+ if(r==="teacher"&&S.admin){const ev=$(".evwrap");if(ev)ev.innerHTML=eventBar();const ph=$(".phasewrap");if(ph)ph.innerHTML=phaseBar();const t=$("#tDyn");if(t&&!(document.activeElement&&t.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))){t.innerHTML=teacherDyn()}afterRender();return}
+ if(r==="home"||!r){return}
+}
+function popHover(){if(!S.hov)return;const p=$('#shapes path.sp[data-st="'+S.hov+'"]');if(p){p.classList.add("hot");p.parentNode.appendChild(p)}}
+document.addEventListener("mouseover",e=>{const p=e.target.closest&&e.target.closest("path.sp");if(p&&S.hov!==p.dataset.st){$$("#shapes path.hot").forEach(x=>x.classList.remove("hot"));S.hov=p.dataset.st;p.classList.add("hot");p.parentNode.appendChild(p)}});
+document.addEventListener("mouseout",e=>{if(e.target.closest&&e.target.closest("path.sp")&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest("path.sp"))){S.hov=null;$$("#shapes path.hot").forEach(x=>x.classList.remove("hot"))}});
+function afterRender(){popHover();
+ $$("[data-img]").forEach(async el=>{const id=el.dataset.img;if(S.imgs[id]){el.src=S.imgs[id];return}
+  try{const j=await api("GET","/img/"+id);S.imgs[id]=j.img;el.src=j.img}catch(e){}})}
+
+/* ===== HOME ===== */
+function homeView(){return `<div class="home"><h1>Run for <span>President</span></h1>
+<p>Build a political party, take a stand on the issues that divide the country, and watch the electoral map react. Then campaign, and see if the voters buy it.</p>
+<div class="card" style="margin:26px auto;max-width:520px;text-align:left"><div class="lbl">Enter your party code</div>
+<input id="codeIn" class="codeIn" type="text" placeholder="EAGLE-1234" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24">
+<div class="err" id="codeErr"></div><button class="btn" id="codeGo" style="width:100%;margin-top:6px">Open my campaign</button></div>
+<p><a href="#/board">Just watching? See the live map →</a></p>
+<details class="card" style="text-align:left;margin-top:26px"><summary class="lbl" style="cursor:pointer">How the map decides</summary>${howItWorks()}</details></div>`}
+function howItWorks(){return `<p style="font-size:16px">Every state has its own mix of voters. Each state cares about some issues more than others, and its voters lean toward certain positions. The model uses real polling on the issues plus 2024 results to build those profiles. It is a simulation, not a prediction.</p>
+<ul style="font-size:16px;color:var(--mute)"><li><b style="color:#fff">Match:</b> the closer your stance is to where a state's voters lean, and the more that state cares about the issue, the better you do.</li><li><b style="color:#fff">Focus:</b> pick 3 issues to campaign on. You get a bonus in states where those issues are a top-3 concern.</li><li><b style="color:#fff">Clarity:</b> parties that say "no strong opinion" on almost everything get a penalty.</li><li><b style="color:#fff">Campaign pieces:</b> buttons, T-shirts, and commercials your teacher scores will nudge states that care about the issue you target.</li><li><b style="color:#fff">Luck:</b> a state at 60% still goes the other way 4 times in 10. On election night the dice get rolled.</li></ul>`}
+
+/* ===== BOARD ===== */
+function boardView(){return `<div class="wrap"><div class="phasewrap">${phaseBar()}</div><div class="board"><div id="mapPane">${mapPane()}</div><div id="sidePane">${sidePane()}</div></div></div>`}
+function resState(){const c=S.snap.cfg;if(!c.results||!(c.phase==="election"||c.phase==="done"))return null;
+ const all=c.results,r1=all.filter(r=>r.round!==2),rev=all.slice(0,c.revealed);
+ return {all,r1,rev1:rev.filter(r=>r.round!==2),rev2:rev.filter(r=>r.round===2),runoff:all.some(r=>r.round===2),r1done:c.revealed>=r1.length}}
+const tally=list=>{const ev={};list.forEach(r=>ev[r.w]=(ev[r.w]||0)+ST_BY[r.st].ev);return ev}
+function mapPane(){
+ const cfg=S.snap.cfg,R2=resState(),called={},ro=R2&&R2.rev2.length>0;
+ if(R2){R2.rev1.forEach(r=>called[r.st]={...r,r:1});R2.rev2.forEach(r=>called[r.st]={...r,r:2})}
+ const parties=effParties();const byId={};parties.forEach(p=>byId[p.id]=p);
+ const latest=R2?(cfg.results[cfg.revealed-1]||{}).st:null;
+ const info={};
+ STATES.forEach(s=>{
+  const o=S.odds[s.ab]||[],lead=o[0];let bg="",ink="",cls="",upset=false;
+  const c=called[s.ab];
+  if(R2&&c&&(c.r===2||!ro)){const w=byId[c.w];bg=w?w.color:"#888";ink=inkOn(bg);if(s.ab===latest&&S.fresh===s.ab)cls+=" fresh";if((c.p[c.w]||0)<.3)upset=true}
+  else if(R2&&c&&ro){const w=byId[c.w];bg=mixHex(w?w.color:"#888","#17213f",.5);ink=inkOn(bg);cls+=" pending"}
+  else if(lead){const pc=clamp((lead.p-.3)/.55,0,1);bg=mixHex(byId[lead.id].color,"#17213f",.35+.65*pc);ink=inkOn(bg);if(lead.p<.45)cls+=" toss";if(R2)cls+=" pending"}
+  else{cls+=" none"}
+  if(S.sel===s.ab)cls+=" sel";
+  info[s.ab]={bg,ink,cls,upset}});
+ const useGeo=GEO&&S.view==="map";
+ const tile=(s,grid)=>{const x=info[s.ab];return `<button class="t${x.cls}${x.upset?" upset":""}" data-st="${s.ab}" style="${grid?`grid-column:${s.c+1};grid-row:${s.r+1};`:""}${x.bg?`background:${x.bg};color:${x.ink}`:""}" title="${esc(s.n)}"><b>${s.ab}</b><small>${s.ev}</small></button>`};
+ let body;
+ if(useGeo){
+  const [bx,by,bw,bh]=GEO.box,pad=6;
+  const order=STATES.map(s=>s.ab).sort((a,b)=>(S.sel===a)-(S.sel===b));
+  const paths=order.map(ab=>{const g=GEO.shapes[ab],x=info[ab];if(!g)return "";return `<path class="sp${x.cls}" data-st="${ab}" d="${g.d}" style="${x.bg?`fill:${x.bg}`:""}"><title>${esc(ST_BY[ab].n)}</title></path>${x.cls.includes("toss")?`<path d="${g.d}" fill="url(#hatch)" pointer-events="none"/>`:""}`}).join("");
+  const labels=STATES.map(s=>{const g=GEO.shapes[s.ab];if(!g||!g.label||SMALL.includes(s.ab))return "";const x=info[s.ab],l=g.label;if(l.r<7)return "";const big=l.r>13;
+   return `<text class="sl" x="${l.cx.toFixed(1)}" y="${(l.cy+(big?-1:4)).toFixed(1)}" fill="${x.ink||"#6f82b3"}" font-size="${big?15:11}">${s.ab}${x.upset?"!":""}</text>${big?`<text class="sl" x="${l.cx.toFixed(1)}" y="${(l.cy+13).toFixed(1)}" fill="${x.ink||"#6f82b3"}" font-size="11" opacity=".85">${s.ev}</text>`:""}`}).join("");
+  body=`<svg class="usmap" viewBox="${bx-pad} ${by-pad} ${bw+pad*2} ${bh+pad*2}" role="img" aria-label="Map of the United States"><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.5" height="9" fill="#ffffff35"/></pattern></defs><g id="shapes">${paths}</g>${labels}</svg>
+  <div class="lbl" style="margin:8px 0 4px">Small states and DC</div><div class="smallrow">${SMALL.map(ab=>tile(ST_BY[ab],false)).join("")}</div>`}
+ else body=`<div class="map">${STATES.map(s=>tile(s,true)).join("")}</div>`;
+ const legend=R2?`<div class="legend"><span><i style="background:#fff3;border:1px dashed #fff8"></i>Not yet called</span><span>! = upset (winner had under 30%)</span>${ro?`<span>Dim = round 1 result</span>`:""}</div>`
+ :`<div class="legend"><span>Color = who's leading</span><span>Brighter = more confident</span><span><i style="background:repeating-linear-gradient(135deg,#777 0 4px,#bbb 4px 8px)"></i>Striped = toss-up</span><span>Click a state for details</span></div>`;
+ const n1=R2?(ro?R2.rev2.length+" of "+R2.all.filter(r=>r.round===2).length:R2.rev1.length+" of "+R2.r1.length):"";
+ const title=R2?(ro?"Runoff":"Election night"):"The battleground";
+ const vt=GEO?`<div class="vtoggle"><button data-view="map" class="${S.view==="map"?"on":""}">Map</button><button data-view="tiles" class="${S.view==="tiles"?"on":""}">Tiles</button></div>`:"";
+ return `<div class="card mapbox"><div class="row" style="justify-content:space-between;align-items:flex-start"><h2>${title}${R2?` <span class="muted" style="font-size:18px">${n1} states called</span>`:""}</h2>${vt}</div>${!parties.some(inRace)?`<p class="muted">No party has picked positions yet. As teams enter their platforms, the map will fill in.</p>`:""}${body}${legend}</div>`}
+function sidePane(){
+ const t=S.tab;const T=(id,l)=>`<button data-tab="${id}" class="${t===id?"on":""}">${l}</button>`;
+ let body="";if(t==="standings")body=standings();else if(t==="state")body=stateDetail();else body=gallery();
+ return `<div class="card"><div class="tabs">${T("standings","Standings")}${T("state","State")}${T("gallery","Ads")}</div>${body}</div>`}
+function standings(){
+ const parties=effParties().filter(inRace),cfg=S.snap.cfg;
+ if(!parties.length)return `<p class="muted">Waiting for parties to enter their platforms.</p>`;
+ const R2=resState();
+ if(R2){
+  const ro=R2.rev2.length>0,list=ro?R2.rev2:R2.rev1,ev=tally(list);
+  const rows=parties.map(p=>({p,v:ev[p.id]||0})).filter(r=>!ro||r.v>0||R2.all.some(x=>x.round===2&&x.p[r.p.id]!==undefined)).sort((a,b)=>b.v-a.v);const win=rows[0]&&rows[0].v>=270?rows[0]:null;
+  const total=R2.all.filter(r=>r.round===(ro?2:1)).length;
+  let msg="";
+  if(win)msg=`<div class="note" style="border-color:var(--hot);color:#fff;font-size:17px"><b>${esc(pname(win.p))} has reached 270</b> and wins the presidency${cfg.phase!=="done"?" (if the remaining states hold)":""}.</div>`;
+  else if(!ro&&R2.r1done&&R2.runoff){const t=Object.entries(tally(R2.r1)).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>pname(partyById(x[0])));msg=`<div class="note" style="border-color:var(--live);color:#fff;font-size:17px"><b>Nobody reached 270.</b> In the real Electoral College the House of Representatives would decide. Here, the top two (${esc(t[0])} and ${esc(t[1])}) go to a <b>runoff</b> where every state votes again.</div>`}
+  else if(R2.rev1.length===0)msg=`<div class="note">270 needed to win.</div>`;
+  else msg=`<div class="note">270 needed to win. If nobody gets there, the top two parties face a runoff.</div>`;
+  return `<h3>${ro?"Runoff · electoral votes":"Electoral votes called"}</h3><div class="bars">${rows.map(r=>prow(r.p,r.v,`${r.v}`,"EV",r.v/538)).join("")}</div>${msg}${cfg.phase==="done"?upsets():""}`}
+ const ev=projected(S.odds),win=winChances(S.odds,1200);
+ const rows=parties.map(p=>({p,v:ev[p.id]||0,w:win[p.id]||0})).sort((a,b)=>b.v-a.v);
+ return `<h3>Projected electoral votes</h3><div class="bars">${rows.map(r=>prow(r.p,r.v,Math.round(r.v),`${Math.round(r.w*100)}% to win`,r.v/538)).join("")}</div><div class="note">Bars show expected electoral votes (the white line is 270). "To win" is the share of 1,200 simulated elections where that party reached 270.${win.none>.05?` In ${Math.round(win.none*100)}% of them, <b>nobody</b> got to 270.`:""}</div>`}
+function prow(p,v,big,small,frac){return `<div class="pr"><div class="dot" style="background:${p.color}">${esc(p.emoji||"★")}</div><div><div class="pn">${esc(pname(p))}${p.slogan?`<small>${esc(p.slogan)}</small>`:""}</div><div class="bar"><i style="width:${clamp(frac*100,0,100)}%;background:${p.color}"></i><u></u></div></div><div class="pv">${big}<small>${small}</small></div></div>`}
+function upsets(){const all=S.snap.cfg.results||[];const rs=all.some(r=>r.round===2)?all.filter(r=>r.round===2):all;const u=rs.filter(r=>(r.p[r.w]||0)<.3).sort((a,b)=>a.p[a.w]-b.p[b.w]).slice(0,5);if(!u.length)return "";
+ return `<h3 style="margin-top:16px">Biggest upsets</h3>${u.map(r=>{const w=partyById(r.w);return `<div class="mt"><span>${ST_BY[r.st].n}: <b style="color:${w?w.color:"#fff"}">${esc(pname(w))}</b></span><span>${Math.round(r.p[r.w]*100)}% chance</span></div>`}).join("")}`}
+function stateDetail(){
+ const ab=S.sel;if(!ab)return `<p class="muted">Click any state on the map to see what voters there care about and how each party is doing.</p>`;
+ const s=ST_BY[ab],cfg=S.snap.cfg,o=S.odds[ab]||[],parties=effParties(),byId={};parties.forEach(p=>byId[p.id]=p);
+ const wi=stateWeights(s,cfg),tot=wi.reduce((a,b)=>a+b,0);
+ const order=ISS_IDS.map((id,k)=>({id,w:wi[k]/tot,lean:s.lean[id]})).sort((a,b)=>b.w-a.w);
+ const R2=resState(),res=R2&&(R2.rev2.find(r=>r.st===ab)||R2.rev1.find(r=>r.st===ab));
+ const m=s.m;const hist=`${m>0?"Republican":"Democratic"} +${Math.abs(m).toFixed(1)}`;
+ let h=`<h2 style="font-size:30px;margin-bottom:2px">${esc(s.n)}</h2><div class="muted">${s.ev} electoral votes · 2024 presidential result: ${hist}</div>`;
+ if(res){const w=byId[res.w];h+=`<div class="note" style="border-color:${w?w.color:"#fff"};color:#fff;font-size:17px">${res.round===2?"Runoff: ":""}Called for <b>${esc(pname(w))}</b>. They had a ${Math.round((res.p[res.w]||0)*100)}% chance${(res.p[res.w]||0)<.3?" — an upset!":"."}</div>`}
+ h+=`<h3 style="margin-top:14px">What voters here care about</h3>`;
+ h+=order.map(x=>`<div class="iw" title="Voters here lean about ${x.lean.toFixed(1)} on a 1–5 scale"><span>${ISS_BY[x.id].icon}</span><div><div style="font-size:15px">${ISS_BY[x.id].name}</div><div class="bar"><i style="width:${x.w*100/.26*0.95}%;background:#8fb0ff"></i></div></div><span class="muted" style="font-size:14px;text-align:right;white-space:nowrap">leans ${x.lean.toFixed(1)}</span></div>`).join("");
+ h+=`<div class="note">Bar length = how much voters here care. "Leans" is where they sit on each 1–5 issue scale (1 = first option listed, 5 = last).</div>`;
+ h+=`<h3 style="margin-top:14px">Odds in this state</h3>`;
+ if(!o.length)h+=`<p class="muted">No parties yet.</p>`;
+ else h+=o.map(x=>{const p=byId[x.id];return `<div class="pr" style="margin:6px 0"><div class="dot" style="background:${p.color}">${esc(p.emoji||"★")}</div><div><div class="pn">${esc(pname(p))}</div><div class="bar"><i style="width:${x.p*100}%;background:${p.color}"></i></div><div class="muted" style="font-size:13px">match ${Math.round(x.match*100)}${x.focus?` · focus +${(x.focus*100).toFixed(1)}`:""}${x.boost?` · ads +${(x.boost*100).toFixed(1)}`:""}${x.mushy?` · unclear −${(x.mushy*100).toFixed(1)}`:""}</div></div><div class="pv">${Math.round(x.p*100)}%</div></div>`}).join("");
+ return h}
+function gallery(){
+ const parties=S.snap.parties.filter(p=>p.pieces&&p.pieces.length);if(!parties.length)return `<p class="muted">Campaign ads, buttons, and shirts will show up here once teams publish them.</p>`;
+ return parties.map(p=>`<h3 style="color:${p.color};margin-top:10px">${esc(p.emoji||"★")} ${esc(pname(p))}</h3><div class="pieces" style="grid-template-columns:1fr 1fr">${p.pieces.map(pc=>pieceCard(pc)).join("")}</div>`).join("")}
+function pieceCard(pc,own){const t=PIECE_TYPES[pc.type];return `<div class="pc">${pc.hasImg?`<img data-img="${pc.id}" alt="">`:`<div style="aspect-ratio:4/3;display:grid;place-items:center;background:#0a1226;font-size:36px">${pc.type==="ad"?"📺":pc.type==="shirt"?"👕":"🔘"}</div>`}<div class="b"><div class="lbl">${t.label} · ${ISS_BY[pc.issue].icon} ${ISS_BY[pc.issue].name}</div><p>${esc(pc.text)}</p><div style="margin-top:6px">${pc.score===null||pc.score===undefined?`<span class="muted" style="font-size:14px">awaiting review</span>`:`<span class="score">${pc.score}/5</span> <span class="muted" style="font-size:14px">impact</span>`}${own?` <button class="btn ghost sm" data-delpiece="${pc.id}" style="float:right">Delete</button>`:""}</div></div></div>`}
+
+/* ===== HQ (student party) ===== */
+function hqLocked(){return S.snap.cfg.phase!=="platform"}
+function hqView(){
+ const p=S.me.party;
+ return `<div class="wrap"><div class="phasewrap">${phaseBar()}</div>
+ <div class="hqhead"><div class="dot" id="hqDot" style="background:${p.color}">${esc(p.emoji)}</div><div><div class="lbl">${esc(p.label)}</div><h1 id="hqTitle">${esc(p.name||"Your party")}</h1></div><div class="saved" id="saved"></div></div>
+ <div class="hq"><div>
+  <div class="card sec"><h2>1 · Your party</h2>
+   <label class="f lbl" for="pName">Party name</label><input type="text" id="pName" maxlength="28" value="${esc(p.name)}" placeholder="Pick something voters will remember">
+   <label class="f lbl" for="pSlogan">Slogan</label><input type="text" id="pSlogan" maxlength="70" value="${esc(p.slogan)}" placeholder="One short line">
+   <label class="f lbl">Color</label><div class="colors" id="pColors">${COLORS.map(c=>`<button data-c="${c}" style="background:${c}" class="${p.color===c?"on":""}" aria-label="${c}"></button>`).join("")}</div>
+   <label class="f lbl">Symbol</label><div class="emojis" id="pEmoji">${EMOJIS.map(e=>`<button data-e="${e}" class="${p.emoji===e?"on":""}">${e}</button>`).join("")}</div>
+  </div>
+  <div id="hqLockMsg">${hqLockMsg()}</div>
+  <div class="card sec"><h2>2 · Your platform</h2><p class="muted">Pick the position you'd campaign on for each issue. Voters in every state will judge you on it. Then star the <b>3 issues you'll fight hardest on</b>.</p>
+   <div id="issues" class="${hqLocked()?"locked":""}">${ISSUES.map(issueCard).join("")}</div></div>
+  <div class="card sec"><h2>3 · Your campaign</h2><div id="campaignArea">${campaignArea()}</div></div>
+ </div><aside style="position:sticky;top:76px"><div id="hqLive">${hqLive()}</div></aside></div></div>`}
+function hqLockMsg(){const ph=S.snap.cfg.phase;
+ if(ph==="platform")return `<div class="card sec" style="border-color:var(--hot)"><b>Platform phase is open.</b> Edit your stances any time until your teacher locks them.</div>`;
+ if(ph==="campaign")return `<div class="card sec" style="border-color:var(--ok)"><b>Platforms are locked.</b> Time to campaign. Spend your funds on buttons, shirts, and commercials below.</div>`;
+ return `<div class="card sec" style="border-color:var(--live)"><b>It's election time.</b> Everything is locked. Watch the map.</div>`}
+function issueCard(i){const p=S.me.party,v=p.stances[i.id],f=(p.focus||[]).includes(i.id);
+ return `<div class="issue" data-issue="${i.id}"><header><span style="font-size:26px">${i.icon}</span><div><h3>${i.name}</h3><div class="q">${i.q}</div></div><button class="fbtn ${f?"on":""}" data-focus="${i.id}">${f?"★ Focus":"☆ Focus"}</button></header>
+ ${i.opts.map((o,k)=>`<label class="opt ${v===k+1?"on":""}"><input type="radio" name="s-${i.id}" value="${k+1}" ${v===k+1?"checked":""}><span class="n">${k+1}</span><span>${esc(o)}</span></label>`).join("")}
+ <div class="fact"><b>What Americans say:</b> ${esc(i.fact.t)} <a href="${i.fact.u}" target="_blank" rel="noopener">Source</a></div></div>`}
+function hqLive(){
+ const p=S.me.party;const parties=effParties();const ev=projected(S.odds);const win=winChances(S.odds,800);
+ const picked=Object.keys(p.stances).length;
+ let lead=[],lose=[];STATES.forEach(s=>{const o=S.odds[s.ab]||[];const me=o.find(x=>x.id===p.id);if(!me)return;if(o[0]&&o[0].id===p.id)lead.push(s);else lose.push({s,p:me.p})});
+ const leadEV=lead.reduce((a,s)=>a+s.ev,0);
+ const best=lead.sort((a,b)=>(S.odds[b.ab].find(x=>x.id===p.id).p)-(S.odds[a.ab].find(x=>x.id===p.id).p)).slice(0,4);
+ const near=lose.filter(x=>x.p>.2).sort((a,b)=>b.s.ev-a.s.ev).slice(0,4);
+ const funds=(p.funds||0)-(p.spent||0);
+ return `<div class="card"><h2>Your standing</h2>
+ <div class="row" style="justify-content:space-between"><div><div class="lbl">Stances picked</div><div class="pv" style="text-align:left">${picked}/8</div></div><div><div class="lbl">Focus issues</div><div class="pv" style="text-align:left">${(p.focus||[]).length}/3</div></div><div><div class="lbl">Funds left</div><div class="pv" style="text-align:left">$${funds}</div></div></div>
+ ${picked?`<hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div class="pr"><div class="dot" style="background:${p.color}">${esc(p.emoji)}</div><div><div class="pn">Expected: ${Math.round(ev[p.id]||0)} electoral votes<small>Leading in ${lead.length} states (${leadEV} EV) · ${Math.round((win[p.id]||0)*100)}% to win it all</small></div></div><div></div></div>
+ ${best.length?`<div class="lbl" style="margin-top:10px">Strongest states</div>${best.map(s=>`<span class="chip">${s.ab}</span>`).join("")}`:""}
+ ${near.length?`<div class="lbl" style="margin-top:8px">Within reach</div>${near.map(x=>`<span class="chip">${x.s.ab} ${Math.round(x.p*100)}%</span>`).join("")}`:""}
+ <div class="note">These numbers move as other teams set their platforms. Check the map to see where you stand.</div>`:`<p class="muted" style="margin-top:12px">Pick a position on each issue and your odds will show up here.</p>`}
+ <a class="btn ghost sm" href="#/board" style="display:inline-block;margin-top:10px;text-decoration:none">Open the full map →</a> <button class="btn ghost sm" id="logout" style="margin-top:10px">Log out</button></div>
+ <div class="card" style="margin-top:14px"><div class="lbl">Your stances</div>${ISSUES.map(i=>`<div class="mt" style="margin:3px 0"><span>${i.icon} ${i.name}</span><b>${p.stances[i.id]||"–"}</b></div>`).join("")}</div>`}
+function campaignArea(){
+ const ph=S.snap.cfg.phase;const p=S.me.party;
+ if(ph==="platform")return `<p class="muted">The campaign opens after platforms are locked. Start thinking now: which issue will you target, and what would make a voter in that state say "that's for me"?</p>${hqPieces()?`<div id="hqPieces">${hqPieces()}</div>`:`<div id="hqPieces"></div>`}`;
+ const funds=(p.funds||0)-(p.spent||0);
+ const open=ph==="campaign";
+ return `${open?`<p class="muted">You have <b style="color:#fff">$${funds}</b> to spend. Your teacher scores each piece from 0 to 5 on how clearly it targets an issue, how well it fits what voters in those states want, and how accurate and persuasive it is. Higher scores nudge states that care about your issue.</p>
+ <label class="f lbl">What are you making?</label><div class="tt" id="pcType">${Object.entries(PIECE_TYPES).map(([k,t],n)=>`<button data-t="${k}" class="${n===0?"on":""}">${t.label}<small>$${t.cost}</small></button>`).join("")}</div>
+ <label class="f lbl" for="pcIssue">Which issue is it about?</label><select id="pcIssue">${ISSUES.map(i=>`<option value="${i.id}">${i.icon} ${i.name}</option>`).join("")}</select>
+ <label class="f lbl" for="pcText">The message (a button slogan, shirt text, or your commercial script)</label><textarea id="pcText" maxlength="280" placeholder="Write the words voters will see or hear"></textarea>
+ <label class="f lbl">Picture (optional: a photo of your drawing, shirt design, or storyboard)</label><input type="file" id="pcImg" accept="image/*"><div id="pcPrev"></div>
+ <div class="row" style="margin-top:12px"><button class="btn" id="pcGo">Publish</button><span class="err" id="pcErr"></span></div>`:`<p class="muted">Campaigning is closed.</p>`}
+ <h3 style="margin-top:18px">Your pieces</h3><div id="hqPieces">${hqPieces()}</div>`}
+function hqPieces(){const pcs=(S.me.party.pieces||[]);if(!pcs.length)return `<p class="muted">Nothing published yet.</p>`;
+ return `<div class="pieces">${pcs.map(pc=>pieceCard(pc,S.snap.cfg.phase==="campaign")).join("")}</div>`}
+let saveT;function queueSave(){const el=$("#saved");if(el)el.textContent="…";clearTimeout(saveT);saveT=setTimeout(async()=>{const p=S.me.party;
+ try{await api("POST","/party",{code:S.me.code,party:{name:p.name,slogan:p.slogan,color:p.color,emoji:p.emoji,stances:p.stances,focus:p.focus}});const e=$("#saved");if(e)e.textContent="Saved ✓";sset("camp-me",JSON.stringify(S.me));fetchState()}
+ catch(e){const el2=$("#saved");if(el2){el2.style.color="#ff8a9d";el2.textContent=e.message}}},500)}
+function hqEvents(){
+ $("#pName").addEventListener("input",e=>{S.me.party.name=e.target.value;$("#hqTitle").textContent=e.target.value||"Your party";queueSave();$("#hqLive").innerHTML=hqLive()});
+ $("#pSlogan").addEventListener("input",e=>{S.me.party.slogan=e.target.value;queueSave()});
+ $("#pColors").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.me.party.color=b.dataset.c;$$("#pColors button").forEach(x=>x.classList.toggle("on",x===b));$("#hqDot").style.background=b.dataset.c;queueSave();$("#hqLive").innerHTML=hqLive()});
+ $("#pEmoji").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.me.party.emoji=b.dataset.e;$$("#pEmoji button").forEach(x=>x.classList.toggle("on",x===b));$("#hqDot").textContent=b.dataset.e;queueSave();$("#hqLive").innerHTML=hqLive()});
+ $("#issues").addEventListener("change",e=>{const r=e.target;if(r.type!=="radio")return;const id=r.name.slice(2);S.me.party.stances[id]=+r.value;$$(".opt",r.closest(".issue")).forEach(o=>o.classList.toggle("on",o.contains(r)));recompute();$("#hqLive").innerHTML=hqLive();queueSave()});
+ $("#issues").addEventListener("click",e=>{const b=e.target.closest("[data-focus]");if(!b)return;const id=b.dataset.focus,f=S.me.party.focus||[];
+  if(f.includes(id))S.me.party.focus=f.filter(x=>x!==id);else if(f.length>=3){toast("You can only focus on 3 issues. Un-star one first.");return}else S.me.party.focus=[...f,id];
+  const on=S.me.party.focus.includes(id);b.classList.toggle("on",on);b.textContent=on?"★ Focus":"☆ Focus";recompute();$("#hqLive").innerHTML=hqLive();queueSave()});
+ campaignEvents()}
+function campaignEvents(){const ty=$("#pcType");if(ty)ty.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$("#pcType button").forEach(x=>x.classList.toggle("on",x===b))});
+ const fi=$("#pcImg");if(fi)fi.addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{S.pendingImg=await shrink(f);$("#pcPrev").innerHTML=`<img src="${S.pendingImg}" style="max-width:220px;border-radius:8px;margin-top:8px">`}catch(err){}});
+ const go=$("#pcGo");if(go)go.addEventListener("click",async()=>{const t=$("#pcType .on").dataset.t;$("#pcErr").textContent="";go.disabled=true;
+  try{await api("POST","/piece",{code:S.me.code,piece:{type:t,issue:$("#pcIssue").value,text:$("#pcText").value,img:S.pendingImg||null}});S.pendingImg=null;toast("Published!");await fetchState();$("#campaignArea").innerHTML=campaignArea();campaignEvents()}
+  catch(e){$("#pcErr").textContent=e.message}go.disabled=false})}
+async function hqClick(e){
+ const d=e.target.closest("[data-delpiece]");if(d){if(!confirm("Delete this piece? You'll get your funds back."))return;try{await api("POST","/piece/delete",{code:S.me.code,id:d.dataset.delpiece});await fetchState();$("#campaignArea").innerHTML=campaignArea();campaignEvents()}catch(err){toast(err.message)}return}
+ if(e.target.id==="logout"){S.me=null;sset("camp-me","");go("home")}}
+function shrink(file){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{let w=img.width,h=img.height;const m=640;if(w>m||h>m){const k=m/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
+ const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);let q=.78,d=c.toDataURL("image/jpeg",q);while(d.length>180000&&q>.3){q-=.1;d=c.toDataURL("image/jpeg",q)}URL.revokeObjectURL(url);res(d)};img.onerror=rej;img.src=url})}
+
+/* ===== TEACHER ===== */
+function teacherView(){
+ if(MODE==="setup")return setupCard();
+ if(!S.admin)return `<div class="home"><h1>Teacher <span>desk</span></h1><div class="card" style="max-width:460px;margin:24px auto;text-align:left"><div class="lbl">Teacher key</div><input type="password" id="adminKey" placeholder="${MODE==="demo"?"demo":"Your ADMIN_KEY"}" autocomplete="off"><div class="err" id="adminErr"></div><button class="btn" id="adminGo" style="width:100%">Open teacher desk</button></div></div>`;
+ const c=S.snap.cfg,P=[["platform","Build platforms"],["campaign","Campaign"],["election","Election night"],["done","Debrief"]];
+ return `<div class="wrap" style="padding-bottom:60px"><div class="phasewrap">${phaseBar()}</div>
+ <div class="tabs" style="max-width:720px"><button data-ttab="run" class="${S.teacherTab==="run"?"on":""}">Run the game</button><button data-ttab="codes" class="${S.teacherTab==="codes"?"on":""}">Party codes</button><button data-ttab="score" class="${S.teacherTab==="score"?"on":""}">Score ads</button><button data-ttab="tools" class="${S.teacherTab==="tools"?"on":""}">Tools</button></div>
+ <div id="tDyn">${teacherDyn()}</div></div><div id="slips" class="slips"></div>`}
+function setupCard(){return `<div class="wrap" style="max-width:820px;padding:30px 18px"><div class="card"><h2>One-time setup</h2><p>This site's database isn't connected yet. In Cloudflare, it takes about five minutes:</p><ol style="line-height:1.7"><li>Workers &amp; Pages → <b>D1 SQL database</b> → Create database named <code>campaign</code>.</li><li>Your Pages project → Settings → Bindings → <b>Add → D1 database</b>. Variable name <code>CAMP_DB</code>, pick that database.</li><li>Settings → Variables and Secrets → add a secret named <code>ADMIN_KEY</code> (this is your teacher key).</li><li>Redeploy (Deployments → Retry), then reload this page.</li></ol></div></div>`}
+function teacherDyn(){
+ const t=S.teacherTab,c=S.snap.cfg;
+ if(t==="run")return tRun();if(t==="codes")return tCodes();if(t==="score")return tScore();return tTools()}
+function tRun(){
+ const c=S.snap.cfg,P=[["platform","1 · Build platforms","Students pick stances and focus issues"],["campaign","2 · Campaign","Stances lock. Students make buttons, shirts, ads"],["election","3 · Election night","Everything locks. Run the election and reveal"],["done","4 · Debrief","Final map and upsets"]];
+ const nParties=S.snap.parties.filter(inRace).length;
+ return `<div class="card sec"><h2>Phase</h2><div class="evs">${P.map(p=>`<button class="ev ${c.phase===p[0]?"on":""}" data-phase="${p[0]}"><b>${p[1]}</b><small>${p[2]}</small></button>`).join("")}</div>
+ <div class="note">${nParties} of ${S.snap.parties.length} parties have picked positions. Going back to an earlier phase clears election results.</div></div>
+ <div class="card sec"><h2>Breaking news</h2><p class="muted">Fire a news event to shift what voters care about in every state. Watch the map move.</p><div class="evs"><button class="ev ${!c.event?"on":""}" data-event=""><b>No event</b><small>Normal news cycle</small></button>${EVENTS.map(e=>`<button class="ev ${c.event===e.id?"on":""}" data-event="${e.id}"><b>${e.icon} ${e.name}</b><small>${e.desc}</small></button>`).join("")}</div></div>
+ <div class="card sec"><h2>Election night</h2>
+ ${c.results?`<p>Results are in. <b>${c.revealed}</b> of ${c.results.length} calls revealed${c.results.length>51?" (51 states, then a runoff round because nobody reached 270)":" (51 states)"}.</p><div class="night"><button class="btn" id="revNext">Call next state</button><button class="btn ghost" id="revAuto">${S.auto?"Stop auto":"Auto-call every 2 sec"}</button><button class="btn ghost" id="revAll">Reveal all</button><button class="btn ghost" id="revReset">Hide all</button><button class="btn live" id="reroll">Re-roll the election</button></div>`
+ :`<p class="muted">When phase 3 starts, run the election. Each state is decided by a weighted roll using the final odds. You can then call states one at a time on the projector.</p><div class="night"><button class="btn live" id="runElection" ${nParties<1?"disabled":""}>Run the election</button></div>`}
+ <div class="note">Open <a href="#/board" target="_blank">The Map</a> on the projector. Students' screens update on their own.</div></div>`}
+function tCodes(){
+ const rows=S.codes||[];
+ return `<div class="card sec"><h2>Party codes</h2><p class="muted">Each code opens one party's workspace. Hand a code to each team. Anyone with the code can edit that party.</p>
+ <div class="row"><label class="lbl" for="genN">How many teams?</label><input type="number" id="genN" value="6" min="1" max="20" style="width:90px"><button class="btn" id="genGo">Make codes</button><button class="btn ghost" id="codesRefresh">Refresh list</button><button class="btn ghost" id="printSlips" ${rows.length?"":"disabled"}>Print code slips</button><button class="btn ghost" id="csvCodes" ${rows.length?"":"disabled"}>Download CSV</button></div>
+ <div style="overflow:auto;margin-top:12px"><table class="tb"><tr><th>Code</th><th>Team label</th><th>Party name</th><th>Stances</th><th>Funds</th><th></th></tr>
+ ${rows.map(r=>`<tr><td class="code">${esc(r.code)}</td><td><input type="text" value="${esc(r.label)}" data-label="${r.pid}" style="padding:4px 8px"></td><td>${esc(r.name||"—")}</td><td>${r.stances}/8</td><td><input type="number" value="${r.funds}" min="0" max="99" data-fund="${r.pid}" style="width:70px;padding:4px 8px"></td><td><button class="btn ghost sm" data-delparty="${r.pid}">Delete</button></td></tr>`).join("")||`<tr><td colspan="6" class="muted">No codes yet. Make some above.</td></tr>`}</table></div>
+ <div class="row" style="margin-top:12px"><span class="muted">Funds for everyone:</span><input type="number" id="fundAll" value="6" style="width:80px"><button class="btn ghost sm" id="fundAllGo">Set all</button><button class="btn ghost sm" id="fundAdd">Add this much to all</button></div></div>`}
+function tScore(){
+ const items=[];S.snap.parties.forEach(p=>(p.pieces||[]).forEach(pc=>items.push({p,pc})));
+ return `<div class="card sec"><h2>Score campaign pieces</h2><p class="muted">Rubric: <b>0–5</b>. Is the issue clear? Does it speak to what voters in the target states care about? Is it accurate and persuasive? Scores of 4–5 give a real boost where that issue matters; unscored pieces do nothing yet.</p>
+ ${items.length?`<div class="pieces">${items.map(({p,pc})=>`<div class="pc"><div style="padding:6px 11px;background:${p.color};color:${inkOn(p.color)};font-weight:700">${esc(p.emoji)} ${esc(pname(p))}</div>${pieceCard(pc).replace(/^<div class="pc">/,"").replace(/<\/div>$/,"")}<div class="tt" style="padding:0 11px 11px">${[0,1,2,3,4,5].map(n=>`<button data-score="${pc.id}" data-n="${n}" class="${pc.score===n?"on":""}">${n}</button>`).join("")}</div></div>`).join("")}</div>`:`<p class="muted">Nothing to score yet.</p>`}</div>`}
+function tTools(){return `<div class="card sec"><h2>Practice parties</h2><p class="muted">Adds five made-up parties so you can test the map, events, and election night before students log in. Delete them under Party codes.</p><button class="btn ghost" id="seedGo">Add 5 practice parties</button></div>
+ <div class="card sec"><h2>How the odds work</h2>${howItWorks()}<p class="muted" style="font-size:15px">Under the hood: each state has eight issue weights and eight "lean" values built from 2024 results and national polling. Party match = weighted closeness of stances. Win probability = softmax of the party scores (k=${MODEL.k}). Focus bonus ${MODEL.focus*100}% per matching top-3 issue; unclear-party penalty ${MODEL.mushy*100}%; ad boost up to ${MODEL.pieceMax*100}% per piece, capped at ${MODEL.cap*100}% per state.</p></div>
+ <div class="card sec"><h2>Start over</h2><p class="muted">Deletes all parties, codes, ads, and results.</p><button class="btn live" id="wipe">Delete everything</button></div>
+ <div class="card"><button class="btn ghost" id="adminOut">Log out of teacher desk</button></div>`}
+
+async function adminCall(action,extra){return api("POST","/admin",{key:S.admin,action,...(extra||{})})}
+async function loadCodes(){try{S.codes=(await adminCall("codes")).codes}catch(e){}}
+function printSlips(){const rows=S.codes||[];$("#slips").innerHTML=rows.map(r=>`<div class="slip"><h3>Campaign HQ</h3>${esc(r.label)}<span class="code">${esc(r.code)}</span>Go to ${esc(location.host)}${esc(location.pathname)} and enter this code.</div>`).join("");setTimeout(()=>window.print(),100)}
+async function teacherClick(e){
+ const T=e.target.closest.bind(e.target);let b;
+ try{
+ if(b=T("[data-ttab]")){S.teacherTab=b.dataset.ttab;if(S.teacherTab==="codes")await loadCodes();$$("[data-ttab]").forEach(x=>x.classList.toggle("on",x===b));$("#tDyn").innerHTML=teacherDyn();afterRender();return}
+ if(b=T("[data-phase]")){await adminCall("phase",{phase:b.dataset.phase});await fetchState();return}
+ if(b=T("[data-event]")){await adminCall("event",{event:b.dataset.event||null});await fetchState();return}
+ if(b=T("[data-score]")){await adminCall("score",{id:b.dataset.score,score:+b.dataset.n});await fetchState();return}
+ if(b=T("[data-delparty]")){if(!confirm("Delete this party and everything it made?"))return;await adminCall("delete_party",{pid:b.dataset.delparty});await loadCodes();await fetchState();return}
+ switch(e.target.id){
+  case"adminGo":{const k=$("#adminKey").value.trim();try{await api("POST","/admin",{key:k,action:"check"});S.admin=k;sset("camp-admin",k);await loadCodes();render()}catch(err){$("#adminErr").textContent=err.status===401?"That key isn't right.":err.message}return}
+  case"adminOut":S.admin=null;sset("camp-admin","");render();return;
+  case"genGo":{const n=+$("#genN").value||1;await adminCall("gen_codes",{n});await loadCodes();await fetchState();$("#tDyn").innerHTML=teacherDyn();return}
+  case"codesRefresh":await loadCodes();$("#tDyn").innerHTML=teacherDyn();return;
+  case"printSlips":printSlips();return;
+  case"csvCodes":{const csv="Team,Code,Party name\n"+(S.codes||[]).map(r=>[r.label,r.code,r.name].map(x=>`"${String(x||"").replace(/"/g,'""')}"`).join(",")).join("\n");const a=document.createElement("a");a.href="data:text/csv;charset=utf-8,"+encodeURIComponent(csv);a.download="party-codes.csv";document.body.appendChild(a);a.click();a.remove();return}
+  case"fundAllGo":await adminCall("funds",{pid:"all",amount:+$("#fundAll").value});await loadCodes();await fetchState();toast("Funds set");$("#tDyn").innerHTML=teacherDyn();return;
+  case"fundAdd":await adminCall("funds",{pid:"all",amount:+$("#fundAll").value,add:true});await loadCodes();await fetchState();toast("Funds added");$("#tDyn").innerHTML=teacherDyn();return;
+  case"seedGo":await adminCall("seed");await fetchState();toast("Added 5 practice parties");return;
+  case"wipe":if(confirm("Delete ALL parties, codes, ads, and results? This can't be undone.")){await adminCall("reset",{scope:"all"});S.codes=[];await fetchState();toast("Everything deleted")}return;
+  case"runElection":case"reroll":{const res=runElection(effParties(),S.snap.cfg);await adminCall("results",{results:res});S.auto=false;await fetchState();toast("Election run. Nothing revealed yet.");return}
+  case"revNext":await reveal(S.snap.cfg.revealed+1);return;
+  case"revAll":await reveal((S.snap.cfg.results||[]).length);return;
+  case"revReset":await reveal(0);return;
+  case"revAuto":{if(S.auto){clearInterval(S.autoT);S.auto=false}else{S.auto=true;S.autoT=setInterval(async()=>{const n=S.snap.cfg.revealed+1;if(n>(S.snap.cfg.results||[]).length){clearInterval(S.autoT);S.auto=false;return}await reveal(n)},2000)}$("#tDyn").innerHTML=teacherDyn();return}
+ }}catch(err){toast(err.message)}}
+async function reveal(n){const max=(S.snap.cfg.results||[]).length;n=clamp(n,0,max);await adminCall("reveal",{n});S.fresh=S.snap.cfg.results&&S.snap.cfg.results[n-1]?S.snap.cfg.results[n-1].st:null;await fetchState()}
+
+/* ===== events & boot ===== */
+document.addEventListener("click",e=>{
+ const r=R();
+ if(r==="board"){const t=e.target.closest("[data-st]");if(t){S.sel=t.dataset.st;S.tab="state";refresh();return}const tb=e.target.closest("[data-tab]");if(tb){S.tab=tb.dataset.tab;refresh();return}
+  const vw=e.target.closest("[data-view]");if(vw){S.view=vw.dataset.view;store_set("camp-view",S.view);refresh();return}}
+ if(r==="teacher")teacherClick(e);
+ if(r==="hq")hqClick(e);
+ if(r==="home"||!r){if(e.target.id==="codeGo")doLogin()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"){if(e.target.id==="codeIn")doLogin();if(e.target.id==="adminKey")$("#adminGo").click()}});
+document.addEventListener("input",async e=>{
+ const t=e.target;if(R()!=="teacher"||!S.admin)return;
+ if(t.dataset&&t.dataset.label&&e.type==="input"){clearTimeout(t._t);t._t=setTimeout(()=>adminCall("label",{pid:t.dataset.label,label:t.value}).catch(()=>{}),500)}
+ if(t.dataset&&t.dataset.fund){clearTimeout(t._t);t._t=setTimeout(()=>adminCall("funds",{pid:t.dataset.fund,amount:+t.value}).then(fetchState).catch(()=>{}),500)}});
+async function doLogin(){const v=($("#codeIn").value||"").trim().toUpperCase();$("#codeErr").textContent="";if(!v){$("#codeErr").textContent="Type your code first.";return}
+ try{const j=await api("POST","/login",{code:v});S.me={code:j.code,party:{...j.party,stances:{...j.party.stances},focus:[...(j.party.focus||[])]}};sset("camp-me",JSON.stringify(S.me));go("hq")}
+ catch(e){$("#codeErr").textContent=e.message}}
+function hookView(){if(R()==="hq"&&S.me)hqEvents()}
+const _render=render;render=function(){_render();hookView()};
+(async function init(){
+ await boot();
+ if(!location.hash)location.hash="#/"+(S.me?"hq":"home");
+ await fetchState();render();startPolling();
+ if(S.admin&&MODE!=="setup")loadCodes();
+})();
+</script></body></html>

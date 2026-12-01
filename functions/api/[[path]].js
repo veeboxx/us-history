@@ -1,0 +1,101 @@
+// Cloudflare Pages Function: /api/* — storage is a D1 database bound as CAMP_DB, teacher key is the ADMIN_KEY secret.
+/* Shared API logic. Runs inside the Cloudflare Pages Function (D1 store) and inside the page's demo mode (localStorage store). */
+const ISSUE_IDS=["imm","abo","gun","hea","cli","pol","tax","edu"];
+const PIECE_TYPES={button:{cost:1,label:"Campaign button"},shirt:{cost:2,label:"T-shirt"},ad:{cost:3,label:"Commercial"}};
+const PHASES=["platform","campaign","election","done"];
+const CODE_WORDS=["ELM","OAK","PINE","MAPLE","EAGLE","BELL","FLAG","STAR","RIVER","CEDAR","ORCA","LYNX","HAWK","BISON","FALCON","SUMMIT","HARBOR","PRAIRIE","CANYON","ASPEN"];
+const rid=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>"abcdefghjkmnpqrstuvwxyz23456789"[b%31]).join("")};
+function makeCode(){const a=new Uint8Array(3);crypto.getRandomValues(a);return CODE_WORDS[a[0]%CODE_WORDS.length]+"-"+(1000+((a[1]<<8|a[2])%9000))}
+const clampStr=(s,n)=>String(s==null?"":s).replace(/[\u0000-\u001f<>]/g,"").trim().slice(0,n);
+function makeApi(store,adminKey){
+ const J=(status,json)=>({status,json});
+ const getCfg=async()=>(await store.get("cfg"))||{phase:"platform",event:null,revealed:0,results:null};
+ async function pieces(){const rows=await store.list("piece:");return rows.map(r=>r.v)}
+ async function partiesList(){return (await store.list("party:")).map(r=>r.v).sort((a,b)=>a.n-b.n)}
+ async function partyByCode(code){code=clampStr(code,24).toUpperCase();const c=await store.get("code:"+code);if(!c)return null;const p=await store.get("party:"+c.pid);return p?{c,p,code}:null}
+ async function newParty(label){
+  const idx=((await store.get("counter"))||0)+1;await store.put("counter",idx);
+  const colors=["#ff6b35","#2ec4b6","#ffbf00","#7b5cff","#ff4d8d","#3a86ff","#7ddf64","#e4572e","#00b4d8","#c77dff"];
+  const p={id:"p"+idx,n:idx,label:label||("Group "+idx),name:"",color:colors[(idx-1)%colors.length],emoji:"★",slogan:"",stances:{},focus:[],funds:6,created:Date.now()};
+  await store.put("party:"+p.id,p);return p}
+ async function newCode(pid,label,fixed){let code=fixed;if(!code||(await store.get("code:"+code))){for(let i=0;i<20;i++){code=makeCode();if(!(await store.get("code:"+code)))break}}
+  await store.put("code:"+code,{pid,label});return code}
+ const pub=(p,pcs)=>{const mine=pcs.filter(x=>x.pid===p.id);return {id:p.id,label:p.label,name:p.name,color:p.color,emoji:p.emoji,slogan:p.slogan,stances:p.stances,focus:p.focus,funds:p.funds,spent:mine.reduce((s,x)=>s+x.cost,0),pieces:mine.map(x=>({id:x.id,type:x.type,issue:x.issue,text:x.text,score:x.score,hasImg:!!x.hasImg,cost:x.cost}))}};
+ async function snapshot(){const [cfg,ps,pcs]=await Promise.all([getCfg(),partiesList(),pieces()]);return {cfg,parties:ps.map(p=>pub(p,pcs)),ts:Date.now()}}
+ function cleanParty(inp,cfg,old){
+  const p={...old};
+  if("name" in inp)p.name=clampStr(inp.name,28);
+  if("slogan" in inp)p.slogan=clampStr(inp.slogan,70);
+  if("emoji" in inp)p.emoji=clampStr(inp.emoji,4)||"★";
+  if("color" in inp&&/^#[0-9a-f]{6}$/i.test(inp.color))p.color=inp.color;
+  if(cfg.phase==="platform"){
+   if(inp.stances&&typeof inp.stances==="object"){const s={};ISSUE_IDS.forEach(i=>{const v=parseInt(inp.stances[i],10);if(v>=1&&v<=5)s[i]=v});p.stances=s}
+   if(Array.isArray(inp.focus)){p.focus=[...new Set(inp.focus.filter(i=>ISSUE_IDS.includes(i)))].slice(0,3)}
+  }
+  return p}
+ async function admin(b){
+  if(!adminKey||b.key!==adminKey)return J(401,{error:"Wrong teacher key."});
+  const a=b.action,cfg=await getCfg();
+  if(a==="check")return J(200,{ok:true});
+  if(a==="gen_codes"){const fx=Array.isArray(b.fixed)?b.fixed.map(x=>clampStr(x,24).toUpperCase()):null;const n=fx?fx.length:Math.max(1,Math.min(20,parseInt(b.n,10)||1));const out=[];for(let i=0;i<n;i++){const p=await newParty();const code=await newCode(p.id,p.label,fx&&fx[i]);out.push({code,pid:p.id,label:p.label})}return J(200,{codes:out})}
+  if(a==="codes"){const rows=await store.list("code:");const ps=await partiesList();return J(200,{codes:rows.map(r=>{const p=ps.find(x=>x.id===r.v.pid)||{};return {code:r.k.slice(5),pid:r.v.pid,label:r.v.label,name:p.name||"",funds:p.funds,stances:Object.keys(p.stances||{}).length}}).sort((x,y)=>x.pid.localeCompare(y.pid,undefined,{numeric:true}))})}
+  if(a==="phase"){if(!PHASES.includes(b.phase))return J(400,{error:"bad phase"});cfg.phase=b.phase;if(b.phase==="platform"||b.phase==="campaign"){cfg.results=null;cfg.revealed=0}await store.put("cfg",cfg);return J(200,{cfg})}
+  if(a==="event"){cfg.event=b.event||null;await store.put("cfg",cfg);return J(200,{cfg})}
+  if(a==="label"){const p=await store.get("party:"+b.pid);if(!p)return J(404,{error:"no party"});p.label=clampStr(b.label,30);await store.put("party:"+p.id,p);const rows=await store.list("code:");for(const r of rows)if(r.v.pid===p.id){r.v.label=p.label;await store.put(r.k,r.v)}return J(200,{ok:true})}
+  if(a==="funds"){const amt=Math.max(0,Math.min(99,parseInt(b.amount,10)||0));const ps=await partiesList();for(const p of ps){if(b.pid==="all"||b.pid===p.id){p.funds=b.add?p.funds+amt:amt;await store.put("party:"+p.id,p)}}return J(200,{ok:true})}
+  if(a==="score"){const pc=await store.get("piece:"+b.id);if(!pc)return J(404,{error:"no piece"});const s=b.score===null?null:Math.max(0,Math.min(5,parseInt(b.score,10)||0));pc.score=s;await store.put("piece:"+pc.id,pc);return J(200,{ok:true})}
+  if(a==="results"){if(!Array.isArray(b.results))return J(400,{error:"no results"});cfg.results=b.results.slice(0,102);cfg.revealed=0;cfg.phase="election";await store.put("cfg",cfg);return J(200,{cfg})}
+  if(a==="reveal"){const len=(cfg.results||[]).length;cfg.revealed=Math.max(0,Math.min(len,parseInt(b.n,10)||0));cfg.phase=(len&&cfg.revealed>=len)?"done":"election";await store.put("cfg",cfg);return J(200,{cfg})}
+  if(a==="delete_party"){const p=await store.get("party:"+b.pid);if(!p)return J(404,{error:"no party"});for(const r of await store.list("code:"))if(r.v.pid===p.id)await store.del(r.k);for(const x of await pieces())if(x.pid===p.id){await store.del("piece:"+x.id);await store.del("img:"+x.id)}await store.del("party:"+p.id);return J(200,{ok:true})}
+  if(a==="seed"){ // practice parties so the board has something on it
+   const demo=[["Prairie Compact","🌾",{imm:3,abo:3,gun:4,hea:3,cli:4,pol:4,tax:4,edu:4},["gun","tax","cli"],"#ffbf00"],
+    ["Harbor Alliance","⚓",{imm:2,abo:1,gun:2,hea:2,cli:1,pol:2,tax:2,edu:2},["hea","cli","abo"],"#3a86ff"],
+    ["Liberty First","🦅",{imm:5,abo:5,gun:5,hea:4,cli:5,pol:5,tax:5,edu:5},["imm","tax","gun"],"#ff6b35"],
+    ["Common Ground","🤝",{imm:3,abo:3,gun:3,hea:3,cli:3,pol:3,tax:3,edu:3},["hea","tax","edu"],"#2ec4b6"],
+    ["Green Frontier","🌲",{imm:2,abo:2,gun:3,hea:2,cli:1,pol:3,tax:2,edu:2},["cli","hea","edu"],"#7ddf64"]];
+   for(const d of demo){const p=await newParty("Practice");p.name=d[0];p.emoji=d[1];p.stances=d[2];p.focus=d[3];p.color=d[4];p.funds=6;await store.put("party:"+p.id,p)}
+   return J(200,{ok:true})}
+  if(a==="reset"){
+   if(b.scope==="election"){cfg.results=null;cfg.revealed=0;cfg.phase="campaign";await store.put("cfg",cfg)}
+   else if(b.scope==="all"){for(const pre of ["party:","code:","piece:","img:"])for(const r of await store.list(pre))await store.del(r.k);await store.del("cfg");await store.del("counter")}
+   return J(200,{ok:true})}
+  return J(400,{error:"unknown action"})}
+ async function handle(method,path,body){
+  body=body||{};
+  if(path==="/ping")return J(200,{ok:true,mode:store.mode||"live"});
+  if(path==="/state"&&method==="GET")return J(200,await snapshot());
+  if(path.startsWith("/img/")&&method==="GET"){const d=await store.get("img:"+path.slice(5));return d?J(200,{img:d}):J(404,{error:"none"})}
+  if(path==="/login"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"That code isn't right. Check it and try again."});const pcs=await pieces();return J(200,{code:r.code,party:pub(r.p,pcs)})}
+  const cfg=await getCfg();
+  if(path==="/party"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});if(cfg.phase==="election"||cfg.phase==="done")return J(403,{error:"The election has started. Everything is locked."});const p=cleanParty(body.party||{},cfg,r.p);await store.put("party:"+p.id,p);return J(200,{ok:true})}
+  if(path==="/piece"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});if(cfg.phase!=="campaign")return J(403,{error:"Campaign pieces open during the Campaign phase."});
+   const t=PIECE_TYPES[(body.piece||{}).type];if(!t)return J(400,{error:"Pick a piece type."});const inp=body.piece;if(!ISSUE_IDS.includes(inp.issue))return J(400,{error:"Pick an issue to target."});
+   const text=clampStr(inp.text,280);if(text.length<8)return J(400,{error:"Write your message (at least a sentence)."});
+   const pcs=(await pieces()).filter(x=>x.pid===r.p.id);const spent=pcs.reduce((s,x)=>s+x.cost,0);if(spent+t.cost>r.p.funds)return J(403,{error:"Not enough campaign funds."});
+   if(pcs.length>=12)return J(403,{error:"That's the limit of 12 pieces."});
+   let img=null;if(typeof inp.img==="string"&&inp.img.startsWith("data:image/")){if(inp.img.length>220000)return J(413,{error:"Image too large."});img=inp.img}
+   const id="pc"+rid(7);const pc={id,pid:r.p.id,type:inp.type,issue:inp.issue,text,score:null,cost:t.cost,hasImg:!!img,created:Date.now()};
+   await store.put("piece:"+id,pc);if(img)await store.put("img:"+id,img);return J(200,{piece:pc})}
+  if(path==="/piece/delete"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});if(cfg.phase!=="campaign")return J(403,{error:"Locked."});const pc=await store.get("piece:"+body.id);if(!pc||pc.pid!==r.p.id)return J(404,{error:"Not found."});await store.del("piece:"+pc.id);await store.del("img:"+pc.id);return J(200,{ok:true})}
+  if(path==="/admin"&&method==="POST")return admin(body);
+  return J(404,{error:"not found"})}
+ return {handle}}
+
+const SCHEMA="CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)";
+function d1store(db){
+ return {mode:"live",
+  async get(k){const r=await db.prepare("SELECT v FROM kv WHERE k=?").bind(k).first();return r?JSON.parse(r.v):null},
+  async put(k,v){await db.prepare("INSERT INTO kv (k,v) VALUES (?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(k,JSON.stringify(v)).run()},
+  async del(k){await db.prepare("DELETE FROM kv WHERE k=?").bind(k).run()},
+  async list(p){const r=await db.prepare("SELECT k,v FROM kv WHERE k LIKE ? ESCAPE '\\'").bind(p.replace(/[%_\\]/g,"\\$&")+"%").all();return (r.results||[]).map(x=>({k:x.k,v:JSON.parse(x.v)}))}}}
+let ready=false;
+export async function onRequest(ctx){
+ const {request,env}=ctx;const url=new URL(request.url);
+ const path=url.pathname.replace(/^\/api/,"")||"/";
+ const H={"content-type":"application/json","cache-control":"no-store"};
+ if(!env.CAMP_DB)return new Response(JSON.stringify({error:"setup",detail:"No D1 database is bound as CAMP_DB yet."}),{status:503,headers:H});
+ if(!ready){await env.CAMP_DB.exec(SCHEMA);ready=true}
+ let body={};if(request.method==="POST"){try{body=await request.json()}catch(e){return new Response(JSON.stringify({error:"bad json"}),{status:400,headers:H})}}
+ const api=makeApi(d1store(env.CAMP_DB),env.ADMIN_KEY);
+ const r=await api.handle(request.method,path,body);
+ return new Response(JSON.stringify(r.json),{status:r.status,headers:H})}
