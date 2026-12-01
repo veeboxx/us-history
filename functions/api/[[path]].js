@@ -1,6 +1,9 @@
 // Cloudflare Pages Function: /api/* — storage is a D1 database bound as CAMP_DB, teacher key is the ADMIN_KEY secret.
 /* Shared API logic. Runs inside the Cloudflare Pages Function (D1 store) and inside the page's demo mode (localStorage store). */
 const ISSUE_IDS=["imm","abo","gun","hea","cli","pol","tax","edu"];
+const PALETTE=["#f08a1c","#f7d117","#8fd14f","#0f5b34","#12a3a3","#6fd3f7","#2340c8","#a23bd1","#f77fb3","#9b1b30","#8a5a2b","#2f3542"];
+const SYMBOLS=["🦅","🌲","⚓","🌾","🤝","🔥","⭐","🛠️","🌊","🏔️","🚀","🦫","🐻","🌵","🍎","⚡","🦉","🐺","🌽","🏭","🎸","🦬","🍊","🐢"];
+const isClaimed=x=>!!(x.name||(x.stances&&Object.keys(x.stances).length)||(x.emoji&&x.emoji!=="★"));
 const PIECE_TYPES={button:{cost:1,label:"Campaign button"},shirt:{cost:2,label:"T-shirt"},ad:{cost:3,label:"Commercial"}};
 const PHASES=["platform","campaign","election","done"];
 const CODE_WORDS=["ELM","OAK","PINE","MAPLE","EAGLE","BELL","FLAG","STAR","RIVER","CEDAR","ORCA","LYNX","HAWK","BISON","FALCON","SUMMIT","HARBOR","PRAIRIE","CANYON","ASPEN"];
@@ -15,8 +18,8 @@ function makeApi(store,adminKey){
  async function partyByCode(code){code=clampStr(code,24).toUpperCase();const c=await store.get("code:"+code);if(!c)return null;const p=await store.get("party:"+c.pid);return p?{c,p,code}:null}
  async function newParty(label){
   const idx=((await store.get("counter"))||0)+1;await store.put("counter",idx);
-  const colors=["#ff6b35","#2ec4b6","#ffbf00","#7b5cff","#ff4d8d","#3a86ff","#7ddf64","#e4572e","#00b4d8","#c77dff"];
-  const p={id:"p"+idx,n:idx,label:label||("Group "+idx),name:"",color:colors[(idx-1)%colors.length],emoji:"★",slogan:"",stances:{},focus:[],funds:6,created:Date.now()};
+  const used=(await partiesList()).map(x=>x.color);
+  const p={id:"p"+idx,n:idx,label:label||("Group "+idx),name:"",color:PALETTE.find(x=>!used.includes(x))||PALETTE[(idx-1)%PALETTE.length],emoji:"★",slogan:"",stances:{},focus:[],funds:6,created:Date.now()};
   await store.put("party:"+p.id,p);return p}
  async function newCode(pid,label,fixed){let code=fixed;if(!code||(await store.get("code:"+code))){for(let i=0;i<20;i++){code=makeCode();if(!(await store.get("code:"+code)))break}}
   await store.put("code:"+code,{pid,label});return code}
@@ -37,7 +40,7 @@ function makeApi(store,adminKey){
   if(!adminKey||b.key!==adminKey)return J(401,{error:"Wrong teacher key."});
   const a=b.action,cfg=await getCfg();
   if(a==="check")return J(200,{ok:true});
-  if(a==="gen_codes"){const fx=Array.isArray(b.fixed)?b.fixed.map(x=>clampStr(x,24).toUpperCase()):null;const lb=Array.isArray(b.labels)?b.labels.map(x=>clampStr(x,30)).filter(Boolean).slice(0,40):null;const n=fx?fx.length:(lb&&lb.length)?lb.length:Math.max(1,Math.min(20,parseInt(b.n,10)||1));const out=[];for(let i=0;i<n;i++){const p=await newParty(lb&&lb[i]);const code=await newCode(p.id,p.label,fx&&fx[i]);out.push({code,pid:p.id,label:p.label})}return J(200,{codes:out})}
+  if(a==="gen_codes"){const fx=Array.isArray(b.fixed)?b.fixed.map(x=>clampStr(x,24).toUpperCase()):null;const lb=Array.isArray(b.labels)?b.labels.map(x=>clampStr(x,30)).filter(Boolean).slice(0,40):null;const n=fx?fx.length:(lb&&lb.length)?lb.length:Math.max(1,Math.min(12,parseInt(b.n,10)||1));const out=[];for(let i=0;i<n;i++){const p=await newParty(lb&&lb[i]);const code=await newCode(p.id,p.label,fx&&fx[i]);out.push({code,pid:p.id,label:p.label})}return J(200,{codes:out})}
   if(a==="codes"){const rows=await store.list("code:");const ps=await partiesList();return J(200,{codes:rows.map(r=>{const p=ps.find(x=>x.id===r.v.pid)||{};return {code:r.k.slice(5),pid:r.v.pid,label:r.v.label,name:p.name||"",funds:p.funds,stances:Object.keys(p.stances||{}).length}}).sort((x,y)=>x.pid.localeCompare(y.pid,undefined,{numeric:true}))})}
   if(a==="phase"){if(!PHASES.includes(b.phase))return J(400,{error:"bad phase"});cfg.phase=b.phase;if(b.phase==="platform"||b.phase==="campaign"){cfg.results=null;cfg.revealed=0}await store.put("cfg",cfg);return J(200,{cfg})}
   if(a==="event"){cfg.event=b.event||null;await store.put("cfg",cfg);return J(200,{cfg})}
@@ -48,12 +51,19 @@ function makeApi(store,adminKey){
   if(a==="reveal"){const len=(cfg.results||[]).length;cfg.revealed=Math.max(0,Math.min(len,parseInt(b.n,10)||0));cfg.phase=(len&&cfg.revealed>=len)?"done":"election";await store.put("cfg",cfg);return J(200,{cfg})}
   if(a==="delete_party"){const p=await store.get("party:"+b.pid);if(!p)return J(404,{error:"no party"});for(const r of await store.list("code:"))if(r.v.pid===p.id)await store.del(r.k);for(const x of await pieces())if(x.pid===p.id){await store.del("piece:"+x.id);await store.del("img:"+x.id)}await store.del("party:"+p.id);return J(200,{ok:true})}
   if(a==="seed"){ // practice parties so the board has something on it
-   const demo=[["Prairie Compact","🌾",{imm:3,abo:3,gun:4,hea:3,cli:4,pol:4,tax:4,edu:4},["gun","tax","cli"],"#ffbf00"],
-    ["Harbor Alliance","⚓",{imm:2,abo:1,gun:2,hea:2,cli:1,pol:2,tax:2,edu:2},["hea","cli","abo"],"#3a86ff"],
-    ["Liberty First","🦅",{imm:5,abo:5,gun:5,hea:4,cli:5,pol:5,tax:5,edu:5},["imm","tax","gun"],"#ff6b35"],
-    ["Common Ground","🤝",{imm:3,abo:3,gun:3,hea:3,cli:3,pol:3,tax:3,edu:3},["hea","tax","edu"],"#2ec4b6"],
-    ["Green Frontier","🌲",{imm:2,abo:2,gun:3,hea:2,cli:1,pol:3,tax:2,edu:2},["cli","hea","edu"],"#7ddf64"]];
-   let di=0;for(const d of demo){di++;const p=await newParty("Practice "+di);p.name=d[0];p.emoji=d[1];p.stances=d[2];p.focus=d[3];p.color=d[4];p.funds=6;await store.put("party:"+p.id,p);await newCode(p.id,p.label,"PRACTICE-"+di)}
+   const demo=[["Prairie Compact","🌾",{imm:3,abo:3,gun:4,hea:3,cli:4,pol:4,tax:4,edu:4},["gun","tax","cli"]],
+    ["Harbor Alliance","⚓",{imm:2,abo:1,gun:2,hea:2,cli:1,pol:2,tax:2,edu:2},["hea","cli","abo"]],
+    ["Liberty First","🦅",{imm:5,abo:5,gun:5,hea:4,cli:5,pol:5,tax:5,edu:5},["imm","tax","gun"]],
+    ["Common Ground","🤝",{imm:3,abo:3,gun:3,hea:3,cli:3,pol:3,tax:3,edu:3},["hea","tax","edu"]],
+    ["Green Frontier","🌲",{imm:2,abo:2,gun:3,hea:2,cli:1,pol:3,tax:2,edu:2},["cli","hea","edu"]],
+    ["Mountain Pioneers","🏔️",{imm:4,abo:4,gun:5,hea:4,cli:4,pol:4,tax:5,edu:3},["gun","tax","pol"]],
+    ["Workers United","🛠️",{imm:3,abo:2,gun:3,hea:1,cli:2,pol:2,tax:1,edu:2},["hea","tax","edu"]],
+    ["Heartland Alliance","🌽",{imm:4,abo:4,gun:4,hea:3,cli:3,pol:4,tax:3,edu:4},["abo","edu","imm"]],
+    ["Rising Tide","🌊",{imm:1,abo:1,gun:1,hea:1,cli:1,pol:1,tax:2,edu:1},["cli","abo","hea"]],
+    ["Frontier Futures","🚀",{imm:2,abo:3,gun:3,hea:3,cli:2,pol:3,tax:4,edu:1},["edu","tax","cli"]]];
+   const n=Math.max(1,Math.min(10,parseInt(b.n,10)||5));
+   const have=(await store.list("code:PRACTICE-")).length;
+   for(let k=0;k<n;k++){const d=demo[(have+k)%demo.length],num=have+k+1;const p=await newParty("Practice "+num);const used=(await partiesList()).filter(x=>x.id!==p.id);p.name=d[0];p.emoji=used.some(x=>x.emoji===d[1])?SYMBOLS.find(s=>!used.some(x=>x.emoji===s)):d[1];p.stances=d[2];p.focus=d[3];p.funds=6;await store.put("party:"+p.id,p);await newCode(p.id,p.label,"PRACTICE-"+num)}
    return J(200,{ok:true})}
   if(a==="reset"){
    if(b.scope==="election"){cfg.results=null;cfg.revealed=0;cfg.phase="campaign";await store.put("cfg",cfg)}
@@ -67,7 +77,7 @@ function makeApi(store,adminKey){
   if(path.startsWith("/img/")&&method==="GET"){const d=await store.get("img:"+path.slice(5));return d?J(200,{img:d}):J(404,{error:"none"})}
   if(path==="/login"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"That code isn't right. Check it and try again."});const pcs=await pieces();return J(200,{code:r.code,party:pub(r.p,pcs)})}
   const cfg=await getCfg();
-  if(path==="/party"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});if(cfg.phase==="election"||cfg.phase==="done")return J(403,{error:"The election has started. Everything is locked."});const p=cleanParty(body.party||{},cfg,r.p);await store.put("party:"+p.id,p);return J(200,{ok:true})}
+  if(path==="/party"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});if(cfg.phase==="election"||cfg.phase==="done")return J(403,{error:"The election has started. Everything is locked."});const p=cleanParty(body.party||{},cfg,r.p);const others=(await partiesList()).filter(x=>x.id!==p.id&&isClaimed(x));if(others.some(x=>x.color===p.color))return J(409,{error:"Another party already has that color.",taken:"color"});if(p.emoji!=="★"&&others.some(x=>x.emoji===p.emoji))return J(409,{error:"Another party already has that symbol.",taken:"emoji"});await store.put("party:"+p.id,p);return J(200,{ok:true})}
   if(path==="/piece"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});if(cfg.phase!=="campaign")return J(403,{error:"Campaign pieces open during the Campaign phase."});
    const t=PIECE_TYPES[(body.piece||{}).type];if(!t)return J(400,{error:"Pick a piece type."});const inp=body.piece;if(!ISSUE_IDS.includes(inp.issue))return J(400,{error:"Pick an issue to target."});
    const text=clampStr(inp.text,280);if(text.length<8)return J(400,{error:"Write your message (at least a sentence)."});
