@@ -526,10 +526,14 @@ function runElection(parties,cfg){
  const top=Object.entries(ev).sort((a,b)=>b[1]-a[1]);
  if(top.length<2||top[0][1]>=270)return r1;
  const fin=top.slice(0,3).map(x=>x[0]);let out=r1,prevShare={};
- for(let ballot=2;ballot<=7;ballot++){const rb=[];
+ for(let ballot=2;ballot<=4;ballot++){const rb=[],forced=ballot===4;
   ELECTION_ORDER.forEach(ab=>{if(ab==="DC")return;const o=(odds[ab]||[]).filter(x=>fin.includes(x.id));if(!o.length)return;
    const mu=Math.max(...o.map(x=>x.u));let z=0;const q=o.map(x=>{const e=Math.pow(Math.exp(MODEL.k*(x.u-mu)),2)*Math.exp(14*(ballot-2)*((prevShare[x.id]||0)-1/3));z+=e;return {id:x.id,e}});q.forEach(x=>x.p=x.e/z);q.sort((a,b)=>b.p-a.p);
-   const d=drawFrom(q);rb.push({st:ab,w:d.w,roll:d.roll,p:Object.fromEntries(q.map(x=>[x.id,+x.p.toFixed(3)])),round:ballot})});
+   const d=drawFrom(q);rb.push({st:ab,w:d.w,roll:d.roll,p:Object.fromEntries(q.map(x=>[x.id,+x.p.toFixed(3)])),round:ballot,fin:forced?1:0})});
+  if(forced){ // the House must pick someone: guarantee the front-runner reaches 26
+   const lead=Object.keys(prevShare).sort((a,b)=>(prevShare[b]-prevShare[a])||((ev[b]||0)-(ev[a])||0))[0]||fin[0];
+   let have=rb.filter(r=>r.w===lead).length;
+   rb.filter(r=>r.w!==lead).sort((a,b)=>(b.p[lead]||0)-(a.p[lead]||0)).forEach(r=>{if(have<26){r.w=lead;have++}})}
   out=out.concat(rb);const vc={};rb.forEach(r=>vc[r.w]=(vc[r.w]||0)+1);prevShare={};for(const id in vc)prevShare[id]=vc[id]/rb.length;if(Math.max(0,...Object.values(vc))>=26)break}
  return out}
 
@@ -552,9 +556,9 @@ async function playCall(r,fast){
  $$(".tvrow",el).forEach(x=>{const isW=x.dataset.id===r.w;x.classList.toggle("lose",!isW);x.classList.toggle("win",isW);if(isW)x.querySelector(".tvn").insertAdjacentHTML("beforeend",' <em class="chk">✔ WINNER</em>')});const hd=el.querySelector(".tvhd");if(hd)hd.innerHTML=`<b>${r.round>=2?"The delegation's vote":"The call"}</b><span>${upset?"an upset":"winner"}</span>`;
  const stp=el.querySelector(".tvstamp");stp.style.background=w?w.color:"#444";stp.style.color=w?inkOn(w.color):"#fff";stp.innerHTML=`<span class="tvtag win" style="background:#ffffff33;color:inherit">${r.round>=2?"DELEGATION VOTES FOR":"WINNER"}</span><b>${dotOf(w,48)} ${esc(pname(w))}</b>${upset?`<em>UPSET · only ${Math.round((r.p[r.w]||0)*100)}% going in</em>`:""}`;
  el.classList.add("won");return el}
-async function houseCard(kind,ps,ballot){
+async function houseCard(kind,ps,ballot,final){
  const first=kind==="first";
- const el=tvEl("full runoff",`<div class="fx"><small>${first?"NO ELECTORAL MAJORITY":"NO MAJORITY YET"}</small><h1>${first?"No one reached 270":"Ballot "+(ballot-1)+" is split"}</h1><div class="duel">${ps.map((x,i)=>`${i?'<i>·</i>':''}<div>${dotOf(x.p,first?84:76)}<b>${esc(pname(x.p))}</b><span>${x.v} ${first?"EV":"states"}</span></div>`).join("")}</div><p>${first?"The 12th Amendment sends the election to the House of Representatives. It chooses among the top three. Each state's delegation gets one vote, and <b>26 of 50 states</b> wins.":"No one has 26 states yet, so the House votes again. Ballot "+ballot+" is next."}</p><button class="btn live" id="runoffGo">${first?"Begin the House vote":"Vote again"} ▶</button><p class="click">Click anywhere or press Space</p></div>`);
+ const el=tvEl("full runoff",`<div class="fx"><small>${first?"NO ELECTORAL MAJORITY":"NO MAJORITY YET"}</small><h1>${first?"No one reached 270":"Ballot "+(ballot-2)+" is split"}</h1><div class="duel">${ps.map((x,i)=>`${i?'<i>·</i>':''}<div>${dotOf(x.p,first?84:76)}<b>${esc(pname(x.p))}</b><span>${x.v} ${first?"EV":"states"}</span></div>`).join("")}</div><p>${first?"The 12th Amendment sends the election to the House of Representatives. It chooses among the top three. Each state's delegation gets one vote, and <b>26 of 50 states</b> wins.":(final?"The House cannot deadlock forever. This is the deciding ballot, and delegations must settle on a president.":"No one has 26 states yet, so the House votes again. Ballot "+(ballot-1)+" is next.")}</p><button class="btn live" id="runoffGo">${first?"Begin the House vote":(final?"Cast the deciding ballot":"Vote again")} ▶</button><p class="click">Click anywhere or press Space</p></div>`);
  await sleep(60);el.classList.add("in");
  await new Promise(res=>{SHOW.hold=()=>{SHOW.hold=null;res()};el.addEventListener("click",()=>SHOW.hold&&SHOW.hold())});
  tvOff(el)}
@@ -606,7 +610,7 @@ async function showPump(){
    const nx=cfg.results[next];
    if(nx&&nx.round!==r.round){
     if(nx.round===2){const ev=tally(cfg.results.filter(x=>x.round===1)),fin=Object.keys(nx.p);await houseCard("first",Object.entries(ev).filter(([id])=>fin.includes(id)).sort((a,b)=>b[1]-a[1]).map(([id,v])=>({p:partyOf(id),v})),2)}
-    else{const vt=vtally(cfg.results.filter(x=>x.round===r.round));await houseCard("again",Object.entries(vt).sort((a,b)=>b[1]-a[1]).map(([id,v])=>({p:partyOf(id),v})),nx.round)}}
+    else{const vt=vtally(cfg.results.filter(x=>x.round===r.round));await houseCard("again",Object.entries(vt).sort((a,b)=>b[1]-a[1]).map(([id,v])=>({p:partyOf(id),v})),nx.round,!!nx.fin)}}
    if(next===len){await sleep(300);winnerScreen()}
   }
  }finally{SHOW.busy=false}}
