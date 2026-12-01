@@ -302,7 +302,16 @@ html[data-theme=dark] .pill.ok{background:#12341f;color:#6fe3a1;border-color:#24
 .ev b{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.15;display:block;margin-bottom:3px}
 .ev{transition:border-color .12s,transform .12s}.ev:hover{border-color:var(--blue);transform:translateY(-1px)}
 @media(max-width:760px){.mk{grid-template-columns:1fr}.thead h1{font-size:36px}}
-@media print{body{background:var(--white);color:#000}.top,.demo,.ticker,.board,.home,.stars,#app{display:none!important}.slips{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}.slip{border:2px dashed #000;padding:14px;color:#000;page-break-inside:avoid}.slip h3{color:#000;font-size:20px}.slip .code{color:#000;font-size:30px;display:block;margin:6px 0}}
+@media print{@page{margin:.5in}body{background:#fff!important;color:#000}.top,.demo,.ticker,.board,.home,.stars,#app,.nroot,.tv,.toast{display:none!important}
+.slips{display:grid!important;grid-template-columns:1fr 1fr;gap:.18in;font-family:Arial,Helvetica,sans-serif}
+.slip{border:2px dashed #000;border-radius:6px;padding:.16in .2in;color:#000;background:#fff;page-break-inside:avoid;break-inside:avoid;position:relative}
+.slip::before{content:"\2702";position:absolute;top:-.14in;left:.2in;background:#fff;padding:0 4px;font-size:14px;line-height:1}
+.slip .sh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #000;padding-bottom:5px;margin-bottom:7px;font-size:15px}.slip .sh span{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.slip .sl{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#444;margin-top:6px}
+.slip .sv{font-size:16px;font-weight:700;min-height:20px;border-bottom:1px solid #999;padding-bottom:2px;word-break:break-word}.slip .sv.sn{font-size:13px;font-weight:600}
+.slip .blank{display:block;height:18px}
+.slip .code{display:block;font-family:"Courier New",monospace;font-size:28px;font-weight:700;letter-spacing:.06em;text-align:center;border:2px solid #000;border-radius:4px;padding:6px;margin:5px 0 6px}
+.slip .su{font-size:9px;text-align:center;color:#444}}
 
 html[data-theme=dark]{--bg:#0a1020;--white:#101a33;--panel:#131e3a;--panel2:#1b2a50;--soft:#0f182f;--line:#2b3c68;--line2:#1d2b50;--sel:#1c3566;--none:#1b2745;--dots:#2a3858;--ink:#eef3ff;--mute:#a9b8d8;--blue:#6db2ff;--red:#ff5470;--hot:#6db2ff;--live:#ff5470;--ok:#4fd98a;--navy:#2c4a86}
 html[data-theme=dark] .top{background:linear-gradient(90deg,#0b3a66,#2c2a63 50%,#7d0f27)}
@@ -948,7 +957,7 @@ function teacherView(){
  const stat=(n,l,h)=>`<div class="stat"><b>${n}</b><span>${l}</span>${h?`<small>${h}</small>`:""}</div>`;
  return `<div class="wrap tdesk"><div class="stars"></div><div class="thead"><div><h1>Teacher desk</h1><p class="muted">Run the week, hand out codes, score the ads.</p></div><div class="stats">${stat(ps.length,"parties")}${stat(np,"platforms in")}${stat(pcs,"campaign pieces",unsc?unsc+" to score":"")}</div></div><div class="phasewrap">${phaseBar()}</div>
  <div class="tabs ttabs"><button data-ttab="run" class="${S.teacherTab==="run"?"on":""}">Run the game</button><button data-ttab="codes" class="${S.teacherTab==="codes"?"on":""}">Party codes</button><button data-ttab="score" class="${S.teacherTab==="score"?"on":""}">Score ads</button><button data-ttab="tools" class="${S.teacherTab==="tools"?"on":""}">Tools</button></div>
- <div id="tDyn">${teacherDyn()}</div></div><div id="slips" class="slips"></div>`}
+ <div id="tDyn">${teacherDyn()}</div></div>`}
 function setupCard(){return `<div class="wrap" style="max-width:820px;padding:30px 18px"><div class="card"><h2>One-time setup</h2><p>This site's database isn't connected yet. In Cloudflare, it takes about five minutes:</p><ol style="line-height:1.7"><li>Workers &amp; Pages → <b>D1 SQL database</b> → Create database named <code>campaign</code>.</li><li>Your Pages project → Settings → Bindings → <b>Add → D1 database</b>. Variable name <code>CAMP_DB</code>, pick that database.</li><li>Settings → Variables and Secrets → add a secret named <code>ADMIN_KEY</code> (this is your teacher key).</li><li>Redeploy (Deployments → Retry), then reload this page.</li></ol></div></div>`}
 function teacherDyn(){
  const t=S.teacherTab,c=S.snap.cfg;
@@ -986,7 +995,7 @@ function tTools(){return `<div class="card sec"><h2>Practice parties</h2><p clas
 
 async function adminCall(action,extra){return api("POST","/admin",{key:S.admin,action,...(extra||{})})}
 async function loadCodes(){try{S.codes=(await adminCall("codes")).codes}catch(e){}}
-function printSlips(){const rows=(S.codes||[]).filter(r=>r.code);$("#slips").innerHTML=rows.map(r=>`<div class="slip"><h3>Campaign HQ</h3>${esc(r.label)}<span class="code">${esc(r.code)}</span>Go to ${esc(location.host)}${esc(location.pathname)} and enter this code.</div>`).join("");setTimeout(()=>window.print(),100)}
+function printSlips(){const rows=(S.codes||[]).filter(r=>r.code),url=location.host+location.pathname;$("#slips").innerHTML=rows.map(r=>`<div class="slip"><div class="sh"><b>★ Campaign HQ</b><span>Run for President</span></div><div class="sl">Party</div><div class="sv">${r.name?esc(r.name):'<i class="blank"></i>'}</div><div class="sl">Team</div><div class="sv sn">${esc(r.label)}</div><div class="sl">Your code</div><div class="code">${esc(r.code)}</div><div class="su">${esc(url)}</div></div>`).join("");setTimeout(()=>window.print(),100)}
 async function teacherClick(e){
  const T=e.target.closest.bind(e.target);let b;
  try{
