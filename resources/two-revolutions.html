@@ -638,6 +638,10 @@ body.dragging{cursor:grabbing}body.dragging *{cursor:grabbing!important}
 .scene .tg,.hero .num,.btn,.tnav button,.card small{font-family:var(--display);font-weight:400}
 .btn{font-size:1.15rem;letter-spacing:.14em}.btn.small{font-size:1rem}
 .card small{display:none}.card h3{font-size:clamp(2rem,2.8vw,2.6rem)}
+
+/* sort feedback: green = correct, red = wrong */
+.fact.right{border-color:#2a8a4a;background:#2a8a4a2b;color:#14532d}.fact.right:before{content:"✓ ";font-weight:800;color:#1f7a3f}
+.fact.wrong{border-color:#c0392b;background:#c0392b24;color:#7f1d1d}.fact.wrong:before{content:"✕ ";font-weight:800;color:#b3261e}
 </style></head><body>
 <header class="bar" id="bar">
   <a href="#hub" id="homeBtn">← Contents</a>
@@ -833,7 +837,7 @@ body.dragging{cursor:grabbing}body.dragging *{cursor:grabbing!important}
   <div class="page wide">
     <div class="block reveal">
       <h2>Sort the evidence</h2>
-      <p class="sub"><b>Drag</b> each fact into the zone where it belongs: <b>America only</b>, <b>France only</b>, or <b>Both</b>. You can drag a placed fact to another zone or back to the pile. (On a keyboard, press Enter on a fact, then click a zone.) Press <b>Check</b> to see how many are right. It will not tell you which ones, so use the readings and timeline.</p>
+      <p class="sub"><b>Drag</b> each fact into the zone where it belongs: <b>America only</b>, <b>France only</b>, or <b>Both</b>. You can drag a placed fact to another zone or back to the pile. (On a keyboard, press Enter on a fact, then click a zone.) Press <b>Check</b>: correct facts turn <b style='color:#2a8a4a'>green</b> and wrong ones turn <b style='color:#b3261e'>red</b>. Move the red ones and check again.</p>
       <div class="sorter" id="sorter">
         <div class="sbank" id="sBank"></div>
         <div class="szones">
@@ -1086,7 +1090,7 @@ let pick=null;
 function renderSort(){const bank=$("#sBank");bank.innerHTML="";["us","both","fr"].forEach(z=>$("#z-"+z).innerHTML="");
  const order=FACTS.map((_,i)=>i);
  if(!renderSort.o){renderSort.o=order.slice();for(let i=order.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[renderSort.o[i],renderSort.o[j]]=[renderSort.o[j],renderSort.o[i]]}}
- renderSort.o.forEach(i=>{const b=document.createElement("button");b.className="fact"+(pick===i?" sel":"");b.textContent=FACTS[i][0];
+ renderSort.o.forEach(i=>{const b=document.createElement("button");b.className="fact"+(pick===i?" sel":"");b.textContent=FACTS[i][0];b.dataset.i=i;
   const tap=()=>{const z=S.sort[i];if(z){delete S.sort[i];save();pick=null}else pick=(pick===i?null:i);renderSort()};
   b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tap()}});
   b.addEventListener("click",e=>e.stopPropagation());
@@ -1108,7 +1112,7 @@ function renderSort(){const bank=$("#sBank");bank.innerHTML="";["us","both","fr"
 $$("#sorter .zone").forEach(z=>z.addEventListener("click",()=>{if(pick===null)return;S.sort[pick]=z.dataset.z;pick=null;save();renderSort();$("#sMsg").textContent=""}));
 $("#sCheck").addEventListener("click",()=>{const n=Object.keys(S.sort).length;const m=$("#sMsg");
  if(n<FACTS.length){m.textContent=`Sort all ${FACTS.length} facts first (${FACTS.length-n} left).`;return}
- const r=FACTS.filter((f,i)=>S.sort[i]===f[1]).length;m.textContent=r===FACTS.length?`${r} of ${FACTS.length} correct. Perfect sort!`:`${r} of ${FACTS.length} correct. Reread, then try moving some.`;m.style.color=r===FACTS.length?"#2a8a4a":"var(--brick)"});
+ const r=FACTS.filter((f,i)=>S.sort[i]===f[1]).length;$$("#sorter .zone .fact").forEach(f=>{f.classList.add(S.sort[+f.dataset.i]===FACTS[+f.dataset.i][1]?"right":"wrong")});m.textContent=r===FACTS.length?`${r} of ${FACTS.length} correct. Perfect sort!`:`${r} of ${FACTS.length} correct. Move the red ones to a new zone and check again.`;m.style.color=r===FACTS.length?"#2a8a4a":"var(--brick)"});
 $("#sReset").addEventListener("click",()=>{S.sort={};pick=null;save();renderSort();$("#sMsg").textContent=""});
 renderSort();
 {const ta=$("#ta-p6"),wc=$("#wc");const u=()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+" word"+(n===1?"":"s")};ta.addEventListener("input",u);u()}
