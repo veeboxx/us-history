@@ -273,7 +273,7 @@ function makeApi(store,adminKey){
   if(!adminKey||b.key!==adminKey)return J(401,{error:"Wrong teacher key."});
   const a=b.action,cfg=await getCfg();
   if(a==="check")return J(200,{ok:true});
-  if(a==="gen_codes"){const fx=Array.isArray(b.fixed)?b.fixed.map(x=>clampStr(x,24).toUpperCase()):null;const n=fx?fx.length:Math.max(1,Math.min(20,parseInt(b.n,10)||1));const out=[];for(let i=0;i<n;i++){const p=await newParty();const code=await newCode(p.id,p.label,fx&&fx[i]);out.push({code,pid:p.id,label:p.label})}return J(200,{codes:out})}
+  if(a==="gen_codes"){const fx=Array.isArray(b.fixed)?b.fixed.map(x=>clampStr(x,24).toUpperCase()):null;const lb=Array.isArray(b.labels)?b.labels.map(x=>clampStr(x,30)).filter(Boolean).slice(0,40):null;const n=fx?fx.length:(lb&&lb.length)?lb.length:Math.max(1,Math.min(20,parseInt(b.n,10)||1));const out=[];for(let i=0;i<n;i++){const p=await newParty(lb&&lb[i]);const code=await newCode(p.id,p.label,fx&&fx[i]);out.push({code,pid:p.id,label:p.label})}return J(200,{codes:out})}
   if(a==="codes"){const rows=await store.list("code:");const ps=await partiesList();return J(200,{codes:rows.map(r=>{const p=ps.find(x=>x.id===r.v.pid)||{};return {code:r.k.slice(5),pid:r.v.pid,label:r.v.label,name:p.name||"",funds:p.funds,stances:Object.keys(p.stances||{}).length}}).sort((x,y)=>x.pid.localeCompare(y.pid,undefined,{numeric:true}))})}
   if(a==="phase"){if(!PHASES.includes(b.phase))return J(400,{error:"bad phase"});cfg.phase=b.phase;if(b.phase==="platform"||b.phase==="campaign"){cfg.results=null;cfg.revealed=0}await store.put("cfg",cfg);return J(200,{cfg})}
   if(a==="event"){cfg.event=b.event||null;await store.put("cfg",cfg);return J(200,{cfg})}
@@ -289,7 +289,7 @@ function makeApi(store,adminKey){
     ["Liberty First","🦅",{imm:5,abo:5,gun:5,hea:4,cli:5,pol:5,tax:5,edu:5},["imm","tax","gun"],"#ff6b35"],
     ["Common Ground","🤝",{imm:3,abo:3,gun:3,hea:3,cli:3,pol:3,tax:3,edu:3},["hea","tax","edu"],"#2ec4b6"],
     ["Green Frontier","🌲",{imm:2,abo:2,gun:3,hea:2,cli:1,pol:3,tax:2,edu:2},["cli","hea","edu"],"#7ddf64"]];
-   for(const d of demo){const p=await newParty("Practice");p.name=d[0];p.emoji=d[1];p.stances=d[2];p.focus=d[3];p.color=d[4];p.funds=6;await store.put("party:"+p.id,p)}
+   let di=0;for(const d of demo){di++;const p=await newParty("Practice "+di);p.name=d[0];p.emoji=d[1];p.stances=d[2];p.focus=d[3];p.color=d[4];p.funds=6;await store.put("party:"+p.id,p);await newCode(p.id,p.label,"PRACTICE-"+di)}
    return J(200,{ok:true})}
   if(a==="reset"){
    if(b.scope==="election"){cfg.results=null;cfg.revealed=0;cfg.phase="campaign";await store.put("cfg",cfg)}
@@ -662,16 +662,17 @@ function tRun(){
  <div class="note">Open <a href="#/board" target="_blank">The Map</a> on the projector. Students' screens update on their own.</div></div>`}
 function tCodes(){
  const rows=S.codes||[];
- return `<div class="card sec"><h2>Party codes</h2><p class="muted">Each code opens one party's workspace. Hand a code to each team. Anyone with the code can edit that party.</p>
- <div class="row"><label class="lbl" for="genN">How many teams?</label><input type="number" id="genN" value="6" min="1" max="20" style="width:90px"><button class="btn" id="genGo">Make codes</button><button class="btn ghost" id="codesRefresh">Refresh list</button><button class="btn ghost" id="printSlips" ${rows.length?"":"disabled"}>Print code slips</button><button class="btn ghost" id="csvCodes" ${rows.length?"":"disabled"}>Download CSV</button></div>
- <div style="overflow:auto;margin-top:12px"><table class="tb"><tr><th>Code</th><th>Team label</th><th>Party name</th><th>Stances</th><th>Funds</th><th></th></tr>
- ${rows.map(r=>`<tr><td class="code">${esc(r.code)}</td><td><input type="text" value="${esc(r.label)}" data-label="${r.pid}" style="padding:4px 8px"></td><td>${esc(r.name||"—")}</td><td>${r.stances}/8</td><td><input type="number" value="${r.funds}" min="0" max="99" data-fund="${r.pid}" style="width:70px;padding:4px 8px"></td><td><button class="btn ghost sm" data-delparty="${r.pid}">Delete</button></td></tr>`).join("")||`<tr><td colspan="6" class="muted">No codes yet. Make some above.</td></tr>`}</table></div>
+ return `<div class="card sec"><h2>Party codes</h2><p class="muted">Each code opens one party's workspace. Type your students' names or class period in the Group column so you know whose code is whose. Anyone with the code can edit that party.</p>
+ <label class="lbl" for="genNames">Group names, one per line (optional). Each line becomes one code, e.g. "Period 3: Maya, Jo, Sam"</label><textarea id="genNames" rows="4" placeholder="Period 3: Maya, Jo, Sam&#10;Period 3: Eli, Ana, Dev" style="margin:4px 0 10px"></textarea>
+ <div class="row"><label class="lbl" for="genN">Or just how many teams?</label><input type="number" id="genN" value="6" min="1" max="20" style="width:90px"><button class="btn" id="genGo">Make codes</button><button class="btn ghost" id="codesRefresh">Refresh list</button><button class="btn ghost" id="printSlips" ${rows.length?"":"disabled"}>Print code slips</button><button class="btn ghost" id="csvCodes" ${rows.length?"":"disabled"}>Download CSV</button></div>
+ <div style="overflow:auto;margin-top:12px"><table class="tb"><tr><th>Code</th><th>Group (names / period)</th><th>Party name</th><th>Stances</th><th>Funds</th><th></th></tr>
+ ${rows.map(r=>`<tr><td class="code">${esc(r.code)}</td><td><input type="text" value="${esc(r.label)}" data-label="${r.pid}" style="padding:4px 8px;min-width:210px"></td><td>${esc(r.name||"—")}</td><td>${r.stances}/8</td><td><input type="number" value="${r.funds}" min="0" max="99" data-fund="${r.pid}" style="width:70px;padding:4px 8px"></td><td><button class="btn ghost sm" data-delparty="${r.pid}">Delete</button></td></tr>`).join("")||`<tr><td colspan="6" class="muted">No codes yet. Make some above.</td></tr>`}</table></div>
  <div class="row" style="margin-top:12px"><span class="muted">Funds for everyone:</span><input type="number" id="fundAll" value="6" style="width:80px"><button class="btn ghost sm" id="fundAllGo">Set all</button><button class="btn ghost sm" id="fundAdd">Add this much to all</button></div></div>`}
 function tScore(){
  const items=[];S.snap.parties.forEach(p=>(p.pieces||[]).forEach(pc=>items.push({p,pc})));
  return `<div class="card sec"><h2>Score campaign pieces</h2><p class="muted">Rubric: <b>0–5</b>. Is the issue clear? Does it speak to what voters in the target states care about? Is it accurate and persuasive? Scores of 4–5 give a real boost where that issue matters; unscored pieces do nothing yet.</p>
  ${items.length?`<div class="pieces">${items.map(({p,pc})=>`<div class="pc"><div style="padding:6px 11px;background:${p.color};color:${inkOn(p.color)};font-weight:700">${esc(p.emoji)} ${esc(pname(p))}</div>${pieceCard(pc).replace(/^<div class="pc">/,"").replace(/<\/div>$/,"")}<div class="tt" style="padding:0 11px 11px">${[0,1,2,3,4,5].map(n=>`<button data-score="${pc.id}" data-n="${n}" class="${pc.score===n?"on":""}">${n}</button>`).join("")}</div></div>`).join("")}</div>`:`<p class="muted">Nothing to score yet.</p>`}</div>`}
-function tTools(){return `<div class="card sec"><h2>Practice parties</h2><p class="muted">Adds five made-up parties so you can test the map, events, and election night before students log in. Delete them under Party codes.</p><button class="btn ghost" id="seedGo">Add 5 practice parties</button></div>
+function tTools(){return `<div class="card sec"><h2>Practice parties</h2><p class="muted">Adds five made-up parties (codes PRACTICE-1 to PRACTICE-5, listed under Party codes) so you can test the map, events, and election night before students log in. Delete them there when you're done.</p><button class="btn ghost" id="seedGo">Add 5 practice parties</button></div>
  <div class="card sec"><h2>How the odds work</h2>${howItWorks()}<p class="muted" style="font-size:15px">Under the hood: each state has eight issue weights and eight "lean" values built from 2024 results and national polling. Party match = weighted closeness of stances. Win probability = softmax of the party scores (k=${MODEL.k}). Focus bonus ${MODEL.focus*100}% per matching top-3 issue; unclear-party penalty ${MODEL.mushy*100}%; ad boost up to ${MODEL.pieceMax*100}% per piece, capped at ${MODEL.cap*100}% per state.</p></div>
  <div class="card sec"><h2>Start over</h2><p class="muted">Deletes all parties, codes, ads, and results.</p><button class="btn live" id="wipe">Delete everything</button></div>
  <div class="card"><button class="btn ghost" id="adminOut">Log out of teacher desk</button></div>`}
@@ -690,7 +691,7 @@ async function teacherClick(e){
  switch(e.target.id){
   case"adminGo":{const k=$("#adminKey").value.trim();try{await api("POST","/admin",{key:k,action:"check"});S.admin=k;sset("camp-admin",k);await loadCodes();render()}catch(err){$("#adminErr").textContent=err.status===401?"That key isn't right.":err.message}return}
   case"adminOut":S.admin=null;sset("camp-admin","");render();return;
-  case"genGo":{const n=+$("#genN").value||1;await adminCall("gen_codes",{n});await loadCodes();await fetchState();$("#tDyn").innerHTML=teacherDyn();return}
+  case"genGo":{const labels=($("#genNames").value||"").split("\n").map(x=>x.trim()).filter(Boolean),n=+$("#genN").value||1;await adminCall("gen_codes",labels.length?{labels}:{n});await loadCodes();await fetchState();$("#tDyn").innerHTML=teacherDyn();return}
   case"codesRefresh":await loadCodes();$("#tDyn").innerHTML=teacherDyn();return;
   case"printSlips":printSlips();return;
   case"csvCodes":{const csv="Team,Code,Party name\n"+(S.codes||[]).map(r=>[r.label,r.code,r.name].map(x=>`"${String(x||"").replace(/"/g,'""')}"`).join(",")).join("\n");const a=document.createElement("a");a.href="data:text/csv;charset=utf-8,"+encodeURIComponent(csv);a.download="party-codes.csv";document.body.appendChild(a);a.click();a.remove();return}

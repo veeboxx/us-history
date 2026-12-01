@@ -37,7 +37,7 @@ function makeApi(store,adminKey){
   if(!adminKey||b.key!==adminKey)return J(401,{error:"Wrong teacher key."});
   const a=b.action,cfg=await getCfg();
   if(a==="check")return J(200,{ok:true});
-  if(a==="gen_codes"){const fx=Array.isArray(b.fixed)?b.fixed.map(x=>clampStr(x,24).toUpperCase()):null;const n=fx?fx.length:Math.max(1,Math.min(20,parseInt(b.n,10)||1));const out=[];for(let i=0;i<n;i++){const p=await newParty();const code=await newCode(p.id,p.label,fx&&fx[i]);out.push({code,pid:p.id,label:p.label})}return J(200,{codes:out})}
+  if(a==="gen_codes"){const fx=Array.isArray(b.fixed)?b.fixed.map(x=>clampStr(x,24).toUpperCase()):null;const lb=Array.isArray(b.labels)?b.labels.map(x=>clampStr(x,30)).filter(Boolean).slice(0,40):null;const n=fx?fx.length:(lb&&lb.length)?lb.length:Math.max(1,Math.min(20,parseInt(b.n,10)||1));const out=[];for(let i=0;i<n;i++){const p=await newParty(lb&&lb[i]);const code=await newCode(p.id,p.label,fx&&fx[i]);out.push({code,pid:p.id,label:p.label})}return J(200,{codes:out})}
   if(a==="codes"){const rows=await store.list("code:");const ps=await partiesList();return J(200,{codes:rows.map(r=>{const p=ps.find(x=>x.id===r.v.pid)||{};return {code:r.k.slice(5),pid:r.v.pid,label:r.v.label,name:p.name||"",funds:p.funds,stances:Object.keys(p.stances||{}).length}}).sort((x,y)=>x.pid.localeCompare(y.pid,undefined,{numeric:true}))})}
   if(a==="phase"){if(!PHASES.includes(b.phase))return J(400,{error:"bad phase"});cfg.phase=b.phase;if(b.phase==="platform"||b.phase==="campaign"){cfg.results=null;cfg.revealed=0}await store.put("cfg",cfg);return J(200,{cfg})}
   if(a==="event"){cfg.event=b.event||null;await store.put("cfg",cfg);return J(200,{cfg})}
@@ -53,7 +53,7 @@ function makeApi(store,adminKey){
     ["Liberty First","🦅",{imm:5,abo:5,gun:5,hea:4,cli:5,pol:5,tax:5,edu:5},["imm","tax","gun"],"#ff6b35"],
     ["Common Ground","🤝",{imm:3,abo:3,gun:3,hea:3,cli:3,pol:3,tax:3,edu:3},["hea","tax","edu"],"#2ec4b6"],
     ["Green Frontier","🌲",{imm:2,abo:2,gun:3,hea:2,cli:1,pol:3,tax:2,edu:2},["cli","hea","edu"],"#7ddf64"]];
-   for(const d of demo){const p=await newParty("Practice");p.name=d[0];p.emoji=d[1];p.stances=d[2];p.focus=d[3];p.color=d[4];p.funds=6;await store.put("party:"+p.id,p)}
+   let di=0;for(const d of demo){di++;const p=await newParty("Practice "+di);p.name=d[0];p.emoji=d[1];p.stances=d[2];p.focus=d[3];p.color=d[4];p.funds=6;await store.put("party:"+p.id,p);await newCode(p.id,p.label,"PRACTICE-"+di)}
    return J(200,{ok:true})}
   if(a==="reset"){
    if(b.scope==="election"){cfg.results=null;cfg.revealed=0;cfg.phase="campaign";await store.put("cfg",cfg)}
