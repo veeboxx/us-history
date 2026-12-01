@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We the People: The Constitution, Article by Article · US History</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F8F3EC; --navy:#042B58; --navy-2:#06386f; --night:#021a36; --brick:#B83A26; --gold:#EF9B0C;
+  --surface:#F2EAD9; --card:#FDFBF5; --abyss:#EFE3CE; --muted:#5b6b7c; --line:#dccfb6;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif; --body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif; --serif:'Instrument Serif',Georgia,serif;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--cream);color:var(--navy);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 20px;color:#fff;background:linear-gradient(#021a36e8,#021a36b0);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff1a;transition:transform .4s var(--ease)}
+.bar.hide{transform:translateY(-100%)}
+.bar a,.bar button{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#ffffffcc;text-decoration:none;padding:6px 10px;border-radius:999px}
+.bar a:hover,.bar button:hover{color:#fff;background:#ffffff1f}
+.bar .title{font-family:var(--display);font-size:1.15rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid #ffffff80;transition:.4s var(--ease)}
+.dots i.v{background:#ffffff66}.dots i.d{background:var(--gold);border-color:var(--gold);box-shadow:0 0 10px var(--gold)}
+@media(max-width:640px){.bar .hide-s{display:none}.bar{padding:8px 12px}}
+
+/* ---------- views ---------- */
+.view{display:none;min-height:100vh}
+.view.on{display:block;animation:viewIn .7s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ---------- cover ---------- */
+#cover{position:relative;color:#fff;background:var(--night);overflow:hidden;display:none}
+#cover.on{display:grid;place-items:center;text-align:center;padding:90px 20px 60px}
+#cover .bg{position:absolute;inset:-4%;background:url(__A__hero-henry-lithograph.webp) center/cover;filter:saturate(.7) brightness(.42) blur(3px);transform:scale(1.06)}
+#cover:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#02142c00 0%,#021a36d9 78%),linear-gradient(#021a3600 55%,#021a36)}
+#cover .in{position:relative;z-index:2;max-width:880px}
+.kicker{font-family:var(--display);font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-size:clamp(.9rem,2.2vw,1.2rem)}
+#cover h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(3.2rem,12vw,8.5rem);line-height:.88;letter-spacing:.01em;margin:.2em 0 .1em;text-shadow:0 8px 40px #000a}
+#cover h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:var(--gold);font-size:.52em;letter-spacing:0;margin-top:.1em}
+#cover p.lede{font-size:clamp(1rem,2.2vw,1.25rem);color:#ffffffd9;max-width:620px;margin:1.2em auto 1.8em}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--night);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.9rem;padding:14px 28px;border-radius:999px;transition:transform .3s var(--ease),box-shadow .3s;box-shadow:0 6px 24px #ef9b0c55}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 34px #ef9b0c88}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor;box-shadow:none}
+.btn.small{padding:9px 18px;font-size:.78rem}
+.namebox{display:inline-flex;gap:10px;align-items:center;margin-bottom:22px;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;padding:6px 8px 6px 18px}
+.namebox input{background:transparent;border:0;color:#fff;font:inherit;width:200px;outline:none}
+.namebox input::placeholder{color:#ffffff99}
+.how{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px;font-size:.85rem;color:#ffffffb8}
+.how span{border:1px solid #ffffff33;border-radius:999px;padding:6px 14px;background:#ffffff0d}
+
+/* ---------- hub ---------- */
+#hub{background:radial-gradient(circle at 20% 0,#0a4a8f55,transparent 50%),radial-gradient(circle at 90% 60%,#b83a2640,transparent 45%),var(--night);color:#fff;padding:110px 20px 100px;position:relative;overflow:hidden}
+#hub:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff40 1px,transparent 1.2px);background-size:46px 46px;opacity:.18;mask-image:linear-gradient(#000,transparent 85%)}
+.hub-head{position:relative;text-align:center;max-width:720px;margin:0 auto 60px}
+.hub-head h2{font-family:var(--display);font-size:clamp(2.4rem,7vw,4.4rem);text-transform:uppercase;line-height:1}
+.hub-head p{color:#ffffffb8;margin-top:10px}
+.road{position:relative;max-width:980px;margin:0 auto;display:grid;gap:34px}
+.road:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:3px dashed #ef9b0c66;transform:translateX(-50%)}
+.stop{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.stop .node{position:absolute;left:50%;top:50%;width:46px;height:46px;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;background:var(--night);border:3px solid var(--gold);font-family:var(--display);font-weight:700;font-size:1.3rem;color:var(--gold);z-index:2;transition:.4s var(--ease)}
+.stop.done .node{background:var(--gold);color:var(--night);box-shadow:0 0 0 6px #ef9b0c33,0 0 26px var(--gold)}
+.stop .card{grid-column:1;margin-right:48px;text-align:right}
+.stop:nth-child(even) .card{grid-column:2;margin-right:0;margin-left:48px;text-align:left}
+.card{position:relative;display:block;color:inherit;text-decoration:none;text-align:left;border-radius:18px;overflow:hidden;background:var(--navy);border:1px solid #ffffff22;box-shadow:0 10px 40px #0007;transition:transform .5s var(--ease),border-color .3s;cursor:pointer;isolation:isolate}
+.card .pic{height:170px;background-size:cover;background-position:center 25%;filter:saturate(.85);transition:transform .8s var(--ease),filter .4s}
+.card:hover{transform:translateY(-8px) rotate(-.4deg);border-color:var(--gold)}
+.card:hover .pic{transform:scale(1.08);filter:saturate(1.1)}
+.card .txt{padding:16px 20px 20px;position:relative;background:linear-gradient(#042b58,#031f40)}
+.card small{font-family:var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-size:.9rem}
+.card h3{font-family:var(--display);font-size:1.9rem;line-height:1.05;text-transform:uppercase;margin:2px 0 6px}
+.card p{font-size:.9rem;color:#ffffffc4}
+.card .tag{position:absolute;right:12px;top:12px;background:var(--gold);color:var(--night);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;display:none}
+.stop.done .card .tag{display:block}
+.finish{position:relative;text-align:center;margin-top:60px;max-width:640px;margin-inline:auto}
+.finish p{color:#ffffffb8;margin-bottom:16px}
+@media(max-width:760px){
+  .road:before{left:22px}.stop{grid-template-columns:1fr;padding-left:56px}
+  .stop .node{left:22px;top:30px;transform:translate(-50%,0)}
+  .stop .card,.stop:nth-child(even) .card{grid-column:1;margin:0;text-align:left}
+}
+
+/* ---------- chapter ---------- */
+.hero{position:relative;color:#fff;min-height:68vh;display:flex;align-items:flex-end;padding:120px 24px 54px;background:var(--night);overflow:hidden}
+.hero .bg{position:absolute;inset:-6% 0;background-size:cover;background-position:center 30%;filter:brightness(.52) saturate(.9);will-change:transform}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#021a3600 20%,#021a36f0)}
+.hero .in{position:relative;z-index:2;max-width:1000px;margin:0 auto;width:100%}
+.hero .num{font-family:var(--display);color:var(--gold);letter-spacing:.3em;text-transform:uppercase}
+.hero h1{font-family:var(--display);text-transform:uppercase;font-size:clamp(2.8rem,9vw,6.4rem);line-height:.92;margin:.1em 0 .2em;text-shadow:0 6px 30px #0009}
+.hero p{max-width:640px;font-size:1.1rem;color:#ffffffdb}
+.hero .credit{position:absolute;right:14px;bottom:8px;font-size:.68rem;color:#ffffff99;z-index:2;text-align:right;max-width:60%}
+.page{max-width:980px;margin:0 auto;padding:60px 22px 40px}
+.page.wide{max-width:1180px}
+.block{margin:0 0 64px}
+.block>h2{font-family:var(--display);font-size:clamp(1.8rem,4.4vw,2.8rem);text-transform:uppercase;line-height:1;margin-bottom:6px;display:flex;align-items:center;gap:14px}
+.block>h2:after{content:"";height:3px;flex:1;background:linear-gradient(90deg,var(--gold),transparent);border-radius:3px}
+.block>.sub{color:var(--muted);margin-bottom:22px;max-width:680px}
+.block p{max-width:70ch;margin-bottom:1em}
+.lead{font-family:var(--serif);font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.35;max-width:36em}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 30px #042b5812}
+.panel h3{font-family:var(--display);font-size:1.5rem;text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+.fig{position:relative;border-radius:16px;overflow:hidden;background:var(--abyss);box-shadow:0 14px 40px #042b5833}
+.fig img{width:100%}
+.fig figcaption{font-size:.74rem;color:var(--muted);padding:8px 12px;background:var(--surface)}
+.pill{display:inline-block;font-family:var(--display);letter-spacing:.15em;text-transform:uppercase;font-size:.85rem;background:var(--navy);color:var(--gold);padding:3px 12px;border-radius:999px;margin-bottom:8px}
+.chapter-end{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;padding:30px 0 70px}
+
+/* glossary */
+.gl{border-bottom:2px dotted var(--brick);color:inherit;cursor:help;position:relative;background:linear-gradient(transparent 70%,#ef9b0c33 0);white-space:nowrap}
+.gl:hover,.gl:focus,.gl.open{background:#ef9b0c55}
+.tip{position:fixed;z-index:80;max-width:280px;background:var(--night);color:#fff;font-size:.85rem;line-height:1.45;padding:12px 14px;border-radius:12px;box-shadow:0 14px 40px #0008;border:1px solid var(--gold);pointer-events:none;opacity:0;transform:translateY(6px);transition:.2s var(--ease)}
+.tip.on{opacity:1;transform:none}
+.tip b{font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);display:block;font-size:.95rem}
+
+/* reading */
+.reading{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #042b5812}
+.reading>.head{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:18px 22px;background:var(--navy);color:#fff}
+.reading .head:before{content:"READ";font-family:var(--display);letter-spacing:.18em;font-size:.85rem;background:var(--gold);color:var(--night);border-radius:999px;padding:2px 12px;font-weight:700}
+.reading .head b{font-family:var(--display);font-size:1.35rem;letter-spacing:.04em;text-transform:uppercase;flex:1}
+.reading .head span{font-size:.78rem;color:#ffffffb0}
+.reading .txt{padding:8px 26px 26px;font-size:var(--rs,1.06rem);line-height:1.75}
+.reading .txt p{margin:1em 0;max-width:68ch}
+.reading .txt p:first-child:first-letter{font-family:var(--display);float:left;font-size:4.2em;line-height:.8;padding:.08em .1em 0 0;color:var(--brick);font-weight:700}
+.reading .txt ol{margin:1em 0 1em 1.4em;max-width:62ch}.reading .txt li{margin:.4em 0;padding-left:.3em}
+.reading .tools{display:flex;gap:8px;justify-content:flex-end;padding:10px 22px 0}
+.reading .tools button{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:700;font-size:.85rem;background:#fff}
+.reading .tools button:hover{background:var(--gold)}
+
+/* question cards */
+.qcard{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--brick);border-radius:14px;padding:18px 20px;margin:16px 0;transition:border-color .4s,box-shadow .4s}
+.qcard:focus-within{border-color:var(--gold);border-left-color:var(--brick);box-shadow:0 0 0 4px #ef9b0c33}
+.qcard.has{border-left-color:#2a8a4a}
+.qcard .ql{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--brick);font-size:.9rem}
+.qcard.has .ql{color:#2a8a4a}
+.qcard .qt{font-weight:600;margin:2px 0 10px}
+.qcard textarea{width:100%;min-height:84px;resize:vertical;font:inherit;font-size:.98rem;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.qcard textarea:focus{outline:none;border-color:var(--gold)}
+.saved{font-size:.72rem;color:var(--muted);height:1em;margin-top:4px;transition:opacity .4s}
+.qhead{display:flex;align-items:center;gap:12px;margin:34px 0 4px}
+.qhead h3{font-family:var(--display);font-size:1.6rem;text-transform:uppercase}
+.qhead .bubble{background:var(--brick);color:#fff;border-radius:999px;font-size:.78rem;font-weight:700;padding:3px 12px;letter-spacing:.06em}
+.meter{height:8px;background:var(--abyss);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brick),var(--gold));transition:width .8s var(--ease)}
+
+/* audio / speech */
+.stage{background:radial-gradient(ellipse at top,#0b4a8f,transparent 60%),var(--night);color:#fff;border-radius:24px;overflow:hidden;box-shadow:0 24px 70px #021a3699}
+.player{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid #ffffff22;background:#00000026}
+.play{width:62px;height:62px;border-radius:50%;background:var(--gold);color:var(--night);display:grid;place-items:center;flex:none;transition:transform .3s var(--ease),box-shadow .3s;box-shadow:0 0 0 0 #ef9b0c80;animation:none}
+.play:hover{transform:scale(1.08)}
+.playing .play{animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 16px #ef9b0c00}100%{box-shadow:0 0 0 0 #ef9b0c00}}
+.play svg{width:26px;height:26px;fill:currentColor}
+.scrub{flex:1;min-width:200px}
+.track{position:relative;height:36px;cursor:pointer;touch-action:none}
+.track .rail{position:absolute;left:0;right:0;top:15px;height:6px;border-radius:6px;background:#ffffff2e;overflow:hidden}
+.track .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--brick),var(--gold))}
+.track .tick{position:absolute;top:11px;width:2px;height:14px;background:#ffffff55}
+.track .knob{position:absolute;top:9px;width:18px;height:18px;border-radius:50%;background:#fff;margin-left:-9px;box-shadow:0 0 12px var(--gold)}
+.times{display:flex;justify-content:space-between;font-size:.75rem;color:#ffffffa8;font-variant-numeric:tabular-nums}
+.ctl{display:flex;gap:8px;align-items:center;font-size:.78rem}
+.ctl button{border:1px solid #ffffff55;border-radius:999px;padding:5px 12px;font-weight:700;color:#fff}
+.ctl button.on,.ctl button:hover{background:var(--gold);color:var(--night);border-color:var(--gold)}
+.speech{max-height:min(64vh,560px);overflow-y:auto;padding:28px clamp(18px,4vw,48px) 40px;font-family:var(--serif);font-size:clamp(1.3rem,2.7vw,1.85rem);line-height:1.5;scroll-behavior:smooth;position:relative}
+.speech p{margin-bottom:1.1em}
+.speech .s{cursor:pointer;color:#ffffff66;transition:color .5s,text-shadow .5s;border-radius:6px}
+.speech .s:hover{color:#ffffffb3}
+.speech .s.past{color:#ffffffa6}
+.speech .s.now{color:#fff;text-shadow:0 0 22px #ef9b0c66}
+.speech .w{transition:color .15s}
+.speech .s.now .w.dn{color:#fff}.speech .s.now .w{color:#ffffff80}
+.speech .s.now .w.cur{color:var(--gold);text-shadow:0 0 16px var(--gold)}
+.speech .s.big.now{font-size:1.25em}
+.speech .gl{border-bottom-color:var(--gold);color:inherit;background:none}
+.speech::-webkit-scrollbar{width:8px}.speech::-webkit-scrollbar-thumb{background:#ffffff40;border-radius:8px}
+.vocabrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{border:1.5px solid var(--navy);border-radius:999px;padding:6px 16px;font-weight:700;font-size:.85rem;background:#fff;transition:.3s var(--ease)}
+.chip:hover,.chip.on{background:var(--navy);color:#fff;transform:translateY(-2px)}
+
+/* flip cards / weapons */
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.flip{perspective:1200px;height:380px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 34px #042b5822}
+.flip .f{background:var(--card);display:flex;flex-direction:column}
+.flip .f .im{flex:1;display:grid;place-items:center;background:radial-gradient(circle,#fff,var(--abyss));padding:14px}
+.flip .f .im img{max-height:200px;object-fit:contain;filter:drop-shadow(0 12px 14px #0004);transition:transform .6s var(--ease)}
+.flip:hover .im img{transform:rotate(-3deg) scale(1.06)}
+.flip .f h3{padding:14px 18px;font-family:var(--display);font-size:1.7rem;text-transform:uppercase;background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center}
+.flip .f h3 span{font-size:.7rem;letter-spacing:.14em;color:var(--gold)}
+.flip .b{transform:rotateY(180deg);background:var(--navy);color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.flip .b h3{font-family:var(--display);color:var(--gold);font-size:1.6rem;text-transform:uppercase}
+.flip .b li{margin:6px 0 6px 18px}
+
+/* musket game */
+.game{background:var(--night);color:#fff;border-radius:24px;padding:clamp(18px,3vw,34px);position:relative;overflow:hidden}
+.game:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 0,#b83a2644,transparent 50%)}
+.game>*{position:relative}
+.game h3{font-family:var(--display);font-size:1.9rem;text-transform:uppercase}
+.game .stats{display:flex;gap:22px;flex-wrap:wrap;margin:10px 0 18px;font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.game .stats b{font-size:1.7rem;color:#fff;margin-left:6px;font-variant-numeric:tabular-nums}
+.gcols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.gcols{grid-template-columns:1fr}}
+.gcols h4{font-family:var(--display);letter-spacing:.12em;text-transform:uppercase;color:#ffffffb0;margin-bottom:8px}
+.bank,.seq{display:flex;flex-direction:column;gap:8px;min-height:60px}
+.step{display:flex;align-items:center;gap:12px;text-align:left;background:#ffffff12;border:1.5px solid #ffffff30;border-radius:12px;padding:10px 14px;transition:.3s var(--ease);font-size:.92rem}
+.bank .step:hover{background:#ef9b0c33;border-color:var(--gold);transform:translateX(4px)}
+.step.bad{animation:shake .45s;border-color:var(--brick);background:#b83a2655}
+.step .n{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--night);display:grid;place-items:center;font-weight:700;flex:none;font-size:.8rem}
+.seq .step{background:#2a8a4a33;border-color:#4ac27a;animation:pop .5s var(--ease)}
+.seq .slot{border:1.5px dashed #ffffff35;border-radius:12px;padding:10px 14px;color:#ffffff55;font-size:.85rem;display:flex;gap:12px;align-items:center}
+.seq .slot span{width:28px;height:28px;border-radius:50%;border:1.5px dashed #ffffff40;display:grid;place-items:center;font-size:.8rem}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.result{margin-top:18px;padding:18px;border-radius:14px;background:#ef9b0c1f;border:1px solid var(--gold);display:none}
+.result.on{display:block;animation:pop .6s var(--ease)}
+.fire{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px}
+.flash{position:relative;width:120px;height:60px}
+.flash i{position:absolute;left:0;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;opacity:0}
+.flash.go i{animation:smoke 2.4s ease-out forwards}
+.flash.go i:nth-child(1){background:#ffe39a;box-shadow:0 0 30px 14px #ef9b0c;animation:muz .35s ease-out forwards}
+.flash.go i:nth-child(2){animation-delay:.1s}.flash.go i:nth-child(3){animation-delay:.25s}.flash.go i:nth-child(4){animation-delay:.4s}
+@keyframes muz{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(3.4)}}
+@keyframes smoke{0%{opacity:.85;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(100px,-26px) scale(5);background:#cfd5db}}
+.sim{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:center}
+@media(max-width:760px){.sim{grid-template-columns:1fr}}
+.sim canvas{width:100%;height:auto;border-radius:14px;background:linear-gradient(#cfe0ee,#e8dcc1 62%,#b9a67c 62%);border:1px solid var(--line)}
+.sim input[type=range]{width:100%;accent-color:var(--brick)}
+.sim .btns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.sim .readout{font-family:var(--display);font-size:1.5rem;text-transform:uppercase;letter-spacing:.05em}
+.sim .note{font-size:.76rem;color:var(--muted)}
+
+/* bars */
+.bars{display:grid;gap:16px}
+.bar2 label{display:flex;justify-content:space-between;font-weight:600;font-size:.9rem;margin-bottom:4px}
+.bar2 .tr{height:26px;background:var(--abyss);border-radius:8px;overflow:hidden}
+.bar2 .tr i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--navy),var(--navy-2));transition:width 1.6s var(--ease)}
+.bar2.b i{background:linear-gradient(90deg,var(--brick),var(--gold))}
+.in .bar2 .tr i{width:var(--w)}
+
+/* king / parliament */
+.gov{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch}
+@media(max-width:820px){.gov{grid-template-columns:1fr}.gov .link{transform:rotate(90deg);margin:auto}}
+.gov .link{display:grid;place-items:center;text-align:center;font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--brick);font-size:1rem}
+.gov .link svg{width:70px;height:30px;stroke:var(--brick);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 6px}
+.gov .panel{padding:0;overflow:hidden}
+.gov .panel .im{height:230px;background-size:cover;background-position:center 20%}
+.gov .panel .tx{padding:20px 24px}
+.gov ul{margin:8px 0 0 18px}.gov li{margin:6px 0}
+
+.quotes{position:relative;background:var(--night);color:#fff;border-radius:22px;padding:34px clamp(20px,5vw,56px) 24px;overflow:hidden}
+.quotes:before{content:"“";position:absolute;left:18px;top:-30px;font-family:var(--serif);font-size:15rem;color:#ef9b0c33;line-height:1}
+.quotes .qq{position:relative;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.quotes blockquote{font-family:var(--serif);font-size:clamp(1.3rem,3vw,2rem);line-height:1.4;animation:pop .7s var(--ease) both}
+.quotes cite{display:block;margin-top:12px;font-style:normal;font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.qnav{display:flex;align-items:center;gap:12px;margin-top:14px}
+.qnav button{width:42px;height:42px;border-radius:50%;border:1.5px solid #ffffff66;color:#fff;font-size:1.2rem}
+.qnav button:hover{background:var(--gold);color:var(--night)}
+.qnav .d{display:flex;gap:6px;flex:1;justify-content:center}
+.qnav .d i{width:9px;height:9px;border-radius:50%;background:#ffffff44;cursor:pointer}.qnav .d i.on{background:var(--gold)}
+.chart2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.chart2{grid-template-columns:1fr}}
+.chart2 .qcard{margin:0}
+
+/* route map */
+.route{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.route{grid-template-columns:1fr}}
+.map{background:radial-gradient(circle at 50% 40%,#f2e6c9,#e2cfa3);border:1px solid var(--line);border-radius:20px;padding:10px;position:relative;box-shadow:inset 0 0 60px #8a6f5233,0 10px 34px #042b5820}
+.map svg{width:100%;height:auto;display:block}
+.map .ocean{fill:#9fc3d8}
+.map text{font-family:var(--display);font-weight:700;letter-spacing:.1em;text-transform:uppercase;fill:var(--navy);font-size:19px;paint-order:stroke;stroke:#f5ecd6;stroke-width:5px}
+.map .path{fill:none;stroke-width:5;stroke-linecap:round}
+.map .go{stroke:var(--navy)}.map .back{stroke:var(--brick);stroke-dasharray:2 11}
+.map .pt{fill:var(--cream);stroke:var(--navy);stroke-width:4;transition:.5s var(--ease)}
+.map .pt.on{fill:var(--gold);r:14}
+.map .pulse{fill:none;stroke:var(--brick);stroke-width:3;opacity:0}
+.map .pulse.on{animation:ring 1.6s infinite}
+@keyframes ring{0%{r:10;opacity:.9}100%{r:42;opacity:0}}
+.steps{display:grid;gap:10px}
+.steps button{text-align:left;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;transition:.4s var(--ease)}
+.steps button .t{font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--brick);font-size:.9rem;display:block}
+.steps button b{display:block;line-height:1.25}
+.steps button p{display:none;margin:.5em 0 0;font-size:.92rem}
+.steps button.on{background:var(--navy);color:#fff;border-color:var(--gold);transform:translateX(6px)}
+.steps button.on .t{color:var(--gold)}.steps button.on p{display:block;animation:pop .5s var(--ease)}
+.steps .n{width:30px;height:30px;border-radius:50%;background:var(--abyss);display:grid;place-items:center;font-weight:700;flex:none;color:var(--navy)}
+.steps .on .n{background:var(--gold)}
+.tally{display:none;margin-top:20px}.tally.on{display:block}
+.tally .row{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:12px;margin:8px 0}
+.tally .seg{display:flex;height:30px;border-radius:8px;overflow:hidden;background:var(--abyss)}
+.tally .seg i{display:grid;place-items:center;color:#fff;font-size:.72rem;font-weight:700;width:0;transition:width 1.4s var(--ease)}
+.tally.on .seg i{width:var(--w)}
+.tally .k{background:#7a1c10}.tally .wd{background:var(--brick)}.tally .ms{background:var(--gold);color:var(--night)!important}
+.tally .col .k{background:#0a2f5e}.tally .col .wd{background:#2a64a8}.tally .col .ms{background:#8fb6e2;color:var(--night)!important}
+.legend{font-size:.76rem;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+
+/* timeline */
+.tl{position:relative}
+.tl .scroller{display:flex;gap:0;overflow-x:auto;padding:30px 4px 10px;scroll-snap-type:x proximity}
+.tl .scroller::-webkit-scrollbar{height:8px}.tl .scroller::-webkit-scrollbar-thumb{background:var(--gold);border-radius:8px}
+.tl .ev{flex:0 0 150px;scroll-snap-align:center;position:relative;text-align:center;padding-top:34px}
+.tl .ev:before{content:"";position:absolute;left:0;right:0;top:11px;height:4px;background:var(--navy)}
+.tl .ev:first-child:before{left:50%}.tl .ev:last-child:before{right:50%}
+.tl .ev .dot{position:absolute;left:50%;top:0;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--cream);border:4px solid var(--navy);transition:.4s var(--ease);z-index:2}
+.tl .ev.on .dot{background:var(--gold);border-color:var(--brick);transform:scale(1.4);box-shadow:0 0 0 6px #ef9b0c44}
+.tl .ev button{display:block;width:100%;padding:4px 6px;border-radius:10px}
+.tl .ev button:hover{background:var(--abyss)}
+.tl .yr{font-family:var(--display);font-size:1.7rem;font-weight:700;color:var(--brick);line-height:1}
+.tl .nm{font-size:.82rem;font-weight:600;line-height:1.25;margin-top:2px}
+.tl .detail{background:var(--navy);color:#fff;border-radius:18px;padding:22px 26px;margin-top:14px;min-height:130px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.tl .detail .big{font-family:var(--display);font-size:clamp(2.6rem,7vw,4.6rem);color:var(--gold);line-height:.9}
+.tl .detail h4{font-family:var(--display);font-size:1.7rem;text-transform:uppercase}
+.tl .detail p{color:#ffffffd0;margin:4px 0 0;max-width:60ch}
+@media(max-width:600px){.tl .detail{grid-template-columns:1fr}}
+
+/* people & venn */
+.people{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.people{grid-template-columns:1fr}}
+.person{position:relative;border-radius:20px;overflow:hidden;color:#fff;min-height:420px;display:flex;align-items:flex-end;box-shadow:0 18px 50px #042b5840}
+.person .bg{position:absolute;inset:0;background-size:cover;background-position:center 18%;transition:transform 1.2s var(--ease)}
+.person:hover .bg{transform:scale(1.06)}
+.person:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 30%,#021a36f2)}
+.person .tx{position:relative;z-index:2;padding:24px}
+.person h3{font-family:var(--display);font-size:2.4rem;line-height:1;text-transform:uppercase}
+.person small{font-family:var(--display);color:var(--gold);letter-spacing:.2em;text-transform:uppercase}
+.venn{position:relative;height:150px;max-width:520px;margin:10px auto 0}
+.venn i{position:absolute;top:0;width:62%;height:150px;border-radius:50%;mix-blend-mode:multiply;opacity:.9}
+.venn i:first-child{left:0;background:#b83a26aa}.venn i:nth-child(2){right:0;background:#042b58aa}
+.venn span{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--display);color:#fff;letter-spacing:.1em;text-transform:uppercase;font-size:1rem;text-align:center;line-height:1.1}
+.vennq{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:6px}
+@media(max-width:760px){.vennq{grid-template-columns:1fr}}
+.vennq .qcard{margin:0;border-left-width:2px}
+.vennq .qcard:nth-child(1){border-top:8px solid var(--brick)}.vennq .qcard:nth-child(2){border-top:8px solid var(--gold)}.vennq .qcard:nth-child(3){border-top:8px solid var(--navy)}
+
+/* congress */
+.chain{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.chain i{align-self:center;font-style:normal;font-size:2rem;color:var(--gold)}
+.chain button{flex:1;min-width:160px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 18px;transition:.4s var(--ease)}
+.chain .y{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--brick);display:block}
+.chain b{font-family:var(--display);font-size:1.5rem;text-transform:uppercase;line-height:1.1}
+.chain button.on{background:var(--navy);color:#fff;border-color:var(--gold);transform:translateY(-4px)}.chain button.on .y{color:var(--gold)}
+.chaintxt{background:var(--abyss);border-radius:14px;padding:18px 22px;margin-top:14px;min-height:92px;animation:pop .5s var(--ease)}
+.colonies{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:22px 0 8px}
+.col{border:2px solid var(--navy);border-radius:12px;padding:10px 12px;text-align:center;font-weight:700;background:var(--card);transition:.35s var(--ease);font-size:.9rem}
+.col small{display:block;font-weight:600;color:var(--muted);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
+.col:hover,.col.on{background:var(--navy);color:#fff;transform:translateY(-3px)}.col:hover small,.col.on small{color:var(--gold)}
+.col.no{border-style:dashed;border-color:var(--brick);color:var(--brick);background:#b83a2610}
+.col.no.on{background:var(--brick);color:#fff}
+.note2{min-height:3em;color:var(--muted);font-size:.9rem}
+.dels{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:10px}
+.del{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px #042b5812;transition:transform .4s var(--ease)}
+.del:hover{transform:translateY(-6px)}
+.del .ph{height:150px;background-size:cover;background-position:center 20%;background-color:var(--navy)}
+.del .ph.init{display:grid;place-items:center;font-family:var(--display);font-size:3.4rem;color:var(--gold);background:linear-gradient(135deg,var(--navy),var(--navy-2))}
+.del .tx{padding:12px 16px 16px}.del small{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--brick)}
+.del h4{font-family:var(--display);font-size:1.4rem;text-transform:uppercase;line-height:1.1}.del p{font-size:.85rem;margin:4px 0 0;color:var(--muted)}
+.del.star{border-color:var(--gold);box-shadow:0 0 0 3px #ef9b0c44}
+.match{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+@media(max-width:760px){.match{grid-template-columns:1fr}}
+.mcol{display:grid;gap:12px;align-content:start}
+.mq,.mm{text-align:left;border-radius:14px;padding:16px 18px;border:2px solid var(--line);background:var(--card);transition:.35s var(--ease)}
+.mq{font-family:var(--serif);font-size:1.25rem;line-height:1.35}
+.mm{font-weight:600}
+.mq:hover,.mm:hover{border-color:var(--gold)}
+.mq.sel{background:var(--navy);color:#fff;border-color:var(--gold);transform:translateX(6px)}
+.mq.ok,.mm.ok{background:#2a8a4a1f;border-color:#2a8a4a}
+.mm.bad{animation:shake .45s;border-color:var(--brick)}
+.mq.ok:after{content:" ✓";color:#2a8a4a;font-family:var(--body);font-weight:700}
+.mdone{display:none;margin:14px 0 6px;padding:14px 18px;border-radius:12px;background:#2a8a4a1f;border:1px solid #2a8a4a;font-weight:600}.mdone.on{display:block;animation:pop .5s var(--ease)}
+/* misc */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:700px){.cmp{grid-template-columns:1fr}}
+.donebtn.done{background:#2a8a4a;color:#fff;box-shadow:none}
+footer.f{text-align:center;color:var(--muted);font-size:.78rem;padding:30px 20px 60px;max-width:760px;margin:0 auto}
+footer.f a{color:inherit}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);background:var(--night);color:#fff;padding:12px 22px;border-radius:999px;border:1px solid var(--gold);z-index:90;opacity:0;transition:.5s var(--ease);font-weight:600}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+/* two-revolutions additions */
+.bg.split{background:linear-gradient(90deg,#0a2f5e 50%,#7a1c10 50%)}
+#cover .bg.split{background:linear-gradient(105deg,#0a2f5e 48%,#7a1c10 52%);filter:none;opacity:.9}
+.hero .bg.split{filter:none}
+.hero .bg .h1,.hero .bg .h2{position:absolute;top:0;bottom:0;background-size:cover;background-position:center 30%;filter:brightness(.55) saturate(.9)}
+.hero .bg .h1{left:0;right:50%;clip-path:polygon(0 0,100% 0,96% 100%,0 100%)}
+.hero .bg .h2{left:50%;right:0;clip-path:polygon(4% 0,100% 0,100% 100%,0 100%)}
+.hero .bg .h1{right:48%}.hero .bg .h2{left:48%}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:860px){.duo{grid-template-columns:1fr}}
+.reading.us .head{background:var(--navy)}
+.reading.fr .head{background:#7a1c10}
+.reading.fr .txt p:first-child:first-letter{color:var(--navy)}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px}
+.swatch.us{background:var(--navy)}.swatch.fr{background:var(--brick)}
+/* cause cards */
+.causes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.cc{text-align:left;border:2px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--card);transition:.4s var(--ease);position:relative;overflow:hidden}
+.cc:hover{transform:translateY(-4px)}
+.cc .tagc{display:none;font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;margin-top:8px;font-weight:700}
+.cc.rev{color:#fff}.cc.rev .tagc{display:block}
+.cc.rev.us{background:var(--navy);border-color:var(--navy)}.cc.rev.fr{background:#7a1c10;border-color:#7a1c10}
+.cc.rev.both{background:linear-gradient(105deg,var(--navy) 50%,#7a1c10 50%);border-color:var(--gold)}
+.cc b{display:block;line-height:1.25}.cc span.d{font-size:.85rem;opacity:.9}
+/* zipper timeline */
+.zip{position:relative;display:grid;gap:10px;padding:10px 0}
+.zip:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;background:linear-gradient(var(--navy),var(--brick));transform:translateX(-50%);border-radius:4px}
+.zr{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;min-height:62px}
+.zr .yr{justify-self:center;z-index:2;background:var(--cream);border:3px solid var(--gold);border-radius:999px;font-family:var(--display);font-weight:700;font-size:1.05rem;padding:2px 8px;color:var(--navy)}
+.ev2{text-align:left;border-radius:14px;padding:10px 14px;border:2px solid var(--line);background:var(--card);transition:.4s var(--ease);font-size:.92rem;font-weight:600;line-height:1.25;width:100%}
+.ev2 small{display:block;font-weight:400;color:var(--muted);max-height:0;overflow:hidden;opacity:0;transition:.5s var(--ease)}
+.ev2.on small{max-height:240px;opacity:1;margin-top:6px;color:inherit}
+.ev2.us{grid-column:1;border-right:6px solid var(--navy)}
+.ev2.fr{grid-column:3;border-left:6px solid var(--brick)}
+.ev2.us.on{background:var(--navy);color:#fff}.ev2.fr.on{background:#7a1c10;color:#fff}
+.ev2:hover{transform:scale(1.02)}
+.zr.sp .ev2.us{grid-column:1}.zr.sp .ev2.fr{grid-column:3}
+@media(max-width:700px){.zip:before{left:34px}.zr{grid-template-columns:70px 1fr}.zr .yr{grid-column:1;grid-row:1}.zr .ev2{grid-column:2!important;margin-bottom:6px}.zr .ev2.us{border-right:2px solid var(--line);border-left:6px solid var(--navy)}}
+/* ideas */
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+@media(max-width:760px){.ideas{grid-template-columns:1fr}}
+.ic{border-radius:16px;padding:16px 18px;border:2px solid var(--line);background:var(--card);transition:.4s}
+.ic.us{border-top:8px solid var(--navy)}.ic.fr{border-top:8px solid var(--brick)}
+.ic .src{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:var(--muted)}
+.ic blockquote{font-family:var(--serif);font-size:1.25rem;line-height:1.35;margin:6px 0 12px}
+.ic .tags{display:flex;gap:8px;flex-wrap:wrap}
+.ic .tags button{border:1.5px solid var(--navy);border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:700;background:#fff;transition:.3s}
+.ic .tags button:hover{background:var(--abyss)}
+.ic .tags button.bad{animation:shake .45s;border-color:var(--brick);background:#b83a2622}
+.ic.ok{background:#2a8a4a14;border-color:#2a8a4a}.ic.ok .tags button{display:none}
+.ic .got{display:none;font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;color:#2a8a4a;font-weight:700}
+.ic.ok .got{display:block}
+/* scoreboard */
+.score{display:grid;gap:12px}
+.sr2{perspective:1000px;height:150px;cursor:pointer}
+.sr2 .in2{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s var(--ease)}
+.sr2.on .in2{transform:rotateX(180deg)}
+.sr2 .a,.sr2 .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;padding:0 24px;border:1px solid var(--line);box-shadow:0 6px 20px #042b5812}
+.sr2 .a{background:var(--card);font-family:var(--display);font-size:1.7rem;text-transform:uppercase;letter-spacing:.04em;justify-content:space-between}
+.sr2 .a i{font-style:normal;font-size:.8rem;letter-spacing:.14em;color:var(--brick)}
+.sr2 .b{transform:rotateX(180deg);display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden}
+.sr2 .b>div{padding:14px 20px;font-size:.92rem;line-height:1.35;display:flex;flex-direction:column;justify-content:center}
+.sr2 .b .u{background:var(--navy);color:#fff}.sr2 .b .f{background:#7a1c10;color:#fff}
+.sr2 .b b{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-size:.85rem}
+@media(max-width:700px){.sr2{height:300px}.sr2 .b{grid-template-columns:1fr}}
+/* sorter */
+.sorter{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.sbank{display:flex;flex-wrap:wrap;gap:10px;min-height:56px;padding:12px;border-radius:14px;background:var(--abyss);margin-bottom:16px}
+.fact{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.88rem;font-weight:600;line-height:1.3;max-width:340px;transition:.3s var(--ease)}
+.fact:hover{border-color:var(--gold)}
+.fact.sel{background:var(--navy);color:#fff;border-color:var(--gold);transform:translateY(-3px) scale(1.02)}
+.fact.right{border-color:#2a8a4a;background:#2a8a4a1f}.fact.wrong{border-color:var(--brick);background:#b83a2622}
+.szones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:860px){.szones{grid-template-columns:1fr}}
+.zone{border:2px dashed var(--line);border-radius:16px;padding:10px;min-height:150px;cursor:pointer;transition:.3s}
+.zone h4{font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;font-size:1.3rem;text-align:center;margin-bottom:8px}
+.zone.us{border-color:var(--navy);background:#042b5810}.zone.us h4{color:var(--navy)}
+.zone.fr{border-color:var(--brick);background:#b83a2610}.zone.fr h4{color:var(--brick)}
+.zone.both{border-color:var(--gold);background:linear-gradient(105deg,#042b5812,#b83a2612)}
+.zone.hot{box-shadow:0 0 0 4px #ef9b0c66}
+.zl{display:flex;flex-direction:column;gap:8px}.zl .fact{max-width:none}
+.sbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+#sMsg{font-weight:700}
+.build{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:760px){.build{grid-template-columns:1fr}}
+.wc{font-size:.78rem;color:var(--muted);text-align:right;margin-top:2px}
+#cover h1{font-size:clamp(2.6rem,9vw,6.4rem)}
+@media(max-width:640px){.hero .credit{position:static;max-width:100%;text-align:left;margin-top:14px}.hero{flex-direction:column;justify-content:flex-end;align-items:stretch}}
+
+.tsteps{display:grid;gap:14px}
+.tnav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tnav button{font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:1.05rem;padding:12px 8px;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer;color:var(--navy);transition:.3s var(--ease)}
+.tnav button.on{background:#7a1c10;border-color:#7a1c10;color:#fff}
+.tpanel{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;min-height:230px}
+.tpanel h4{font-family:var(--display);font-size:1.7rem;text-transform:uppercase;margin:0 0 8px;color:#7a1c10}
+.tpanel p{margin:0 0 10px;line-height:1.5}
+.tfig{max-width:210px;margin:auto}
+.tnext{margin-top:6px}
+@media(max-width:760px){.tpanel{grid-template-columns:1fr}.tnav{grid-template-columns:repeat(2,1fr)}#threeV{grid-template-columns:1fr!important}}
+.score.left .sr2{height:250px}
+.cc.rev.myth{background:#7a1c10;border-color:#7a1c10}.cc.rev.fact{background:#2a6a45;border-color:#2a6a45}
+@media(max-width:700px){.score.left .sr2{height:420px}}
+
+.sr2 .b{grid-template-rows:100%}
+.sr2 .b{align-items:stretch}
+@media(max-width:700px){.sr2 .b{grid-template-rows:1fr 1fr}.sr2 .b>div{padding:10px 16px;font-size:.85rem}}
+
+/* ================= THEME: tricolor poster ================= */
+:root{--cream:#f4f0e7;--navy:#0e2a6b;--navy-2:#1a3d94;--night:#070c22;--brick:#d3202b;--gold:#ff4650;--surface:#ece6d8;--card:#fffdf8;--abyss:#e7dfce;--muted:#586079;--line:#d9d1bd;--display:'Bebas Neue','Arial Narrow',sans-serif;--serif:'Libre Baskerville',Georgia,serif}
+#cover h1,.hero h1,.kicker,.hub-head h2,.card h3,.block>h2,.qhead h3,.bar .title,.reading .head b,.tpanel h4,.hero .num,.card small,.stop .node{font-weight:400}
+#cover h1,.hero h1{letter-spacing:.015em;line-height:.9}
+#cover h1 em{font-family:var(--serif);font-size:.34em;letter-spacing:.02em}
+.btn,.play,.ctl button.on,.ctl button:hover,.reading .head:before,.reading .tools button:hover{color:#fff}
+.btn{box-shadow:0 6px 24px #d3202b55}.btn:hover{box-shadow:0 12px 34px #d3202b88}
+.btn.ghost{color:inherit}
+.bar{background:linear-gradient(#070c22f0,#070c22c0)}
+.bar:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#1a3d94 33.3%,#fff 33.3% 66.6%,#d3202b 66.6%)}
+.gl{background:linear-gradient(transparent 70%,#d3202b22 0)}.gl:hover,.gl:focus,.gl.open{background:#d3202b33}
+.block>h2:before{content:"";width:12px;height:.8em;background:var(--brick);transform:skewX(-18deg);flex:none}
+.block>h2:after{background:linear-gradient(90deg,#1a3d94,#d3202b)}
+.block>h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+/* cover */
+#cover .bg.split{opacity:1}
+#cover:after{background:radial-gradient(ellipse at 50% 45%,#070c2288 0%,#070c22e8 82%)}
+/* heroes: full screen */
+.hero{min-height:100svh;padding:120px 5vw 9vh}
+.hero:after{background:linear-gradient(#070c2200 38%,#070c22e8)}
+.hero h1{font-size:clamp(3.6rem,13vw,10rem)}
+.hero p{font-size:clamp(1.05rem,2vw,1.35rem);max-width:700px}
+.hero .in{max-width:1200px}
+.hero .bg .h1,.hero .bg .h2{filter:brightness(.85) saturate(1.08);background-position:center 25%}
+.hero.type .bg.split{background:linear-gradient(105deg,#0e2a6b 49.3%,#f4f0e7 49.3% 50.7%,#d3202b 50.7%);inset:0}
+.hero.type .bg.split:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(105deg,#ffffff0a 0 2px,transparent 2px 22px)}
+.hero.type:after{background:linear-gradient(#070c2200 55%,#070c2288)}
+/* full-bleed scenes and bands */
+.scene,.band{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--img) center/cover no-repeat}
+@media(hover:hover) and (min-width:900px){.scene,.band:not(.paper){background-attachment:fixed}}
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e2a6be6 0%,#0e2a6b00 70%)}
+.scene.fr:before{background:linear-gradient(90deg,#8e1018e6 0%,#8e101800 70%)}
+.scene.r{justify-content:flex-end}
+.scene.r:before{background:linear-gradient(270deg,#0e2a6be6 0%,#0e2a6b00 70%)}
+.scene.fr.r:before{background:linear-gradient(270deg,#8e1018e6 0%,#8e101800 70%)}
+.scene .sc{position:relative;z-index:2;max-width:560px;padding:0 6vw 11vh}
+.scene.r .sc{text-align:right}
+.scene .yr{display:block;font-family:var(--display);font-size:clamp(6rem,20vw,15rem);line-height:.82;letter-spacing:.01em;text-shadow:0 6px 40px #0008}
+.scene .tg{display:inline-block;font-family:var(--display);letter-spacing:.2em;font-size:1.1rem;background:#fff;color:var(--navy);padding:2px 14px;border-radius:2px;margin:8px 0}
+.scene.fr .tg{color:var(--brick)}
+.scene h3{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1;margin:6px 0 10px;text-transform:uppercase}
+.scene p{font-size:1.08rem;line-height:1.6;text-shadow:0 2px 14px #000a}
+.band{align-items:center;min-height:90svh}
+.band:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#070c22cc,#070c2200 60%)}
+.band .bt{position:relative;z-index:2;padding:0 7vw;max-width:760px}
+.band .big{display:block;font-family:var(--display);font-size:clamp(6rem,22vw,17rem);line-height:.85;color:var(--brick)}
+.band p{font-size:clamp(1.2rem,2.6vw,1.8rem);max-width:20em;line-height:1.3;font-family:var(--serif)}
+.band.paper{background-color:#fff;color:var(--night);background-size:contain;background-position:right 8% center}
+.band.paper:before{display:none}
+@media(max-width:760px){.band.paper{align-items:flex-end;background-position:center top 4%;background-size:auto 62%;min-height:100svh}.band.paper .bt{padding-bottom:7vh}.scene .sc{padding-bottom:7vh}}
+/* integrated side images */
+.mythwrap{display:grid;grid-template-columns:minmax(260px,38%) 1fr;gap:30px;align-items:stretch}
+.mythimg{background:center/cover;min-height:520px;border-radius:14px;box-shadow:0 20px 50px #070c2244}
+.sidesplit{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.sideimg{background:center top/cover;border-radius:14px;height:min(78vh,680px);position:sticky;top:84px;box-shadow:0 20px 50px #070c2244}
+@media(max-width:860px){.mythwrap,.sidesplit{grid-template-columns:1fr}.mythimg{min-height:420px}.sideimg{position:static;height:420px}}
+.tpanel{grid-template-columns:1fr}
+.next4{background:var(--navy);color:#fff;border-radius:12px;padding:16px 20px;margin-bottom:10px;border-left:8px solid var(--brick)}
+.next4 b{font-family:var(--display);font-weight:400;font-size:1.2rem;letter-spacing:.08em;color:var(--gold)}
+#cover .bg.split{inset:0;transform:none;filter:none;background:#070c22}
+#cover .bg .h1,#cover .bg .h2{position:absolute;top:0;bottom:0;background-size:cover;background-position:center 30%;filter:brightness(.62) saturate(1.1)}
+#cover .bg .h1{left:0;right:48%;clip-path:polygon(0 0,100% 0,96% 100%,0 100%)}
+#cover .bg .h2{left:48%;right:0;clip-path:polygon(4% 0,100% 0,100% 100%,0 100%)}
+#cover:after{background:radial-gradient(ellipse at 50% 48%,#070c22b0 0%,#070c2200 75%),linear-gradient(#070c2200 60%,#070c22cc)}
+#cover h1{font-size:clamp(4rem,15vw,11rem)}
+.scene{overflow:hidden}.scene .yr{font-size:clamp(5rem,15vw,12rem)}
+.band.paper .big{font-size:clamp(4.5rem,13vw,10rem)}.band.paper .bt{max-width:52vw}@media(max-width:760px){.band.paper .bt{max-width:100%}}
+#cover h1{font-size:clamp(3.2rem,10.5vw,8rem)}
+
+.mythsec{display:grid;grid-template-columns:minmax(300px,42%) 1fr;min-height:100svh;background:var(--night);color:#fff}
+.mimg{background:center/cover;min-height:420px;position:relative}
+.mimg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 70%,#070c22)}
+.mtxt{padding:12vh 6vw;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#070c22 40%,#4a0d14)}
+.mtxt h2{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,6vw,5rem);line-height:.95;text-transform:uppercase;margin:6px 0 16px}
+.mtxt p{max-width:56ch;color:#ffffffd0;line-height:1.65;margin-bottom:26px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mc{text-align:left;border:2px solid #ffffff33;border-radius:12px;padding:16px;min-height:200px;display:flex;flex-direction:column;gap:8px;background:#ffffff0d;transition:.4s var(--ease);color:#fff}
+.mc:hover{border-color:#fff;transform:translateY(-4px)}
+.mc b{font-size:1rem;line-height:1.3}
+.mc .vd{font-family:var(--display);letter-spacing:.14em;font-size:1.05rem;color:var(--gold)}
+.mc .d{font-size:.85rem;line-height:1.45;opacity:.95}
+.mc.rev.myth{background:var(--brick);border-color:var(--brick)}.mc.rev.fact{background:#1a3d94;border-color:#1a3d94}
+.mc.rev .vd{color:#fff}
+@media(max-width:1000px){.mgrid{grid-template-columns:1fr}.mc{min-height:0}}
+@media(max-width:860px){.mythsec{grid-template-columns:1fr}.mimg{height:60vh}.mimg:after{background:linear-gradient(transparent 70%,#070c22)}.mtxt{padding:7vh 6vw}}
+
+.scene{background-position:center 30%}.scene.us:not(.r){background-position:center 20%}
+
+.fact{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.fact.ghost{position:fixed;z-index:200;pointer-events:none;margin:0;transform:rotate(-2.5deg) scale(1.05);box-shadow:0 18px 40px #070c2266;border-color:var(--brick);max-width:300px}
+.fact.lift{opacity:.3}
+.zone.hot,#sBank.hot{box-shadow:0 0 0 4px #d3202b88;background-color:#d3202b14}
+#sBank.hot{outline:3px dashed var(--brick);outline-offset:4px;border-radius:12px}
+.qcard.hot{box-shadow:0 0 0 4px #d3202b88}
+body.dragging{cursor:grabbing}body.dragging *{cursor:grabbing!important}
+.zone{min-height:170px}
+
+/* ===== hub: square tiles ===== */
+#hub{padding:110px 20px 100px;background:radial-gradient(circle at 12% 0,#1a3d9499,transparent 55%),radial-gradient(circle at 92% 75%,#d3202b66,transparent 50%),var(--night)}
+.hub-head{min-height:0;display:block;margin:0 auto 54px;padding:0;position:relative}
+.hub-head:after{display:none}
+.hub-head h2{font-size:clamp(3.2rem,9vw,6.5rem);line-height:.92}
+.road{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;max-width:1180px;margin:0 auto}
+.road:before{display:none}
+.stop{display:block;min-height:0;overflow:visible;margin:0;padding:0;position:relative;aspect-ratio:1/1}
+.stop .card,.stop:nth-child(even) .card{position:absolute;inset:0;height:auto;margin:0;border:0;border-radius:14px;clip-path:none;text-align:left;background:var(--night);box-shadow:0 12px 36px #0008;overflow:hidden}
+.stop:first-child .card{clip-path:none}
+.card:hover{transform:translateY(-6px)}
+.card .pic{position:absolute;inset:0;height:100%;background-position:center 22%;filter:saturate(1.05);transition:transform .8s var(--ease)}
+.card:hover .pic{transform:scale(1.07)}
+.card:before,.stop:nth-child(even) .card:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#070c22f2 8%,#070c2200 62%)}
+.card .txt,.stop:nth-child(even) .card .txt{position:absolute;z-index:2;left:0;right:0;bottom:0;max-width:none;padding:0 18px 18px;background:none;text-align:left;transform:none!important}
+.card small{font-size:1.15rem}
+.card h3{font-size:clamp(2.2rem,3.4vw,2.9rem);line-height:.92;margin:2px 0 6px}
+.card p{font-size:.88rem;max-width:none;margin:0;color:#ffffffd6}
+.stop:nth-child(even) .card p{margin-left:0}
+.card .txt:after{content:none}
+.stop .node{position:absolute;z-index:3;left:14px;top:14px;right:auto;bottom:auto;width:44px;height:44px;border-radius:50%;background:var(--night);border:3px solid var(--gold);color:var(--gold);-webkit-text-stroke:0;font-size:1.6rem;line-height:1;display:grid;place-items:center;transform:none!important;pointer-events:none}
+.stop:nth-child(even) .node{left:14px;right:auto}
+.stop.done .node{background:var(--brick);border-color:var(--brick);color:#fff;box-shadow:0 0 0 5px #d3202b44}
+.card .tag{z-index:3;top:16px;right:14px;font-size:.78rem;background:var(--brick);color:#fff}
+.stop.up .card{box-shadow:0 0 0 4px var(--brick),0 18px 44px #d3202b66}
+.stop.up:not(.done) .card .tag{display:block}
+.stop.up:not(.done) .card .tag:after{content:none}
+.finish{margin-top:60px;padding:0}
+.nextbtn{background:var(--navy);box-shadow:0 6px 24px #0e2a6b55}
+@media(max-width:760px){.road{grid-template-columns:1fr 1fr;gap:10px}.stop{padding-left:0}.card h3{font-size:1.9rem}.card p{display:none}.card .txt{padding:0 12px 12px!important}.stop .node{width:36px;height:36px;font-size:1.3rem}}
+@media(max-width:420px){.road{grid-template-columns:1fr}.card p{display:block}}
+/* ===== motion ===== */
+.scene .sc,.band .bt,.mtxt{opacity:0;transform:translateY(46px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.scene.in .sc,.band.in .bt,.mythsec.in .mtxt{opacity:1;transform:none}
+.mimg{transform:scale(1.08);transition:transform 2.2s var(--ease)}.mythsec.in .mimg{transform:none}
+.tpanel{position:relative;overflow:hidden}
+.tpanel.go #tbody h4{animation:slideIn .6s var(--ease) both}
+.tpanel.go #tbody p{animation:slideIn .7s .08s var(--ease) both}
+.tpanel.go:after{content:"";position:absolute;top:0;bottom:0;width:6px;background:var(--brick);box-shadow:0 0 30px 6px #d3202b99;animation:blade .7s cubic-bezier(.5,0,.9,.4) forwards}
+@keyframes blade{from{left:-10px;opacity:1}to{left:100%;opacity:0}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.scene .sc,.band .bt,.mtxt,.mimg{opacity:1;transform:none;transition:none}.hub-head:after{animation:none}.tpanel.go:after{display:none}}
+/* Bebas scale-up */
+#cover h1{font-size:clamp(4rem,14vw,11rem)}.hero h1{font-size:clamp(4rem,15vw,12rem)}.scene .yr{font-size:clamp(6rem,21vw,17rem)}.band .big{font-size:clamp(6rem,24vw,19rem)}.band.paper .big{font-size:clamp(5rem,15vw,12rem)}
+.scene .tg,.hero .num,.btn,.tnav button,.card small{font-family:var(--display);font-weight:400}
+.btn{font-size:1.15rem;letter-spacing:.14em}.btn.small{font-size:1rem}
+.card small{display:none}.card h3{font-size:clamp(2rem,2.8vw,2.6rem)}
+
+/* ===== constitution additions ===== */
+.szones{grid-template-columns:repeat(var(--n,3),1fr)}
+@media(max-width:860px){.szones{grid-template-columns:1fr}}
+.sorter .msg{font-weight:600;margin-left:8px}
+.band.typ{background:linear-gradient(120deg,#0e2a6b 0%,#070c22 52%,#d3202b 100%)!important;min-height:78svh;justify-content:center;text-align:center}
+.band.typ:before{background:repeating-linear-gradient(105deg,#ffffff0b 0 2px,transparent 2px 24px)!important}
+.band.typ .bt{max-width:900px;margin:0 auto}
+.band.typ .big{color:#fff;font-size:clamp(7rem,28vw,21rem);text-shadow:0 8px 50px #0008}
+.band.typ p{margin:0 auto;color:#fff}
+.score.one .sr2 .b{grid-template-columns:1fr}.score.one .sr2 .b .f{display:none}
+.score#fixGrid .sr2,.score.one .sr2{height:190px}
+@media(max-width:700px){.score#fixGrid .sr2,.score.one .sr2{height:280px}}
+.cc.rev.fact{background:#1a3d94;border-color:#1a3d94}
+.ic.both{border-top:6px solid #1a3d94;border-image:linear-gradient(90deg,#1a3d94 50%,#d3202b 50%) 1}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips .fact{max-width:360px}
+
+/* ================= THEME: engrossed parchment (we-the-people) ================= */
+:root{--cream:#efe3c4;--navy:#14392b;--navy-2:#1d4f3b;--night:#0b261c;--brick:#8a1f1f;--gold:#c59d4b;--surface:#e6d6ae;--card:#f7efd8;--abyss:#e8d9b2;--muted:#6a5842;--line:#cdb88a;--ink:#2a1d12;--display:'IM Fell English SC','Iowan Old Style',Georgia,serif;--serif:'IM Fell English','Iowan Old Style',Georgia,serif;--body:'Source Serif 4','Iowan Old Style',Georgia,serif;--paper:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNDAnIGhlaWdodD0nMjQwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nLjg1JyBudW1PY3RhdmVzPSczJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdmFsdWVzPScwIDAgMCAwIC4zNiAgMCAwIDAgMCAuMjUgIDAgMCAwIDAgLjEgIDAgMCAwIC4xNCAwJy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoI24pJy8+PC9zdmc+")}
+body{background:var(--cream) var(--paper);color:var(--ink);font-family:var(--body)}
+#cover h1,.hero h1,.kicker,.hub-head h2,.card h3,.block>h2,.qhead h3,.bar .title,.reading .head b,.hero .num,.stop .node,.scene h3,.scene .yr,.band .big,.zone h4,.btn,.card small{font-family:var(--display);font-weight:400;text-transform:none;letter-spacing:.02em}
+.kicker{text-transform:uppercase;letter-spacing:.3em;color:var(--gold);font-size:clamp(.85rem,2vw,1.05rem)}
+/* top bar */
+.bar{background:linear-gradient(#0b261cf5,#0b261cd8)}
+.bar:after{height:2px;background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold) 82%,transparent)}
+.bar .title{font-size:1.1rem;letter-spacing:.08em;color:#f4e8c8}
+/* wax seal */
+.seal{position:relative;width:88px;height:88px;border-radius:48% 52% 50% 50%/52% 48% 52% 48%;margin:0 auto 18px;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#c24848 0,#8a1f1f 46%,#560d0d 100%);box-shadow:0 8px 22px #000a,0 0 0 4px #6a131355;color:#f4dcc4;font-family:var(--display);font-size:1.45rem;transform:rotate(-7deg)}
+.seal:after{content:"";position:absolute;inset:9px;border-radius:50%;border:2px solid #e3a8a066;box-shadow:inset 0 0 10px #3b0808aa}
+.seal span{position:relative;z-index:1;text-shadow:0 1px 0 #3b0808,0 -1px 0 #d27a7488}
+/* cover */
+#cover.on{display:grid;place-items:center;text-align:center;padding:90px 20px 60px;min-height:100svh}
+#cover .bg{position:absolute;inset:-4% 0;background-size:cover;background-position:center 40%;filter:brightness(.8) saturate(.95) sepia(.15);will-change:transform}
+#cover:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,#0b261cb0 0%,#0b261c99 40%,#0b261cee 100%)}
+#cover .in{position:relative;z-index:2;max-width:760px}
+#cover h1{font-size:clamp(4.2rem,15vw,10.5rem);line-height:.88;color:#f6ebcc;text-shadow:0 3px 0 #0b261c,0 14px 44px #000c;margin:.1em 0 .2em}
+#cover .sub2{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.6vw,1.6rem);color:#f4e8c8;max-width:34ch;margin:0 auto 14px;line-height:1.35}
+#cover p.lede{font-family:var(--body);color:#e8d9b2e0;font-size:clamp(.98rem,2vw,1.12rem);max-width:56ch;margin:0 auto 1.6em}
+#cover .namebox{background:#f7efd826;border:1px solid #c59d4b88;border-radius:4px}
+#cover .namebox input{color:#f6ebcc}
+.how{color:#e8d9b2c0}
+/* buttons: wax */
+.btn{background:radial-gradient(circle at 30% 24%,#b13a3a,#7a1818 70%);color:#f8e6d2;border:1px solid #c59d4b88;border-radius:4px;box-shadow:0 6px 18px #0007;font-size:1.1rem;letter-spacing:.14em;text-transform:uppercase}
+.btn:hover{box-shadow:0 10px 26px #000a;filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy);box-shadow:none}
+.btn.ghost:hover{background:var(--navy);color:#f4e8c8}
+#hub .btn.ghost,#cover .btn.ghost{color:#f4e8c8;border-color:#f4e8c8}
+.nextbtn{background:linear-gradient(var(--navy-2),var(--navy));box-shadow:0 6px 18px #0007}
+.donebtn.done{background:linear-gradient(#2a6a45,#1f5a3a)}
+/* hub */
+#hub{background:radial-gradient(ellipse at 50% 0,#1d4f3b 0,transparent 62%),repeating-linear-gradient(45deg,#ffffff05 0 2px,transparent 2px 5px),#0b261c}
+#hub:before{display:none}
+.hub-head h2{color:#f6ebcc;font-size:clamp(2.8rem,8vw,5.6rem);line-height:1}
+.hub-head p{color:#e8d9b2cc}
+.start{margin:24px auto 0;max-width:740px;text-align:left;background:var(--card);color:var(--ink);padding:16px 22px;border:1px solid var(--gold);border-radius:3px;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px #c59d4b99,0 12px 30px #0008;font-size:.96rem;line-height:1.6}
+.start b{font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--brick);margin-right:6px}
+.road .stop .card,.road .stop:nth-child(even) .card{background:#f1e5c6;border:7px solid #f1e5c6;outline:1px solid var(--gold);border-radius:3px;box-shadow:0 14px 34px #000b}
+.road .card:before,.road .stop:nth-child(even) .card:before{background:linear-gradient(0deg,#0b261cf5 8%,#0b261c00 64%)}
+.road .card .pic{filter:sepia(.18) saturate(.95)}
+.card h3{color:#f6ebcc;font-size:clamp(1.45rem,2.1vw,1.9rem);line-height:1.02;letter-spacing:.015em}
+.card p{color:#f0e3c4e0;font-family:var(--body)}
+.road .stop .node{background:radial-gradient(circle at 32% 28%,#c24848,#8a1f1f 50%,#560d0d);border:0;color:#f8e0cc;font-size:1.05rem;box-shadow:inset 0 0 0 3px #7a1818,0 3px 10px #000a;width:46px;height:46px;-webkit-text-stroke:0}
+.road .stop.done .node{background:radial-gradient(circle at 32% 28%,#58a577,#2a6a45 55%,#143b27);box-shadow:inset 0 0 0 3px #1f5a3a,0 3px 10px #000a}
+.card .tag{background:var(--card);color:var(--brick);border:1px solid var(--gold);border-radius:2px;font-family:var(--display);letter-spacing:.1em;text-transform:uppercase}
+.road .stop.up .card{box-shadow:0 0 0 3px var(--gold),0 0 44px #c59d4b88}
+.meter i{background:linear-gradient(90deg,var(--gold),#e6c477)}
+/* heroes */
+.hero{position:relative}
+.hero .bg{filter:brightness(.72) sepia(.2) saturate(.95)}
+.hero:after{background:linear-gradient(#0b261c66 0%,#0b261c00 32%,#0b261cf2 100%)}
+.hero h1{font-size:clamp(3.2rem,10.5vw,8.6rem);line-height:.95;color:#f6ebcc;text-shadow:0 4px 30px #000b}
+.hero .num{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:clamp(.95rem,2vw,1.2rem);display:flex;align-items:center;gap:14px}
+.hero .num:before{content:"";height:1px;width:56px;background:var(--gold)}
+.hero p{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.2vw,1.6rem);color:#f4e8c8;max-width:34em;line-height:1.35}
+.hero .bg.split{background:#0b261c}
+.hero .bg .h1,.hero .bg .h2{filter:brightness(.78) sepia(.2) saturate(.95)}
+.hero.ink .bg{background:radial-gradient(ellipse at 72% 30%,#1d4f3b 0,#0b261c 72%);filter:none;inset:0}
+.hero.ink:before{content:attr(data-wm);position:absolute;right:3vw;top:12vh;font-family:var(--display);font-size:clamp(7rem,32vw,28rem);line-height:.8;color:#c59d4b1a;white-space:nowrap;pointer-events:none;z-index:1}
+.hero.ink:after{background:linear-gradient(#0b261c00 55%,#0b261c88)}
+/* section headings */
+.block>h2{font-size:clamp(2rem,4.6vw,3.2rem);color:var(--navy)}
+.block>h2:before{content:"§";width:auto;height:auto;background:none;transform:none;color:var(--brick);margin-right:.25em;font-family:var(--serif)}
+.block>h2:after{height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.block .sub,.sub{color:var(--muted);font-size:1.04rem;line-height:1.6}
+.gl{background:linear-gradient(transparent 70%,#c59d4b55 0);border-bottom:0}
+.gl:hover,.gl:focus,.gl.open{background:#c59d4b66}
+/* readings */
+.reading{border:1px solid var(--line);border-radius:3px;background:var(--card);box-shadow:0 18px 40px #3b2a1226}
+.reading>.head{background:var(--night);color:#f4e8c8;border-bottom:3px double var(--gold)}
+.reading .head b{font-size:1.4rem;letter-spacing:.04em}
+.reading .txt{font-family:var(--body);color:var(--ink)}
+.reading .txt p:first-child:first-letter{font-family:var(--display);color:var(--brick);font-weight:400}
+.reading .tools button{background:#fffaf0;border-color:var(--line);color:var(--ink)}
+/* spreads (original / plain / example) */
+.spread{margin:0 0 54px;border:1px solid var(--line);border-radius:3px;background:var(--card);box-shadow:0 18px 40px #3b2a1226;overflow:hidden}
+.spread .sh{background:var(--night);color:#f4e8c8;padding:14px 22px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;border-bottom:3px double var(--gold)}
+.spread .sec{font-family:var(--display);letter-spacing:.16em;color:var(--gold);font-size:.95rem;text-transform:uppercase}
+.spread .sh h3{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.2vw,2.15rem);letter-spacing:.02em;line-height:1.1}
+.spread .cols{display:grid;grid-template-columns:1fr 1fr}
+.spread .lbl,.quick .lbl,.ex .lbl{display:block;font-family:var(--display);letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;color:var(--brick);margin-bottom:8px}
+.orig{background:#ead9ab var(--paper);padding:22px 26px 20px;font-family:var(--serif);font-size:1.2rem;line-height:1.75;color:#2a1d12;border-right:1px dashed #b79c5e;position:relative}
+.orig p{margin:0;max-width:none}
+.dec{cursor:pointer;border-bottom:2px dotted var(--brick);background:#c59d4b26;transition:background .25s;padding:0 1px}
+.dec:hover,.dec:focus{background:#c59d4b66;outline:none}
+.dec.on{background:#8a1f1f26;border-bottom-style:solid}
+.decout{display:none;margin-top:14px;padding:10px 14px;border-left:4px solid var(--brick);background:#fffaf0;font-family:var(--body);font-size:.96rem;line-height:1.5;color:var(--ink);border-radius:2px}
+.decout.on{display:block;animation:decIn .35s var(--ease)}
+.decout b{color:var(--brick)}
+@keyframes decIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hint{display:block;margin-top:12px;font-family:var(--body);font-size:.8rem;color:var(--muted);font-style:italic}
+.plain{padding:22px 26px;font-size:1.02rem;line-height:1.65}
+.plain p{margin:0 0 .8em;max-width:none}
+.plain ul{padding-left:1.2em;margin:0 0 .8em}.plain li{margin:.45em 0;padding-left:.2em}
+.plain .then{margin:1em 0 0;padding:10px 14px;border-left:4px solid var(--gold);background:#c59d4b1c;font-size:.92rem;border-radius:2px}
+.plain .then b{display:block;font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--brick);margin-bottom:2px}
+.ex{grid-column:1/-1;background:var(--night);color:#f4e8c8;padding:18px 26px;border-top:3px double var(--gold)}
+.ex .lbl{color:var(--gold)}.ex p{margin:0;max-width:none;line-height:1.65}
+.ex .gl{background:linear-gradient(transparent 70%,#c59d4b66 0)}
+ol.steps,ol.six{list-style:none;counter-reset:s;display:grid;gap:7px;padding:0;margin:0 0 .8em}
+ol.steps li,ol.six li{counter-increment:s;position:relative;padding:8px 12px 8px 48px;background:#fffaf0;border:1px solid var(--line);border-radius:3px;margin:0;line-height:1.4}
+ol.steps li:before,ol.six li:before{content:counter(s);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#c24848,#8a1f1f 60%);color:#f8e0cc;display:grid;place-items:center;font-family:var(--display);font-size:.95rem}
+.analogy{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.analogy>div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);padding:14px 16px;border-radius:3px}
+.analogy i{display:block;font-style:normal;font-family:var(--display);font-size:1.35rem;color:var(--navy);margin-bottom:4px}
+.analogy span{font-size:.95rem;line-height:1.45}
+@media(max-width:860px){.spread .cols{grid-template-columns:1fr}.orig{border-right:0;border-bottom:1px dashed #b79c5e}.analogy{grid-template-columns:1fr}.plain,.orig{padding:18px 18px}.ex{padding:16px 18px}}
+/* quick checks */
+.quick{margin:18px 0;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:3px}
+.quick .qq{display:block;margin:2px 0 12px;font-size:1.06rem;line-height:1.4}
+.quick .opts{display:grid;gap:8px}
+.quick .opts button{text-align:left;padding:10px 14px;border:1.5px solid var(--line);background:#fffaf0;border-radius:3px;font-size:.98rem;line-height:1.35;transition:.25s var(--ease)}
+.quick .opts button:hover:not(:disabled){border-color:var(--navy);transform:translateX(3px)}
+.quick .opts button.good{background:#2a6a45;border-color:#2a6a45;color:#fff}
+.quick .opts button.bad{border-color:var(--brick);background:#8a1f1f18;animation:shake .4s}
+.quick .opts button:disabled:not(.good){opacity:.55}
+.quick .fb{margin-top:10px;font-size:.95rem;line-height:1.45}.quick .fb:empty{display:none}.quick .fb.ok b{color:#2a6a45}.quick .fb.no b{color:var(--brick)}
+/* question cards: ruled paper */
+.qcard{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--brick);border-radius:3px}
+.qcard .ql{font-family:var(--display);color:var(--brick);letter-spacing:.14em;font-weight:400;font-size:.95rem}
+.qcard .qt{font-family:var(--body);font-weight:600}
+.qcard textarea{background:repeating-linear-gradient(#fffaf0 0 27px,#dccaa0 27px 28px) local;line-height:28px;padding:1px 12px;font-family:var(--serif);font-size:1.1rem;border:1px solid var(--line);border-radius:3px;color:var(--ink)}
+.qcard:focus-within{border-color:var(--gold);border-left-color:var(--brick);box-shadow:0 0 0 4px #c59d4b44}
+.qhead h3{font-size:1.9rem;color:var(--navy)}
+.bubble{background:var(--brick);color:#f8e0cc}
+/* flip cards */
+.sr2 .a{background:var(--card);font-family:var(--display);text-transform:none;font-size:1.6rem;letter-spacing:.02em;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:3px;color:var(--navy)}
+.sr2 .a i{font-family:var(--body);color:var(--brick)}
+.sr2 .b{border-radius:3px}
+.sr2 .b .u{background:var(--navy);color:#f4e8c8}.sr2 .b .f{background:var(--brick);color:#f9e8d6}
+.sr2 .b b{color:var(--gold);font-family:var(--display);letter-spacing:.16em}
+@media(min-width:900px){.score.one{grid-template-columns:1fr 1fr}.score.one .sr2,.score#fixGrid .sr2{height:200px}}
+/* sorter */
+.sorter{background:var(--card);border-radius:3px}
+.sbank{background:var(--abyss)}
+.fact{border-radius:3px;font-family:var(--body);background:#fffaf0}
+.fact.sel{background:var(--navy);color:#f4e8c8;border-color:var(--gold)}
+.fact.ghost{border-color:var(--gold);box-shadow:0 18px 40px #0b261c88}
+.zone{border-radius:3px}
+.zone h4{font-size:1.35rem;letter-spacing:.04em}
+.zone.us{border-color:var(--navy);background:#14392b10}.zone.us h4{color:var(--navy)}
+.zone.fr{border-color:var(--brick);background:#8a1f1f0e}.zone.fr h4{color:var(--brick)}
+.zone.both{border-color:var(--gold);background:#c59d4b1c}.zone.both h4{color:#7a5a1c}
+.zone.x{border-color:#5a4631;background:#5a463112}.zone.x h4{color:#5a4631}
+.zone.hot,#sBank.hot,.qcard.hot{box-shadow:0 0 0 4px #c59d4baa;background-color:#c59d4b22}
+.szones{grid-template-columns:repeat(var(--n,3),1fr)}
+@media(max-width:860px){.szones{grid-template-columns:1fr}}
+/* bands */
+.band.num{background:radial-gradient(ellipse at 50% 40%,#1d4f3b,#0b261c 75%);min-height:72svh;justify-content:center;text-align:center;color:#f4e8c8}
+.band.num[style]{background:var(--img) center/cover no-repeat}
+.band.num:before{background:repeating-linear-gradient(45deg,#ffffff06 0 2px,transparent 2px 6px)!important}
+.band.num[style]:before{background:linear-gradient(#0b261cd0,#0b261ca8)!important}
+.band.num .bt{max-width:900px;margin:0 auto;padding:0 6vw}
+.band.num .big{color:var(--gold);font-size:clamp(6rem,24vw,18rem);line-height:.9;text-shadow:0 5px 0 #0b261c,0 22px 60px #000c}
+.band.num p{font-family:var(--serif);font-style:italic;color:#f4e8c8;font-size:clamp(1.25rem,2.8vw,2rem);margin:6px auto 0;max-width:22em;line-height:1.3}
+/* scenes */
+.scene:before{background:linear-gradient(90deg,#0b261cee 0%,#0b261c00 72%)}
+.scene.r:before{background:linear-gradient(270deg,#0b261cee 0%,#0b261c00 72%)}
+.scene .sc{max-width:780px}
+.scene .yr{color:#f6ebcc;text-shadow:0 4px 40px #000b}
+.scene .yr.q{font-family:var(--serif);font-style:italic;font-size:clamp(1.9rem,5vw,4.2rem);line-height:1.14;letter-spacing:0;display:block}
+.scene h3{text-transform:none;letter-spacing:.04em;font-size:clamp(1.15rem,2.4vw,1.8rem);color:var(--gold);margin:14px 0 8px;line-height:1.2}
+.scene p{font-family:var(--body);text-shadow:0 2px 14px #000b}
+.scene.half{background-color:#0b261c;background-size:auto 100%;background-repeat:no-repeat;background-attachment:scroll!important}
+.scene.half{--ar:.8}.scene.half.l{--ar:.844}
+.scene.half:before{background:linear-gradient(90deg,#0b261c calc(100% - 100svh*var(--ar)),#0b261c00 calc(100% - 100svh*var(--ar) + 16vw))}
+.scene.half.l:before{background:linear-gradient(270deg,#0b261c calc(100% - 100svh*var(--ar)),#0b261c00 calc(100% - 100svh*var(--ar) + 16vw))}
+.scene.half{align-items:center}.scene.half .sc{padding-bottom:0}
+@media(max-width:860px){.scene.half{background-size:cover;background-position:center top!important;align-items:flex-end}.scene.half:before,.scene.half.l:before{background:linear-gradient(0deg,#0b261cf5 30%,#0b261c33 100%)}.scene.half .sc{padding-bottom:7vh}.scene.half.r .sc{text-align:left}}
+/* misc */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:3px}
+footer.f{color:var(--muted)}
+.dots i.d{background:var(--gold)}
+
+/* flip card backs */
+.sr2 .b>div{font-size:1rem;line-height:1.45}
+.sr2 .b .u>b:first-child,.sr2 .b .f>b:first-child{display:block;margin-bottom:4px}
+.sr2 .b b:not(:first-child){display:inline;font-family:var(--body);letter-spacing:0;text-transform:none;color:var(--gold);font-size:inherit;font-weight:700}
+.sr2 .b .f b:not(:first-child){color:#f3c6a0}
+.sr2 .b{align-items:stretch}
+@media(max-width:700px){.sr2 .b>div{font-size:.9rem}}
+
+/* sort feedback: green = correct, red = wrong */
+.fact.right{border-color:#2a8a4a;background:#2a8a4a2b;color:#14532d}.fact.right:before{content:"✓ ";font-weight:800;color:#1f7a3f}
+.fact.wrong{border-color:#c0392b;background:#c0392b24;color:#7f1d1d}.fact.wrong:before{content:"✕ ";font-weight:800;color:#b3261e}
+
+/* facts already used as evidence */
+.fact.used{filter:grayscale(1);opacity:.5;border-style:dashed;transition:filter .4s,opacity .4s}
+.fact.used.ghost{filter:none;opacity:1}
+</style></head><body>
+<header class="bar" id="bar">
+  <a href="#hub" id="homeBtn">← Contents</a>
+  <span class="title" id="barTitle">We the People</span>
+  <div class="dots" id="dots" aria-label="Parts finished"></div>
+  <button id="printBtn" class="hide-s" title="Download my answers as a PDF">Download PDF</button>
+</header>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast"></div>
+
+<!-- COVER -->
+<section class="view" id="cover" data-title="We the People">
+  <div class="bg" id="coverBg" style="background-image:url(../assets/the-constitution/christy-signing.webp)"></div>
+  <div class="in">
+    <div class="seal big" aria-hidden="true"><span>1787</span></div>
+    <div class="kicker">US History · The Constitution, article by article</div>
+    <h1>We the<br>People</h1>
+    <p class="sub2">Read the Constitution the way its writers meant it: the original words, plain English, and examples you can use.</p>
+    <p class="lede">Walk through the Preamble and Articles I to VII, sort out the big compromises, and decide whether your state should have said yes in 1788.</p>
+    <div class="namebox"><input id="nameIn" type="text" placeholder="Type your name" aria-label="Your name" autocomplete="off"><button class="btn small" id="startBtn">Begin ▸</button></div>
+    <div class="how"><span>10 parts</span><span>Work through them in order</span><span>Tap underlined words to decode them</span><span>Answers save and download as a PDF</span></div>
+  </div>
+</section>
+
+<!-- HUB -->
+<section class="view" id="hub" data-title="We the People">
+  <div class="hub-head"><div class="kicker">Contents</div><h2>We the People</h2><p>Start at Part 1 and work your way down. Each part has a reading or an activity, plus questions. Your answers are saved in this browser, and you can download them as a PDF at the end.</p>
+  <div class="start"><b>Where we start.</b> After the Revolution, the states ran the country under the Articles of Confederation (1781). Congress could not tax, had no president, and had no national courts. In 1787, fifty-five delegates met in Philadelphia, shut the doors, and wrote a new plan: the Constitution.</div></div>
+  <div class="road" id="road"></div>
+  <div class="finish"><div class="meter" style="background:#ffffff22"><i id="hubMeter"></i></div><p id="hubCount"></p><button class="btn" id="printBtn2">Download my answers (PDF)</button></div>
+</section>
+
+
+<section class="view chapter" id="preamble" data-title="The Preamble">
+<div class="hero"><div class="bg" style="background-image:url(../assets/the-constitution/wtp-flag.webp);background-position:center 42%"></div><div class="in"><div class="num">Part 1</div><h1>The<br>Preamble</h1><p>Fifty-two words that say what a government is for.</p></div></div>
+<div class="page wide"><div class="block reveal"><h2>Decode the first sentence</h2><p class="sub">Before the rules, the Constitution starts with a promise. Tap each underlined phrase to see what it means.</p><div class="spread reveal"><div class="sh"><span class="sec">Preamble</span><h3>“We the People…”</h3></div>
+<div class="cols"><div class="orig"><span class="lbl">The original words</span><p>“<span class="dec" tabindex="0" role="button" data-tr="Power starts with ordinary people. It does not come from a king, or from the state governments. (Patrick Henry later asked why it did not say “We the States.”)">We the People</span> of the United States, in Order to <span class="dec" tabindex="0" role="button" data-tr="Join the states together more tightly than before. “Perfect” here means “more complete,” not “flawless.”">form a more perfect Union</span>, <span class="dec" tabindex="0" role="button" data-tr="Set up fair courts and fair rules for everyone.">establish Justice</span>, <span class="dec" tabindex="0" role="button" data-tr="Keep peace inside the country. “Domestic” means at home. Remember the farmers who shut down courts in Massachusetts in 1786.">insure domestic Tranquility</span>, <span class="dec" tabindex="0" role="button" data-tr="Protect the whole country from attack, with one army and navy instead of thirteen.">provide for the common defence</span>, <span class="dec" tabindex="0" role="button" data-tr="Help everyone do well, not just one state or one group. “Welfare” here means “well-being.”">promote the general Welfare</span>, and <span class="dec" tabindex="0" role="button" data-tr="Protect freedom for the people alive now and for their children and grandchildren. “Posterity” means people who come later.">secure the Blessings of Liberty to ourselves and our Posterity</span>, <span class="dec" tabindex="0" role="button" data-tr="Officially create.">do ordain and establish</span> this Constitution for the United States of America.”</p><div class="decout" aria-live="polite"></div><small class="hint">Tap the underlined words to decode them.</small></div>
+<div class="plain"><span class="lbl">In plain English</span><p>The Preamble is one sentence, and it works like a mission statement. It does not give any government power. It tells you <b>why</b> the government exists.</p>
+<p>Read it as a list of <b>six jobs</b>:</p>
+<ol class="six"><li>Build a stronger union</li><li>Be fair (justice)</li><li>Keep the peace at home</li><li>Defend the country</li><li>Help everyone do well</li><li>Protect freedom now and later</li></ol></div><div class="ex"><span class="lbl">In a school</span><p>A school handbook often opens with a mission statement, such as “We will keep every student safe and learning.” The rules come later in the handbook. The Preamble is the Constitution’s mission statement, and Articles I to VII are the rules.</p></div></div></div></div></div>
+<div class="band num " style="--img:url(../assets/the-constitution/wtp-quill.webp)"><div class="bt"><span class="big" data-count="52" data-from="0">52</span><p>words in one sentence. It names six jobs for the government.</p></div></div>
+<div class="page wide"><div class="block reveal"><h2>Six promises, six examples</h2><p class="sub">Tap each card to flip it. The back shows what it means and an example you can see today.</p><div class="score one" id="promGrid"></div></div><div class="block reveal"><h2>Check yourself</h2><div class="quick" data-ans="b"><span class="lbl">Quick check</span><b class="qq">In “insure domestic Tranquility,” what does “domestic” mean?</b><div class="opts"><button type="button" data-k="a">About pets and animals</button><button type="button" data-k="b">At home, inside the country</button><button type="button" data-k="c">From other countries</button></div><div class="fb" aria-live="polite" data-why="“Domestic” means inside the country. The Preamble promises peace at home."></div></div><div class="quick" data-ans="c"><span class="lbl">Quick check</span><b class="qq">Which of the six jobs is about protecting freedom for future generations?</b><div class="opts"><button type="button" data-k="a">Establish Justice</button><button type="button" data-k="b">Provide for the common defence</button><button type="button" data-k="c">Secure the Blessings of Liberty to ourselves and our Posterity</button></div><div class="fb" aria-live="polite" data-why="“Posterity” means people who come later, such as your children and grandchildren."></div></div><div class="qhead"><h3>Questions</h3><span class="bubble">3</span></div><div class="qcard" data-id="pr1" data-label="Question 1"><span class="qt">Choose two of the six goals in the Preamble. For each one, explain what it means in your own words and give an example from today.</span></div><div class="qcard" data-id="pr2" data-label="Question 2"><span class="qt">The Preamble begins “We the People,” not “We the States.” Why might those words matter?</span></div><div class="qcard" data-id="pr3" data-label="Question 3"><span class="qt">Which of the six goals do you think is the hardest for a government to achieve? Explain.</span></div></div><div class="chapter-end"><button class="btn donebtn" data-done="preamble">Mark this part done ✓</button><a class="btn ghost" href="#hub">Back to contents</a></div></div>
+</section>
+
+<section class="view chapter" id="art1" data-title="Article I: Congress">
+<div class="hero"><div class="bg" style="background-image:url(../assets/the-constitution/christy-signing.webp);background-position:8% 30%;background-size:210%"></div><div class="in"><div class="num">Part 2</div><h1>Article I<br>Congress</h1><p>The longest article, and the first. In a republic, the people’s lawmakers come first.</p></div></div>
+<div class="page wide"><div class="block reveal"><h2>How to read this part</h2><p class="sub">The Constitution was written in 1787, so some words sound strange. For each section you will see the <b>original words</b>, then <b>plain English</b>, then <b>an example</b> from a school.</p><div class="analogy"><div><i>Congress</i><span>The student council. It makes the rules.</span></div><div><i>The president</i><span>The principal. They carry out the rules.</span></div><div><i>The courts</i><span>A review board. It decides what the rules mean.</span></div></div></div><div class="spread reveal"><div class="sh"><span class="sec">Article I · Section 1</span><h3>Who makes the laws?</h3></div>
+<div class="cols"><div class="orig"><span class="lbl">The original words</span><p>“All <span class="dec" tabindex="0" role="button" data-tr="The power to make laws.">legislative Powers</span> herein granted shall be <span class="dec" tabindex="0" role="button" data-tr="Given to.">vested in</span> a <span class="dec" tabindex="0" role="button" data-tr="The group that makes federal laws.">Congress of the United States</span>, which shall consist of a <span class="dec" tabindex="0" role="button" data-tr="Two parts, called chambers. Having two chambers means a law has to pass twice.">Senate and House of Representatives</span>.”</p><div class="decout" aria-live="polite"></div><small class="hint">Tap the underlined words to decode them.</small></div>
+<div class="plain"><span class="lbl">In plain English</span><p>Only <b>Congress</b> can make federal laws. Congress has two parts, called <b>chambers</b>: the <b>House of Representatives</b> and the <b>Senate</b>.</p>
+<p>Splitting Congress in two was on purpose. A new law has to pass <b>both</b> chambers, so one group cannot rush a bad idea through.</p></div><div class="ex"><span class="lbl">In a school</span><p>A student council has two groups. One group has a number of representatives based on how many students are in each grade. The other group gives <b>every</b> grade exactly two representatives. A rule only counts if both groups pass it. That is the same idea as the House and the Senate, and you will see where it came from in Part 3.</p></div></div></div><div class="spread reveal"><div class="sh"><span class="sec">Article I · Section 2</span><h3>The House of Representatives</h3></div>
+<div class="cols"><div class="orig"><span class="lbl">The original words</span><p>“The House of Representatives shall be composed of Members chosen <span class="dec" tabindex="0" role="button" data-tr="Every two years. Members face the voters again very soon.">every second Year</span> by the People… No Person shall be a Representative who shall not have attained to the <span class="dec" tabindex="0" role="button" data-tr="You must be at least 25 years old.">Age of twenty five Years</span>, and been <span class="dec" tabindex="0" role="button" data-tr="You must have been a US citizen for at least seven years.">seven Years a Citizen</span>… The House of Representatives shall chuse their <span class="dec" tabindex="0" role="button" data-tr="The leader of the House.">Speaker</span>… and shall have the <span class="dec" tabindex="0" role="button" data-tr="Only the House can formally accuse an official of serious wrongdoing.">sole Power of Impeachment</span>.”</p><div class="decout" aria-live="polite"></div><small class="hint">Tap the underlined words to decode them.</small></div>
+<div class="plain"><span class="lbl">In plain English</span><ul><li><b>Elected every 2 years</b> by the voters in each district.</li>
+<li><b>At least 25 years old</b>, a citizen for 7 years, and living in the state.</li>
+<li>The number of seats depends on <b>population</b>. A census every ten years decides how many seats each state gets. Today the House has <b>435</b> voting members, and Washington State has <b>10</b>.</li>
+<li>Only the House can impeach, which means to formally accuse an official. It works like a grand jury: it brings the charge, but it does not hold the trial.</li></ul><p class="then"><b>Changed later</b>The original Constitution also counted enslaved people as three-fifths of a person when deciding a state’s seats. You will sort that out in Part 3. The 14th Amendment (1868) ended it.</p></div><div class="ex"><span class="lbl">In a school</span><p>Why two-year terms? Imagine a student council member who has to win an election every two months instead of every year. They would listen to students much more closely. The delegates wanted the House to stay close to the voters.</p></div></div></div><div class="spread reveal"><div class="sh"><span class="sec">Article I · Section 3</span><h3>The Senate</h3></div>
+<div class="cols"><div class="orig"><span class="lbl">The original words</span><p>“The Senate of the United States shall be composed of <span class="dec" tabindex="0" role="button" data-tr="Every state gets two, big or small. Today that makes 100 senators.">two Senators from each State</span>, chosen by the Legislature thereof, for <span class="dec" tabindex="0" role="button" data-tr="A senator’s term lasts six years, much longer than a House term.">six Years</span>… No Person shall be a Senator who shall not have attained to the <span class="dec" tabindex="0" role="button" data-tr="You must be at least 30 years old.">Age of thirty Years</span>, and been <span class="dec" tabindex="0" role="button" data-tr="You must have been a US citizen for at least nine years.">nine Years a Citizen</span>… The Senate shall have the <span class="dec" tabindex="0" role="button" data-tr="After the House accuses someone, the Senate acts as the jury.">sole Power to try all Impeachments</span>… no Person shall be convicted without the Concurrence of <span class="dec" tabindex="0" role="button" data-tr="At least two out of every three senators present must agree.">two thirds</span> of the Members present.”</p><div class="decout" aria-live="polite"></div><small class="hint">Tap the underlined words to decode them.</small></div>
+<div class="plain"><span class="lbl">In plain English</span><ul><li><b>Two senators per state</b>, so 100 in all, no matter how big or small the state.</li>
+<li><b>Six-year terms</b>, <b>at least 30 years old</b>, a citizen for 9 years.</li>
+<li>The Senate holds the <b>trial</b> after an impeachment. It takes a <b>two-thirds vote</b> to remove someone from office.</li>
+<li>The vice president leads the Senate but only votes to break a tie.</li></ul>
+<p>The delegates gave senators longer terms and a higher age so the Senate would be slower and calmer than the House.</p><p class="then"><b>Changed later</b>Senators were first picked by state legislatures, not by voters. The 17th Amendment (1913) changed that, and now voters choose their senators directly.</p></div><div class="ex"><span class="lbl">In a school</span><p>California has 52 seats in the House, and Wyoming has 1. But both states have exactly <b>two</b> senators. In a school, that is like the council group where every grade gets two members, whether the grade has 400 students or 40.</p></div></div></div></div>
+<div class="band num "><div class="bt"><span class="big" data-count="535" data-from="0">535</span><p>voting members of Congress: 435 in the House and 100 in the Senate.</p></div></div>
+<div class="page wide"><div class="block reveal"><h2>Pick the chamber</h2><p class="sub"><b>Drag</b> each fact to the House, the Senate, or Both. (On a keyboard, press Enter on a fact, then click a box.)</p><div class="sorter" id="sort-house"></div></div><div class="spread reveal"><div class="sh"><span class="sec">Article I · Section 7</span><h3>How a bill becomes a law</h3></div>
+<div class="cols"><div class="orig"><span class="lbl">The original words</span><p>“Every <span class="dec" tabindex="0" role="button" data-tr="A proposed law.">Bill</span> which shall have passed the House of Representatives and the Senate, shall, before it become a Law, be presented to the President… If he approve he shall sign it, but if not he shall return it, with his Objections… and if after such Reconsideration <span class="dec" tabindex="0" role="button" data-tr="Two out of every three members of each chamber.">two thirds</span> of that House shall agree to pass the Bill… it shall become a Law.”</p><div class="decout" aria-live="polite"></div><small class="hint">Tap the underlined words to decode them.</small></div>
+<div class="plain"><span class="lbl">In plain English</span><p>A bill is an idea for a law. To become a law it has to survive a long trip:</p>
+<ol class="steps"><li>A member of Congress <b>introduces</b> the bill.</li><li>A small <b>committee</b> studies it and may change it.</li><li>The <b>first chamber</b> votes. It needs a majority.</li><li>The <b>other chamber</b> votes. Both chambers must pass the same bill.</li><li>The <b>president</b> signs it, and it becomes law. Or the president <b>vetoes</b> it.</li><li>Congress can <b>override</b> a veto if <b>two-thirds</b> of both chambers vote yes again.</li></ol>
+<p>Bills that raise taxes must start in the House, because its members face the voters most often.</p></div><div class="ex"><span class="lbl">In a school</span><p>Students want a longer lunch. Both council groups vote yes. The principal says no, and sends the plan back with a note. That is a veto. If two-thirds of each council group still vote yes, the plan becomes a rule anyway. The principal does not get the final word.</p></div></div></div><div class="quick" data-ans="c"><span class="lbl">Quick check</span><b class="qq">Who must pass a bill before it can go to the president?</b><div class="opts"><button type="button" data-k="a">Only the House</button><button type="button" data-k="b">Only the Senate</button><button type="button" data-k="c">Both the House and the Senate</button></div><div class="fb" aria-live="polite" data-why="A bill has to pass both chambers in the same form. That is the whole point of having two chambers."></div></div><div class="block reveal"><h2>What can Congress do?</h2><p class="sub">Section 8 lists the powers of Congress. Tap each card to flip it and see what it means.</p><div class="score one" id="powGrid"></div></div><div class="spread reveal"><div class="sh"><span class="sec">Article I · Sections 9 and 10</span><h3>What Congress and the states cannot do</h3></div>
+<div class="cols"><div class="orig"><span class="lbl">The original words</span><p>“The Privilege of the Writ of <span class="dec" tabindex="0" role="button" data-tr="A Latin phrase that means “you have the body.” It protects you from being jailed without a reason.">Habeas Corpus</span> shall not be suspended… No <span class="dec" tabindex="0" role="button" data-tr="A law that declares a person guilty without a trial.">Bill of Attainder</span> or <span class="dec" tabindex="0" role="button" data-tr="A law that punishes you for something you did before the law existed.">ex post facto Law</span> shall be passed. No <span class="dec" tabindex="0" role="button" data-tr="Titles such as duke or baron. America would have no royalty.">Title of Nobility</span> shall be granted by the United States.”</p><div class="decout" aria-live="polite"></div><small class="hint">Tap the underlined words to decode them.</small></div>
+<div class="plain"><span class="lbl">In plain English</span><ul><li><b>Habeas corpus:</b> if you are arrested, the government has to show a judge why it is holding you.</li>
+<li><b>No bill of attainder:</b> Congress cannot pass a law that just declares one person guilty.</li>
+<li><b>No ex post facto law:</b> you cannot be punished for something that was legal when you did it.</li>
+<li><b>No titles of nobility:</b> no dukes, no kings.</li></ul>
+<p><b>Section 10</b> limits the <b>states</b>. A state cannot make its own treaties, print its own money, or tax goods coming in from other states. That fixes problems from the old government.</p>
+<p>Section 9 also said Congress could not ban the slave trade before <b>1808</b>. The delegates wrote this to protect slavery, and you will see that deal in Part 3.</p></div><div class="ex"><span class="lbl">In a school</span><p>A school cannot give you detention on Monday for wearing a hat if the no-hat rule only started on Tuesday. That is the idea behind <b>no ex post facto laws</b>.</p></div></div></div><div class="block reveal"><h2>Show what you know</h2><div class="qhead"><h3>Questions</h3><span class="bubble">3</span></div><div class="qcard" data-id="a1" data-label="Question 1"><span class="qt">Give two differences between the House and the Senate. Use details from this part.</span></div><div class="qcard" data-id="a2" data-label="Question 2"><span class="qt">Why did the delegates make the House and the Senate so different (terms, age, and how many members)?</span></div><div class="qcard" data-id="a3" data-label="Question 3"><span class="qt">Choose one power of Congress from the cards. Explain what it means and give an example of Congress using it today.</span></div></div><div class="chapter-end"><button class="btn donebtn" data-done="art1">Mark this part done ✓</button><a class="btn ghost" href="#hub">Back to contents</a></div></div>
+</section>
+
+<section class="view chapter" id="compromise" data-title="The Big Compromises">
+<div class="hero"><div class="bg" style="background-image:url(../assets/the-constitution/christy-signing.webp);background-position:46% 88%;background-size:230%"></div><div class="in"><div class="num">Part 3</div><h1>The Big<br>Compromises</h1><p>Every side gave something up. Some gave up other people’s freedom.</p></div></div>
+<div class="page wide"><div class="block reveal"><h2>Read about the deals</h2><p class="sub">Article I came out of three deals. Find each one as you read.</p><div class="reading" data-r="compromise" data-title="Three Deals That Built Congress" data-min="3"></div></div></div>
+<div class="band num "><div class="bt"><span class="big" data-count="1808" data-from="1738">1808</span><p>the earliest year Congress could end the slave trade, because the delegates protected it.</p></div></div>
+<div class="page wide"><div class="block reveal"><h2>Sort the compromises</h2><p class="sub"><b>Drag</b> each fact to the compromise it belongs to. You can drag a placed fact to another box or back to the pile.</p><div class="sorter" id="sort-comp"></div><div class="qhead"><h3>Questions</h3><span class="bubble">3</span></div><div class="qcard" data-id="c1" data-label="Question 1"><span class="qt">Explain the Great Compromise in your own words. What problem did it solve?</span></div><div class="qcard" data-id="c2" data-label="Question 2"><span class="qt">What did the Three-Fifths Compromise mean for power in Congress? Who gained power because of it?</span></div><div class="qcard" data-id="c3" data-label="Question 3"><span class="qt">Some delegates gave in on slavery to keep the union together. Was that worth it? Take a side and use evidence.</span></div></div><div class="chapter-end"><button class="btn donebtn" data-done="compromise">Mark this part done ✓</button><a class="btn ghost" href="#hub">Back to contents</a></div></div>
+</section>
+
+<section class="view chapter" id="art2" data-title="Article II: The President">
+<div class="hero"><div class="bg" style="background-image:url(../assets/the-constitution/christy-signing.webp);background-position:94% 14%;background-size:210%"></div><div class="in"><div class="num">Part 4</div><h1>Article II<br>The President</h1><p>The delegates had just fought a king. Could they build a leader without building a new one?</p></div></div>
+<div class="page wide"><div class="block reveal"><h2>Who, how, and for how long</h2><p class="sub">Article II is much shorter than Article I. The delegates listed the president’s powers one by one, because they were afraid of a new king.</p><div class="spread reveal"><div class="sh"><span class="sec">Article II · Section 1</span><h3>Who can be president?</h3></div>
+<div class="cols"><div class="orig"><span class="lbl">The original words</span><p>“The <span class="dec" tabindex="0" role="button" data-tr="The power to carry out the laws.">executive Power</span> shall be vested in a President of the United States of America. He shall hold his Office during the Term of <span class="dec" tabindex="0" role="button" data-tr="A term lasts four years.">four Years</span>… Each State shall appoint… a Number of <span class="dec" tabindex="0" role="button" data-tr="People chosen to cast the state’s votes for president.">Electors</span>, equal to the whole Number of Senators and Representatives… No Person except a <span class="dec" tabindex="0" role="button" data-tr="Someone who was a US citizen from birth.">natural born Citizen</span>… neither shall any Person be eligible… who shall not have attained to the <span class="dec" tabindex="0" role="button" data-tr="You must be at least 35 years old.">Age of thirty five Years</span>, and been <span class="dec" tabindex="0" role="button" data-tr="You must have lived in the United States for 14 years.">fourteen Years a Resident</span>…”</p><div class="decout" aria-live="polite"></div><small class="hint">Tap the underlined words to decode them.</small></div>
+<div class="plain"><span class="lbl">In plain English</span><ul><li>The president serves a <b>four-year term</b>.</li>
+<li>Must be <b>at least 35</b>, a <b>natural-born citizen</b>, and a resident for <b>14 years</b>.</li>
+<li>The president is not picked by a straight vote. Each state gets <b>electors</b>, equal to its House seats plus its two senators. Together they are called the <b>Electoral College</b>. Today there are <b>538</b> electors, and a candidate needs <b>270</b> to win.</li></ul><p class="then"><b>Changed later</b>The original rule had no limit on terms. George Washington left after two terms, and the 22nd Amendment (1951) made that a rule. The 12th Amendment (1804) fixed how electors vote for president and vice president.</p></div><div class="ex"><span class="lbl">In a school</span><p>Picture a school election where each grade’s votes turn into a set number of points, and the first candidate to reach a target number of points wins. That is how the Electoral College works. A candidate can win the most points and still not win the most individual votes.</p></div></div></div><div class="spread reveal"><div class="sh"><span class="sec">Article II · Section 2</span><h3>What can the president do?</h3></div>
+<div class="cols"><div class="orig"><span class="lbl">The original words</span><p>“The President shall be <span class="dec" tabindex="0" role="button" data-tr="The top military leader. This keeps the army under an elected civilian, not a general.">Commander in Chief</span> of the Army and Navy… he shall have Power to grant <span class="dec" tabindex="0" role="button" data-tr="A pardon cancels a punishment for a federal crime.">Reprieves and Pardons</span> for Offences against the United States, except in Cases of Impeachment; he shall have Power, by and with the <span class="dec" tabindex="0" role="button" data-tr="The Senate has to approve it.">Advice and Consent of the Senate</span>, to make <span class="dec" tabindex="0" role="button" data-tr="Official agreements with other countries.">Treaties</span>, provided two thirds of the Senators present concur… and he shall nominate… Judges of the supreme Court…”</p><div class="decout" aria-live="polite"></div><small class="hint">Tap the underlined words to decode them.</small></div>
+<div class="plain"><span class="lbl">In plain English</span><ul><li><b>Commander in chief:</b> leads the military. But only <b>Congress</b> can declare war and pay for the army.</li>
+<li><b>Pardons:</b> can cancel a punishment for a federal crime.</li>
+<li><b>Treaties:</b> negotiates deals with other countries, but two-thirds of the Senate must approve.</li>
+<li><b>Appointments:</b> picks judges and ambassadors, but the Senate has to approve them.</li></ul>
+<p>Look at the pattern: nearly every big power comes with a <b>catch</b> that sends it back to Congress.</p></div><div class="ex"><span class="lbl">In a school</span><p>A principal can pick a new vice principal, but the school board has to approve. A principal can cancel one student’s detention, but cannot change the school rules alone. Each power has a limit.</p></div></div></div></div></div>
+<div class="band num "><div class="bt"><span class="big" data-count="35" data-from="0">35</span><p>years old: the youngest a person can be and still become president.</p></div></div>
+<div class="page wide"><div class="block reveal"><h2>Duties and limits</h2><div class="spread reveal"><div class="sh"><span class="sec">Article II · Sections 3 and 4</span><h3>Duties, and how a president can be removed</h3></div>
+<div class="cols"><div class="orig"><span class="lbl">The original words</span><p>“He shall from time to time give to the Congress Information of the <span class="dec" tabindex="0" role="button" data-tr="A report to Congress on how the country is doing.">State of the Union</span>… he shall take Care that the <span class="dec" tabindex="0" role="button" data-tr="The president has to make sure the laws are carried out.">Laws be faithfully executed</span>… The President… shall be removed from Office on <span class="dec" tabindex="0" role="button" data-tr="Being formally accused by the House.">Impeachment</span> for, and Conviction of, <span class="dec" tabindex="0" role="button" data-tr="Serious abuses of power or crimes by an official. This phrase is still argued about today.">Treason, Bribery, or other high Crimes and Misdemeanors</span>.”</p><div class="decout" aria-live="polite"></div><small class="hint">Tap the underlined words to decode them.</small></div>
+<div class="plain"><span class="lbl">In plain English</span><ul><li>The president reports to Congress on the <b>State of the Union</b> and suggests laws.</li>
+<li>The president must make sure the laws are <b>carried out</b>, even laws the president dislikes.</li>
+<li>A president can be <b>removed</b>. The House impeaches (accuses) by majority vote. Then the Senate holds a trial, and it takes <b>two-thirds</b> to remove.</li></ul>
+<p>Several presidents have been impeached by the House. The Senate has never removed one.</p></div><div class="ex"><span class="lbl">In a school</span><p>A principal who ignores the student handbook can be reported to the school board. The delegates wanted the same idea for the nation: <b>no one is above the law</b>, not even the person in charge.</p></div></div></div><div class="quick" data-ans="b"><span class="lbl">Quick check</span><b class="qq">Who must approve a treaty before it takes effect?</b><div class="opts"><button type="button" data-k="a">The Supreme Court</button><button type="button" data-k="b">Two-thirds of the Senate</button><button type="button" data-k="c">The House of Representatives</button></div><div class="fb" aria-live="polite" data-why="The president negotiates treaties, but two-thirds of the Senate must agree. It is a check on the president."></div></div><div class="quick" data-ans="b"><span class="lbl">Quick check</span><b class="qq">The president dislikes a law that Congress passed. What is the president’s job?</b><div class="opts"><button type="button" data-k="a">Ignore it</button><button type="button" data-k="b">Take care that it is faithfully carried out</button><button type="button" data-k="c">Change it alone</button></div><div class="fb" aria-live="polite" data-why="Article II says the president must “take Care that the Laws be faithfully executed.”"></div></div><div class="qhead"><h3>Questions</h3><span class="bubble">3</span></div><div class="qcard" data-id="e1" data-label="Question 1"><span class="qt">The delegates had just fought a king. Give two ways Article II limits the president’s power.</span></div><div class="qcard" data-id="e2" data-label="Question 2"><span class="qt">Why do you think the delegates made the president’s powers depend on the Senate in so many places?</span></div><div class="qcard" data-id="e3" data-label="Question 3"><span class="qt">What does it mean that a president can be impeached? Why is that important in a republic?</span></div></div><div class="chapter-end"><button class="btn donebtn" data-done="art2">Mark this part done ✓</button><a class="btn ghost" href="#hub">Back to contents</a></div></div>
+</section>
+
+<section class="view chapter" id="art3" data-title="Article III: The Courts">
+<div class="hero"><div class="bg" style="background-image:url(../assets/the-constitution/wtp-quill.webp);background-position:center 40%"></div><div class="in"><div class="num">Part 5</div><h1>Article III<br>The Courts</h1><p>The shortest of the three branches, and the one that can overrule the other two.</p></div></div>
+<div class="page wide"><div class="block reveal"><h2>Judges, cases, and treason</h2><p class="sub">The Constitution gives the courts only a few lines. Read how much work those lines do.</p><div class="spread reveal"><div class="sh"><span class="sec">Article III · Section 1</span><h3>Who are the judges?</h3></div>
+<div class="cols"><div class="orig"><span class="lbl">The original words</span><p>“The <span class="dec" tabindex="0" role="button" data-tr="The power to decide legal cases and explain what laws mean.">judicial Power</span> of the United States, shall be vested in one <span class="dec" tabindex="0" role="button" data-tr="The highest court in the country.">supreme Court</span>, and in such <span class="dec" tabindex="0" role="button" data-tr="Lower courts.">inferior Courts</span> as the Congress may from time to time ordain and establish. The Judges… shall hold their Offices during <span class="dec" tabindex="0" role="button" data-tr="As long as they do not commit serious misconduct. In practice, this means judges serve for life.">good Behaviour</span>…”</p><div class="decout" aria-live="polite"></div><small class="hint">Tap the underlined words to decode them.</small></div>
+<div class="plain"><span class="lbl">In plain English</span><ul><li>There is one <b>Supreme Court</b>. The Constitution does not say how many justices. Congress decides, and it has been <b>nine</b> since 1869.</li>
+<li>Congress can create <b>lower courts</b>. Those are the federal district courts and courts of appeals we have now.</li>
+<li>Judges serve “during good behaviour,” which means <b>for life</b> unless they are impeached.</li></ul></div><div class="ex"><span class="lbl">In a school</span><p>Why would judges keep their jobs for life? Think of a referee hired for the whole season. If the coach could fire the referee for making a call he disliked, the referee would be afraid to call a fair game. Life terms let judges rule <b>without fear</b>.</p></div></div></div><div class="spread reveal"><div class="sh"><span class="sec">Article III · Sections 2 and 3</span><h3>Which cases, and what counts as treason</h3></div>
+<div class="cols"><div class="orig"><span class="lbl">The original words</span><p>“The judicial Power shall extend to all Cases… arising under this Constitution, the <span class="dec" tabindex="0" role="button" data-tr="Federal laws passed by Congress.">Laws of the United States</span>, and Treaties… to Controversies between two or more States… The Trial of all Crimes… shall be by <span class="dec" tabindex="0" role="button" data-tr="A group of ordinary citizens who decide the facts of a case.">Jury</span>… <span class="dec" tabindex="0" role="button" data-tr="Betraying your country.">Treason</span> against the United States, shall consist only in levying War against them… No Person shall be convicted of Treason unless on the Testimony of <span class="dec" tabindex="0" role="button" data-tr="At least two people must have seen the same act.">two Witnesses</span> to the same overt Act…”</p><div class="decout" aria-live="polite"></div><small class="hint">Tap the underlined words to decode them.</small></div>
+<div class="plain"><span class="lbl">In plain English</span><ul><li>Federal courts hear cases about the <b>Constitution</b>, <b>federal laws</b>, treaties, and fights <b>between states</b>.</li>
+<li>Every crime gets a <b>jury trial</b>.</li>
+<li><b>Treason</b> is defined narrowly: making war on the country or helping its enemies. It takes <b>two witnesses</b> to convict.</li></ul>
+<p>The delegates knew that kings often called their critics “traitors.” A strict rule protects people who only <b>disagree</b> with the government.</p></div><div class="ex"><span class="lbl">In a school</span><p>If two schools argue over who owns the soccer field between them, neither school’s principal can fairly decide. A neutral review board is needed. Federal courts are that neutral board when two <b>states</b> argue.</p></div></div></div></div></div>
+<div class="band num "><div class="bt"><span class="big" data-count="9" data-from="6">9</span><p>justices sit on the Supreme Court today. Congress sets the number, and it has been nine since 1869.</p></div></div>
+<div class="page wide"><div class="block reveal"><h2>The power nobody wrote down</h2><div class="spread reveal"><div class="sh"><span class="sec">Not written down</span><h3>A power the Constitution never names: judicial review</h3></div>
+<div class="cols"><div class="orig"><span class="lbl">The original words</span><p>“It is emphatically the province and duty of the judicial department to say what the law is.” <br><small>Chief Justice John Marshall, <i>Marbury v. Madison</i>, 1803</small></p><div class="decout" aria-live="polite"></div></div>
+<div class="plain"><span class="lbl">In plain English</span><p>Nowhere in Article III does it say the courts can <b>cancel a law</b>. The Supreme Court took that power in 1803, in a case called <i>Marbury v. Madison</i>. The Court said that if a law goes against the Constitution, the law does not count.</p>
+<p>This is called judicial review. It makes the Constitution the final authority, even over Congress and the president. Alexander Hamilton had argued for it in <i>Federalist No. 78</i>.</p></div><div class="ex"><span class="lbl">In a school</span><p>The handbook (the Constitution) says every student may speak at the assembly. The council passes a new rule banning some students from speaking. The review board reads the handbook and says: “This new rule breaks the handbook, so it does not count.” That is judicial review.</p></div></div></div><div class="quick" data-ans="a"><span class="lbl">Quick check</span><b class="qq">Why do federal judges serve “during good behaviour” (usually for life)?</b><div class="opts"><button type="button" data-k="a">So they can rule fairly without fear of losing their jobs</button><button type="button" data-k="b">Because no one else wants the job</button><button type="button" data-k="c">So the president can control them</button></div><div class="fb" aria-live="polite" data-why="Life terms protect judges from pressure by the president, Congress, or voters."></div></div><div class="quick" data-ans="b"><span class="lbl">Quick check</span><b class="qq">What does judicial review let the Supreme Court do?</b><div class="opts"><button type="button" data-k="a">Write new laws</button><button type="button" data-k="b">Cancel a law that goes against the Constitution</button><button type="button" data-k="c">Remove the president</button></div><div class="fb" aria-live="polite" data-why="The Court decides whether laws follow the Constitution. If not, the law does not count."></div></div><div class="qhead"><h3>Questions</h3><span class="bubble">3</span></div><div class="qcard" data-id="j1" data-label="Question 1"><span class="qt">Why did the delegates give judges life terms? Explain how that protects fair decisions.</span></div><div class="qcard" data-id="j2" data-label="Question 2"><span class="qt">Why is treason defined so narrowly in the Constitution? Connect your answer to the delegates’ fear of kings.</span></div><div class="qcard" data-id="j3" data-label="Question 3"><span class="qt">Explain judicial review in your own words. Why is it powerful if it is not written in the Constitution?</span></div></div><div class="chapter-end"><button class="btn donebtn" data-done="art3">Mark this part done ✓</button><a class="btn ghost" href="#hub">Back to contents</a></div></div>
+</section>
+
+<section class="view chapter" id="branches" data-title="Checks and Balances">
+<div class="hero"><div class="bg" style="background-image:url(../assets/the-constitution/washington-peale.webp);background-position:center 8%"></div><div class="in"><div class="num">Part 6</div><h1>Checks &amp;<br>Balances</h1><p>Three articles, three branches, and a way for each to stop the others.</p></div></div>
+<div class="page wide"><div class="block reveal"><h2>Put it together</h2><p class="sub">Articles I, II, and III split the government into three branches. The <span class='gl' data-t='legislative'>legislative</span> branch (Congress) makes laws. The <span class='gl' data-t='executive'>executive</span> branch (the president) carries them out. The <span class='gl' data-t='judicial'>judicial</span> branch (the courts) decides what they mean. Each one can limit the others, which is called <span class='gl' data-t='checks and balances'>checks and balances</span>. Tap each card to see how.</p><div class="score one" id="checkGrid"></div></div></div>
+<div class="band num "><div class="bt"><span class="big" data-count="3" data-from="0">3</span><p>branches, so that no one person or group holds all the power.</p></div></div>
+<div class="page wide"><div class="block reveal"><h2>Who holds the power?</h2><p class="sub"><b>Drag</b> each power to the branch that holds it. Press <b>Check</b>: correct powers turn <b style='color:#2a8a4a'>green</b> and wrong ones turn <b style='color:#b3261e'>red</b>. Move the red ones and check again.</p><div class="sorter" id="sort-branch"></div><div class="qhead"><h3>Questions</h3><span class="bubble">2</span></div><div class="qcard" data-id="d1" data-label="Question 1"><span class="qt">Choose one example of checks and balances. Explain how one branch limits another.</span></div><div class="qcard" data-id="d2" data-label="Question 2"><span class="qt">The delegates had just fought a king. How does splitting power into three branches protect against a king?</span></div></div><div class="chapter-end"><button class="btn donebtn" data-done="branches">Mark this part done ✓</button><a class="btn ghost" href="#hub">Back to contents</a></div></div>
+</section>
+
+<section class="view chapter" id="art47" data-title="Articles IV–VII">
+<div class="hero ink" data-wm="IV–VII"><div class="bg"></div><div class="in"><div class="num">Part 7</div><h1>Articles<br>IV–VII</h1><p>States, change, supreme law, and the vote that began it all.</p></div></div>
+<div class="page wide"><div class="block reveal"><h2>The last four articles</h2><p class="sub">The last four articles answer four questions. How do states fit in? How can we change this? What happens when laws clash? How did it start?</p><div class="spread reveal"><div class="sh"><span class="sec">Article IV</span><h3>How states fit in</h3></div>
+<div class="cols"><div class="orig"><span class="lbl">The original words</span><p>“<span class="dec" tabindex="0" role="button" data-tr="Every state has to respect the official records and court decisions of the other states.">Full Faith and Credit</span> shall be given in each State to the public Acts, Records, and judicial Proceedings of every other State… <span class="dec" tabindex="0" role="button" data-tr="Congress can add states to the Union.">New States</span> may be admitted by the Congress into this Union… The United States shall guarantee to every State in this Union a <span class="dec" tabindex="0" role="button" data-tr="A government run by elected leaders, not a king.">Republican Form of Government</span>.”</p><div class="decout" aria-live="polite"></div><small class="hint">Tap the underlined words to decode them.</small></div>
+<div class="plain"><span class="lbl">In plain English</span><ul><li><b>Respect other states’ records.</b> A marriage license, birth certificate, or court order from one state counts in every state.</li>
+<li><b>New states.</b> Congress can admit them. Washington became the 42nd state in 1889.</li>
+<li><b>A republic for every state.</b> No state can turn into a kingdom.</li></ul>
+<p>Article IV also had a clause that forced states to send escaped enslaved people back to the people who claimed them. It protected slavery, and the 13th Amendment ended it in 1865.</p></div><div class="ex"><span class="lbl">In a school</span><p>If you move from one school to another, your report card from the first school still counts at the new one. Full faith and credit is the same idea for states.</p></div></div></div><div class="spread reveal"><div class="sh"><span class="sec">Article V</span><h3>How to change the Constitution</h3></div>
+<div class="cols"><div class="orig"><span class="lbl">The original words</span><p>“The Congress, whenever <span class="dec" tabindex="0" role="button" data-tr="Two out of every three.">two thirds</span> of both Houses shall deem it necessary, shall propose <span class="dec" tabindex="0" role="button" data-tr="Changes or additions to the Constitution.">Amendments</span> to this Constitution… which… shall be valid… when ratified by the Legislatures of <span class="dec" tabindex="0" role="button" data-tr="Three out of every four.">three fourths</span> of the several States…”</p><div class="decout" aria-live="polite"></div><small class="hint">Tap the underlined words to decode them.</small></div>
+<div class="plain"><span class="lbl">In plain English</span><p>Changing the Constitution takes <b>two big steps</b>:</p>
+<ol class="steps"><li><b>Propose it:</b> two-thirds of the House and two-thirds of the Senate agree.</li><li><b>Approve it:</b> three-fourths of the states, which is <b>38 of 50</b>, agree.</li></ol>
+<p>It is hard on purpose, so the Constitution does not change with every new mood. More than 11,000 amendments have been proposed, and only <b>27</b> have passed.</p></div><div class="ex"><span class="lbl">In a school</span><p>Imagine a school handbook that can only be changed if two-thirds of the student council vote yes, <b>and</b> three-fourths of all homerooms agree. Only the changes almost everyone supports would ever pass.</p></div></div></div></div></div>
+<div class="scene " style="--img:url(../assets/the-constitution/hartford-cartoon.webp);background-position:center 30%"><div class="sc"><span class="yr q">The fight never ended</span><h3>States and nation, back and forth</h3><p>In 1814, delegates from New England met in Hartford to argue about how much power the national government should have. Americans have argued about it ever since.</p></div></div>
+<div class="page wide"><div class="block reveal"><h2>Supreme law and a bold beginning</h2><div class="spread reveal"><div class="sh"><span class="sec">Article VI</span><h3>The supreme law of the land</h3></div>
+<div class="cols"><div class="orig"><span class="lbl">The original words</span><p>“This Constitution, and the Laws of the United States which shall be made in <span class="dec" tabindex="0" role="button" data-tr="Following.">Pursuance</span> thereof… shall be the <span class="dec" tabindex="0" role="button" data-tr="The highest law in the country.">supreme Law of the Land</span>; and the Judges in every State shall be bound thereby… no religious Test shall ever be required as a Qualification to any Office or public Trust under the United States.”</p><div class="decout" aria-live="polite"></div><small class="hint">Tap the underlined words to decode them.</small></div>
+<div class="plain"><span class="lbl">In plain English</span><ul><li>The Constitution and federal laws are the <b>highest law</b>. If a state law <b>conflicts</b>, the federal law wins.</li>
+<li>State judges have to follow the Constitution too.</li>
+<li><b>No religious test:</b> a person cannot be kept out of a federal job because of their religion.</li></ul></div><div class="ex"><span class="lbl">In a school</span><p>If the school handbook says every student can speak at the assembly, a single classroom cannot make a rule banning it. The handbook is above the classroom rules. That is the <b>supremacy clause</b>.</p></div></div></div><div class="spread reveal"><div class="sh"><span class="sec">Article VII</span><h3>How it all began</h3></div>
+<div class="cols"><div class="orig"><span class="lbl">The original words</span><p>“The <span class="dec" tabindex="0" role="button" data-tr="Official approval.">Ratification</span> of the <span class="dec" tabindex="0" role="button" data-tr="Special meetings held in each state, just to vote on the Constitution.">Conventions of nine States</span>, shall be sufficient for the Establishment of this Constitution between the States so ratifying the Same.”</p><div class="decout" aria-live="polite"></div><small class="hint">Tap the underlined words to decode them.</small></div>
+<div class="plain"><span class="lbl">In plain English</span><p>The Constitution would start once <b>nine of the thirteen states</b> approved it. Each state held a special <b>convention</b> of voters’ delegates to decide.</p>
+<p>That was a bold move. The old rules said every one of the thirteen states had to agree to any change. The delegates wrote a new rule so one state could not block the plan.</p></div><div class="ex"><span class="lbl">In a school</span><p>Imagine changing the handbook by asking each homeroom to vote, and the new handbook takes effect once nine out of thirteen homerooms say yes. You will see how that vote went in Part 8.</p></div></div></div></div><div class="block reveal"><h2>Which article?</h2><p class="sub"><b>Drag</b> each fact to the article it comes from.</p><div class="sorter" id="sort-art"></div><div class="quick" data-ans="b"><span class="lbl">Quick check</span><b class="qq">How many states must approve an amendment today?</b><div class="opts"><button type="button" data-k="a">26 of 50</button><button type="button" data-k="b">38 of 50</button><button type="button" data-k="c">50 of 50</button></div><div class="fb" aria-live="polite" data-why="Three-fourths of the states must approve. That is 38 of 50."></div></div><div class="quick" data-ans="b"><span class="lbl">Quick check</span><b class="qq">A state law conflicts with the Constitution. Which one wins?</b><div class="opts"><button type="button" data-k="a">The state law</button><button type="button" data-k="b">The Constitution</button><button type="button" data-k="c">Whichever came later</button></div><div class="fb" aria-live="polite" data-why="Article VI makes the Constitution the supreme law of the land."></div></div><div class="qhead"><h3>Questions</h3><span class="bubble">3</span></div><div class="qcard" data-id="s1" data-label="Question 1"><span class="qt">Explain the two steps for amending the Constitution. Why did the delegates make it so hard?</span></div><div class="qcard" data-id="s2" data-label="Question 2"><span class="qt">What does “supreme law of the land” mean? Give an example of a conflict between state and federal law.</span></div><div class="qcard" data-id="s3" data-label="Question 3"><span class="qt">Article VII let the Constitution start with nine states instead of all thirteen. Why was that important?</span></div></div><div class="chapter-end"><button class="btn donebtn" data-done="art47">Mark this part done ✓</button><a class="btn ghost" href="#hub">Back to contents</a></div></div>
+</section>
+
+<section class="view chapter" id="ratify" data-title="The Ratification Fight">
+<div class="hero"><div class="bg split" data-img1="henry-delancey.webp" data-img2="hamilton-crop.webp" data-pos1="center 14%" data-pos2="center 12%"></div><div class="in"><div class="num">Part 8</div><h1>The Ratification<br>Fight</h1><p>The Constitution was signed. But nine states still had to say yes.</p></div></div>
+<div class="page wide"><div class="block reveal"><h2>Two sides</h2><p class="sub">As you read, find <b>what each side feared</b> and <b>what deal ended the fight</b>.</p><div class="reading" data-r="ratify" data-title="Federalists and Anti-Federalists" data-min="3"></div></div></div>
+<div class="band num " style="--img:url(../assets/the-constitution/federalist-cover.webp)"><div class="bt"><span class="big" data-count="85" data-from="0">85</span><p>essays in The Federalist Papers, written by Hamilton, Madison, and Jay to win over New York.</p></div></div>
+<div class="scene half" style="--img:url(../assets/the-constitution/henry-engraving.webp);background-position:right center"><div class="sc"><span class="yr q">“Who authorized them to speak the language of, We, the People, instead of, We, the States?”</span><h3>— Patrick Henry, Virginia ratifying convention, 1788</h3></div></div>
+<div class="page wide"><div class="block reveal"><h2>Who would say this?</h2><p class="sub"><b>Drag</b> each statement to the side that would say it.</p><div class="sorter" id="sort-fed"></div></div></div>
+<div class="scene half l r" style="--img:url(../assets/the-constitution/jefferson-crop.webp);background-position:left center"><div class="sc"><span class="yr q">“A bill of rights is what the people are entitled to against every government on earth.”</span><h3>— Thomas Jefferson, in a letter from Paris, 1787</h3></div></div>
+<div class="page wide"><div class="block reveal"><h2>Show what you know</h2><div class="qhead"><h3>Questions</h3><span class="bubble">3</span></div><div class="qcard" data-id="r1" data-label="Question 1"><span class="qt">Explain the Federalist argument and the Anti-Federalist argument in one sentence each.</span></div><div class="qcard" data-id="r2" data-label="Question 2"><span class="qt">Why did the Anti-Federalists want a <span class='gl' data-t='bill of rights'>bill of rights</span>? What deal helped the Federalists win?</span></div><div class="qcard" data-id="r3" data-label="Question 3"><span class="qt">Which side do you find more convincing, and why?</span></div></div><div class="chapter-end"><button class="btn donebtn" data-done="ratify">Mark this part done ✓</button><a class="btn ghost" href="#hub">Back to contents</a></div></div>
+</section>
+
+<section class="view chapter" id="left" data-title="Who Was Left Out?">
+<div class="hero"><div class="bg" style="background-image:url(../assets/the-constitution/christy-signing.webp);background-position:85% 60%;background-size:260%"></div><div class="in"><div class="num">Part 9</div><h1>Who Was<br>Left Out?</h1><p>The Constitution begins with “We the People.” Who counted as “the people” in 1787?</p></div></div>
+<div class="page wide"><div class="block reveal"><h2>The people in the room, and the people outside it</h2><p class="sub">Tap each card to flip it. The <b>green side</b> shows the Constitution of 1787. The <b>red side</b> shows what changed later.</p><div class="score left" id="leftGrid"></div></div></div>
+<div class="band num "><div class="bt"><span class="big" data-count="1920" data-from="1850">1920</span><p>the year the 19th Amendment gave women the right to vote across the whole country.</p></div></div>
+<div class="page wide"><div class="block reveal"><h2>Show what you know</h2><div class="qhead"><h3>Questions</h3><span class="bubble">3</span></div><div class="qcard" data-id="l1" data-label="Question 1"><span class="qt">Choose two groups that were left out in 1787. For each, give one piece of evidence from the cards.</span></div><div class="qcard" data-id="l2" data-label="Question 2"><span class="qt">The Preamble says “We the People.” Who were “the people” in 1787, and who were not?</span></div><div class="qcard" data-id="l3" data-label="Question 3"><span class="qt">The Constitution has been <span class='gl' data-t='amendment'>amended</span> 27 times. What does that say about whether the framers got it right the first time?</span></div></div><div class="chapter-end"><button class="btn donebtn" data-done="left">Mark this part done ✓</button><a class="btn ghost" href="#hub">Back to contents</a></div></div>
+</section>
+
+<section class="view chapter" id="claim" data-title="Should States Say Yes?">
+<div class="hero ink" data-wm="1788"><div class="bg"></div><div class="in"><div class="num">Part 10</div><h1>Should States<br>Say Yes?</h1><p>It is 1788. You are a delegate at your state’s ratifying convention. How will you vote?</p></div></div>
+<div class="page wide">
+    <div class="block reveal">
+      <h2>Gather your evidence</h2>
+      <p class="sub"><b>Drag</b> any fact onto the <b>Evidence #1</b> or <b>Evidence #2</b> box below it. (Or tap a fact, then tap an Evidence box.) You can also write your own.</p>
+      <div class="chips" id="chips"></div>
+      <div class="build" style="margin-top:20px">
+        <div class="qcard" data-id="p2" data-label="Evidence #1" data-rows="3" data-ph="Drop a fact here, or write your own."></div>
+        <div class="qcard" data-id="p3" data-label="Evidence #2" data-rows="3" data-ph="A second, different fact."></div>
+      </div>
+    </div>
+    <div class="block reveal">
+      <h2>Make your claim</h2>
+      <div class="panel" style="margin-bottom:18px"><span class="pill">Your question</span>
+        <p class="lead" style="font-size:1.4rem;margin:0">Should your state <span class="gl" data-t="ratify">ratify</span> the Constitution in 1788?</p>
+        <p style="margin:10px 0 0;font-size:.92rem;color:var(--muted)">Argue as a Federalist or as an Anti-Federalist. There is no single right answer. What matters is how well your evidence supports your claim.</p></div>
+      <div class="build">
+        <div class="qcard" data-id="p1" data-label="Claim" data-rows="2" data-ph="My state should / should not ratify the Constitution because…"><span class="qt">State your answer in one sentence.</span></div>
+        <div class="qcard" data-id="p4" data-label="Reasoning" data-rows="3" data-ph="Explain how your evidence proves your claim."><span class="qt">Why do your facts support your claim?</span></div>
+        <div class="qcard" data-id="p5" data-label="Other side" data-rows="3" data-ph="Someone might argue… but…"><span class="qt">What would the other side say, and how would you answer?</span></div>
+      </div>
+      <div class="qcard" data-id="p6" data-label="Final paragraph" data-rows="10" data-ph="Put your parts together into one paragraph: claim, evidence, reasoning, and the other side."><span class="qt">Write your finished paragraph.</span><div class="wc" id="wc">0 words</div></div>
+    </div>
+    <div class="chapter-end"><button class="btn donebtn" data-done="claim">Mark this part done ✓</button><button class="btn ghost" id="pdfEnd">Download my answers (PDF)</button></div>
+  </div>
+</section>
+
+
+<footer class="f" id="foot">Your answers are saved only in this browser on this device. Use <b>Download PDF</b> to turn them in. Images are public-domain artworks and documents; the readings were written for this class. Quotations: the Constitution (1787), <i>Marbury v. Madison</i> (1803), The Federalist, Patrick Henry (1788), and Thomas Jefferson (1787).</footer>
+
+<script>
+(function(){
+"use strict";
+const A="../assets/the-constitution/";
+const READINGS={"compromise": "<p>The delegates agreed the new government should have a Congress. But they fought over how the states would be represented. Large states like Virginia wanted seats based on population. Small states like New Jersey wanted every state to have an equal vote. The fight almost ended the convention. Then Roger Sherman of Connecticut suggested a deal called the Great Compromise. The House of Representatives would be based on population. The Senate would give each state two senators.</p><p>A second fight was about slavery. Southern states wanted enslaved people counted to decide how many seats a state received. Northern delegates said they should not be counted, because enslaved people had no vote and no rights. The delegates agreed to the Three-Fifths Compromise. Each enslaved person would count as three-fifths of a person for representation and for taxes. This gave Southern states more power in Congress.</p><p>A third deal let Congress control trade. But Congress could not end the slave trade until 1808. Some delegates hated slavery but gave in to keep the Southern states in the union. Others wanted to protect it. Either way, the Constitution protected slavery in order to make a deal.</p>", "ratify": "<p>When the Constitution went to the states, the country split into two groups. The Federalists supported it. They said a stronger national government was needed to pay debts, defend the country, and keep order. James Madison, Alexander Hamilton, and John Jay wrote essays called The Federalist Papers to persuade voters, especially in New York.</p><p>The Anti-Federalists opposed it. Many of them feared that a strong central government could become like the king they had just fought. Patrick Henry and George Mason argued that power should stay closer to the people in their own states. Their biggest complaint was that the Constitution had no bill of rights to protect freedom of speech, religion, and fair trials.</p><p>The Federalists won, but only after a deal. Several states agreed to approve the Constitution if a bill of rights was added soon. New Hampshire became the ninth state to approve in June 1788, and the Constitution could take effect. The first Congress then wrote the Bill of Rights, and it became part of the Constitution in 1791.</p>"};
+const GLOSS={
+ "articles of confederation":["Articles of Confederation","The first plan of government for the United States (1781). It gave Congress very little power."],
+ delegates:["Delegates","People chosen to represent a state or group at a meeting."],
+ constitution:["Constitution","The written plan for how the United States government works, approved in 1787."],
+ compromise:["Compromise","A deal where each side gives up something to reach an agreement."],
+ representation:["Representation","Having people who speak and vote for you in government."],
+ legislative:["Legislative","The branch that makes laws. In the US this is Congress."],
+ executive:["Executive","The branch that carries out laws. In the US this is led by the president."],
+ judicial:["Judicial","The branch of courts and judges that decides what laws mean."],
+ veto:["Veto","The president's power to reject a bill passed by Congress."],
+ impeach:["Impeach","To formally accuse a government official of wrongdoing."],
+ "checks and balances":["Checks and balances","A system where each branch can limit the power of the others."],
+ federalists:["Federalists","People who supported the Constitution and a stronger national government."],
+ "anti-federalists":["Anti-Federalists","People who opposed the Constitution because they feared a strong central government."],
+ ratify:["Ratify","To officially approve."],
+ "bill of rights":["Bill of Rights","The first ten amendments, which protect rights such as free speech and fair trials."],
+ amendment:["Amendment","A change or addition to the Constitution."],
+ enslaved:["Enslaved","Forced to work without pay or freedom, and treated as property."],
+ senators:["Senators","Members of the Senate, one chamber of Congress."],
+ republic:["Republic","A country led by elected leaders instead of a king."],
+ preamble:["Preamble","The opening sentence of the Constitution. It explains what the government is for."],
+ tranquility:["Tranquility","Peace and calm."],
+ posterity:["Posterity","People who come later, such as your children and grandchildren."],
+ welfare:["Welfare","Well-being, or doing well."],
+ chamber:["Chamber","One of the two parts of Congress: the House or the Senate."],
+ census:["Census","A count of everyone living in the country, taken every ten years."],
+ override:["Override","To pass a bill again, with a two-thirds vote, after the president has vetoed it."],
+ electors:["Electors","People chosen to cast a state's votes for president."],
+ pardon:["Pardon","An official act that cancels the punishment for a crime."],
+ treaty:["Treaty","An official agreement between countries."],
+ "judicial review":["Judicial review","The courts' power to cancel a law that goes against the Constitution."],
+ "habeas corpus":["Habeas corpus","The right to be brought before a judge so the government has to explain why it is holding you."],
+ supremacy:["Supremacy","Being the highest authority."],
+ naturalization:["Naturalization","The process of becoming a citizen."],
+ jurisdiction:["Jurisdiction","The authority to hear and decide a case."],
+ convict:["Convict","To find someone guilty."],
+ commerce:["Commerce","Buying, selling, and trading goods."],
+ treason:["Treason","The crime of betraying your own country."],
+ "natural rights":["Natural rights","Rights people are born with, which a government should not take away."]
+};
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(){try{return JSON.parse(localStorage.getItem("constitution-v1"))||{}}catch(e){return {}}},set(o){try{localStorage.setItem("constitution-v1",JSON.stringify(o))}catch(e){}}};
+let S=Object.assign({name:"",visited:{},done:{},ans:{},sorts:{}},store.get());
+const save=()=>store.set(S);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CH=[
+ {id:"preamble",n:"Part 1",t:"The Preamble",d:"Fifty-two words that say what a government is for.",img:"wtp-flag.webp",pos:"center 42%"},
+ {id:"art1",n:"Part 2",t:"Article I: Congress",d:"The House, the Senate, and how a bill becomes a law.",img:"christy-signing.webp",pos:"4% 42%",zoom:"270%"},
+ {id:"compromise",n:"Part 3",t:"The Big Compromises",d:"How the delegates made deals, and what they gave up.",img:"christy-signing.webp",pos:"40% 80%",zoom:"270%"},
+ {id:"art2",n:"Part 4",t:"Article II: The President",d:"Powers, limits, and what happens if a president breaks the law.",img:"christy-signing.webp",pos:"82% 38%",zoom:"270%"},
+ {id:"art3",n:"Part 5",t:"Article III: The Courts",d:"Life terms, jury trials, and judicial review.",img:"wtp-quill.webp",pos:"center 40%"},
+ {id:"branches",n:"Part 6",t:"Checks and Balances",d:"Drag each power to the branch that holds it.",img:"washington-peale.webp",pos:"center 8%"},
+ {id:"art47",n:"Part 7",t:"Articles IV–VII",d:"States, amendments, supreme law, and ratification.",img:"hartford-cartoon.webp",pos:"center 30%"},
+ {id:"ratify",n:"Part 8",t:"The Ratification Fight",d:"Federalists vs. Anti-Federalists, and the deal that won.",img:"henry-delancey.webp",pos:"center 18%"},
+ {id:"left",n:"Part 9",t:"Who Was Left Out?",d:"“We the People.” Who counted in 1787?",img:"christy-signing.webp",pos:"98% 70%",zoom:"270%"},
+ {id:"claim",n:"Part 10",t:"Should States Say Yes?",d:"Choose your evidence and argue your claim.",img:"federalist-cover.webp",pos:"center 30%"}
+];
+
+const road=$("#road");
+CH.forEach((c,i)=>{const el=document.createElement("div");el.className="stop";el.dataset.id=c.id;
+ el.innerHTML=`<div class="node">${"I II III IV V VI VII VIII IX X".split(" ")[i]}</div><a class="card" href="#${c.id}"><span class="tag">Done ✓</span><div class="pic" style="background-image:url(${A}${c.img});background-position:${c.pos||"center 22%"};background-size:${c.zoom||"cover"}"></div><div class="txt"><small>${c.n}</small><h3>${c.t}</h3><p>${c.d}</p></div></a>`;road.appendChild(el)});
+const dots=$("#dots");CH.forEach(c=>{const i=document.createElement("i");i.dataset.id=c.id;i.title=c.t;dots.appendChild(i)});
+function refreshProgress(){
+ let nd=0;CH.forEach(c=>{const d=!!S.done[c.id];if(d)nd++;
+  $(`.stop[data-id=${c.id}]`).classList.toggle("done",d);
+  const dt=$(`.dots i[data-id=${c.id}]`);dt.className=d?"d":(S.visited[c.id]?"v":"");
+  const b=$(`[data-done=${c.id}]`);if(b){b.classList.toggle("done",d);b.textContent=d?"Done ✓ (tap to undo)":"Mark this part done ✓"}});
+ $("#hubMeter").style.width=(nd/CH.length*100)+"%";
+ const nq=$$(".qcard.has").length,tq=$$(".qcard").length;
+ $("#hubCount").textContent=`${nd} of ${CH.length} parts done · ${nq} of ${tq} questions answered`;
+}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2600)}
+$$("[data-done]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.done;S.done[id]=!S.done[id];save();refreshProgress();if(S.done[id]){const ci=CH.findIndex(c=>c.id===id),nx=CH[ci+1];toast(nx?"Part complete. On to the next one!":"All parts done. Download your PDF!");setTimeout(()=>{if(location.hash==="#"+id)location.hash="#"+(nx?nx.id:"hub")},900)}}));
+
+/* ---------- glossary ---------- */
+const gKeys=Object.keys(GLOSS).sort((a,b)=>b.length-a.length);
+function glossify(html){const seen={};
+ return html.replace(new RegExp("\\b("+gKeys.join("|")+")\\b","gi"),(m)=>{const k=m.toLowerCase();if(seen[k])return m;seen[k]=1;return `<span class="gl" data-t="${k}" tabindex="0">${m}</span>`})}
+const tip=$("#tip");
+function showTip(el){const g=GLOSS[el.dataset.t];if(!g)return;tip.innerHTML=`<b>${g[0]}</b>${g[1]}`;tip.classList.add("on");
+ const r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+ let x=Math.min(Math.max(8,r.left+r.width/2-tw/2),innerWidth-tw-8),y=r.top-th-10;if(y<64)y=r.bottom+10;tip.style.left=x+"px";tip.style.top=y+"px"}
+function hideTip(){tip.classList.remove("on");$$(".gl.open").forEach(e=>e.classList.remove("open"))}
+document.addEventListener("mouseover",e=>{const g=e.target.closest(".gl");if(g)showTip(g)});
+document.addEventListener("mouseout",e=>{if(e.target.closest(".gl"))hideTip()});
+document.addEventListener("focusin",e=>{const g=e.target.closest(".gl");if(g)showTip(g)});
+document.addEventListener("focusout",hideTip);
+document.addEventListener("click",e=>{const g=e.target.closest(".gl");if(g){if(g.classList.contains("open")){hideTip()}else{hideTip();g.classList.add("open");showTip(g);}e.stopPropagation()}else hideTip()});
+$$(".gl[data-t]:not([tabindex])").forEach(g=>g.setAttribute("tabindex","0"));
+document.addEventListener("scroll",hideTip,true);
+$$(".chip[data-g]").forEach(c=>c.addEventListener("click",e=>{e.stopPropagation();const k=c.dataset.g;c.classList.add("on");const el=$(`#speech .gl[data-t=${k}]`);if(el){el.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});setTimeout(()=>showTip(el),400)}}));
+
+/* ---------- readings ---------- */
+$$(".reading").forEach(r=>{
+ const t=READINGS[r.dataset.r];
+ r.innerHTML=`<div class="head"><b>${r.dataset.title}</b><span>About ${r.dataset.min} min</span></div><div class="body"><div><div class="tools"><button data-s="-1" aria-label="Smaller text">A−</button><button data-s="1" aria-label="Larger text">A+</button></div><div class="txt">${glossify(t)}</div></div></div>`;
+ let size=1.06;$$(".tools button",r).forEach(b=>b.addEventListener("click",()=>{size=Math.min(1.6,Math.max(.9,size+ +b.dataset.s*.1));$(".txt",r).style.setProperty("--rs",size+"rem");r.style.setProperty("--rs",size+"rem")}));
+});
+
+/* ---------- question cards ---------- */
+$$(".qcard").forEach(q=>{
+ const id=q.dataset.id,qt=$(".qt",q);const rows=+q.dataset.rows||0;
+ q.insertAdjacentHTML("afterbegin",`<div class="ql">${q.dataset.label}</div>`);
+ const ta=document.createElement("textarea");ta.id="ta-"+id;ta.setAttribute("aria-label",q.dataset.label);ta.placeholder=q.dataset.ph||"Type your answer here…";if(rows)ta.rows=rows,ta.style.minHeight=(rows*24+20)+"px";
+ ta.value=S.ans[id]||"";q.appendChild(ta);const sv=document.createElement("div");sv.className="saved";q.appendChild(sv);
+ q.classList.toggle("has",!!ta.value.trim());
+ let tm;ta.addEventListener("input",()=>{S.ans[id]=ta.value;q.classList.toggle("has",!!ta.value.trim());clearTimeout(tm);tm=setTimeout(()=>{save();sv.textContent="Saved on this device";refreshProgress();setTimeout(()=>sv.textContent="",1800)},400)});
+});
+
+/* ---------- router ---------- */
+const views=$$(".view"),bar=$("#bar");
+function go(){
+ let h=(location.hash||"").slice(1);const ids=views.map(v=>v.id);if(!ids.includes(h))h="cover";
+ views.forEach(v=>v.classList.toggle("on",v.id===h));
+ const v=$("#"+h);$("#barTitle").textContent=h==="cover"||h==="hub"?"We the People":v.dataset.title;
+ bar.classList.toggle("hide",h==="cover");$("#homeBtn").style.visibility=h==="hub"?"hidden":"visible";
+ $("#foot").style.display=h==="cover"?"none":"block";
+ if(CH.some(c=>c.id===h)){S.visited[h]=1;save()}
+ 
+ refreshProgress();window.scrollTo(0,0);hideTip();
+ $$(".reveal",v).forEach(r=>{r.classList.remove("in");io.observe(r)});
+ if(h==="lex"&&!lexInit){lexInit=1;lexStep(0)}
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+addEventListener("hashchange",go);
+$("#startBtn").addEventListener("click",()=>{S.name=$("#nameIn").value.trim();save();location.hash="#hub"});
+$("#nameIn").value=S.name||"";$("#nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("#startBtn").click()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&location.hash!=="#hub"&&location.hash!==""&&location.hash!=="#cover"&&!e.target.closest("textarea,input"))location.hash="#hub"});
+/* hero parallax */
+addEventListener("scroll",()=>{if(reduce)return;const h=$(".view.on .hero .bg");if(h)h.style.transform=`translateY(${scrollY*.25}px)`;
+ const c=$("#coverBg");if(c&&$("#cover").classList.contains("on"))c.style.transform=`scale(1.06) translateY(${scrollY*.15}px)`},{passive:true});
+
+
+/* ---------- image halves for heroes ---------- */
+$$("[data-img1]").forEach(b=>{["1","2"].forEach(k=>{const d=document.createElement("div");d.className="h"+k;d.style.backgroundImage=`url(${A}${b.dataset["img"+k]})`;if(b.dataset["pos"+k])d.style.backgroundPosition=b.dataset["pos"+k];b.appendChild(d)})});
+
+/* ---------- flip decks ---------- */
+function flipDeck(sel,rows,l1,l2,one){const s=$(sel);if(!s)return;rows.forEach(r=>{const d=document.createElement("div");d.className="sr2";d.tabIndex=0;d.setAttribute("role","button");
+ d.innerHTML=`<div class="in2"><div class="a">${r[0]}<i>TAP TO FLIP</i></div><div class="b"><div class="u"><b>${l1}</b>${r[1]}</div>${one?"":`<div class="f"><b>${l2}</b>${r[2]}</div>`}</div></div>`;
+ const f=()=>d.classList.toggle("on");d.addEventListener("click",f);d.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}});s.appendChild(d)})}
+flipDeck("#promGrid",[
+ ["A more perfect union","Join the states into one country that works together. <b>Example:</b> you can drive from Washington to Oregon with no border check and no tax on your car's trip."],
+ ["Establish justice","Set up fair courts and fair rules. <b>Example:</b> anyone accused of a federal crime gets a trial with a jury."],
+ ["Domestic tranquility","Keep peace inside the country. <b>Example:</b> federal courts settle fights between states so they do not turn into real fights."],
+ ["The common defence","Protect everyone from attack. <b>Example:</b> there is one national army and navy, not thirteen separate ones."],
+ ["The general welfare","Help everyone do well, not just one state. <b>Example:</b> Interstate 90 runs from Seattle to Boston, and every state on the way can use it."],
+ ["The blessings of liberty","Protect freedom for people now and later. <b>Example:</b> you can speak out at school today because of the Bill of Rights, added in 1791."]
+],"What it means","",true);
+flipDeck("#powGrid",[
+ ["Taxes","Congress can collect taxes to pay the country's bills. <b>Example:</b> income taxes pay for roads, the military, and more."],
+ ["Borrow money","Congress can borrow money on the country's credit. <b>Example:</b> when the government spends more than it collects, it borrows."],
+ ["Regulate trade","Congress controls trade between states and with other countries. <b>Example:</b> rules for shipping goods across state lines."],
+ ["Citizenship rules","Congress sets one national process for becoming a citizen (naturalization). <b>Example:</b> the test immigrants take to become citizens."],
+ ["Coin money","Only the national government can make money. <b>Example:</b> the dollar, instead of thirteen kinds of state money."],
+ ["Post offices","Congress can set up post offices and roads for mail. <b>Example:</b> the US Postal Service."],
+ ["Declare war","Only Congress can declare war. The president then leads the military. <b>Example:</b> Congress voted to declare war in 1941 after Pearl Harbor."],
+ ["Army and navy","Congress can raise and pay for the military. <b>Example:</b> Congress passes the defense budget every year."],
+ ["Create lower courts","Congress can set up the federal courts below the Supreme Court. <b>Example:</b> the federal district courts."],
+ ["Necessary and proper","Congress can make any law that is “necessary and proper” to carry out its listed powers. <b>Example:</b> Congress listed the power to coin money, so it can also create a national mint."]
+],"What it means","",true);
+flipDeck("#checkGrid",[
+ ["Congress checks the president","Congress can override a veto with a two-thirds vote. The Senate must approve the president's judges and treaties. Congress can also impeach the president."],
+ ["The president checks Congress","The president can veto a bill passed by Congress. The president also decides how the laws are carried out."],
+ ["The courts check both","Federal courts can decide that a law or action goes against the Constitution. This power is called judicial review."],
+ ["Congress checks the courts","The Senate approves judges. Congress creates the lower courts, can impeach judges, and can propose amendments to overturn a ruling."],
+ ["The president checks the courts","The president picks the judges, with the Senate's approval. The president can also pardon people convicted in federal court."]
+],"How it works","",true);
+flipDeck("#leftGrid",[
+ ["Enslaved people","Counted as three-fifths of a person for representation. Congress could not end the slave trade until 1808. A clause required escaped enslaved people to be returned.","The 13th Amendment ended slavery in 1865. The 14th gave citizenship in 1868. The 15th protected Black men's right to vote in 1870."],
+ ["Women","The Constitution never mentioned them. States decided who could vote, and almost all states limited it to men. (New Jersey let some women who owned property vote until 1807.)","The 19th Amendment gave women the right to vote in 1920."],
+ ["Native Americans","Dealt with through treaties as separate nations, not as citizens. Those “not taxed” were not counted for representation.","Congress made Native Americans citizens in 1924. Some states kept them from voting into the 1940s."],
+ ["Men without property","Each state set its own voting rules, and most required voters to own land or pay taxes.","Property requirements were dropped state by state by the mid-1800s."],
+ ["Who wrote it","All 55 delegates were white men, and about 25 owned enslaved people.","The amendment process let later Americans change the Constitution. It has been amended 27 times."]
+],"The Constitution, 1787","Changed later");
+
+/* ---------- sorter factory (drag or tap) ---------- */
+const SORTDEFS=[];
+function makeSorter(id,title,facts,zones){
+ const root=$("#"+id);if(!root)return;SORTDEFS.push({id,title,facts,zones});
+ root.innerHTML=`<div class="sbank"></div><div class="szones" style="--n:${zones.length}">${zones.map(z=>`<div class="zone ${z.c}" data-z="${z.k}"><h4>${z.name}</h4><div class="zl"></div></div>`).join("")}</div><div class="sbar"><button class="btn small chk">Check my sort</button><button class="btn small ghost rst" style="color:var(--navy)">Start over</button><span class="msg" role="status"></span></div>`;
+ const bank=$(".sbank",root),msg=$(".msg",root);let pick=null,order=null;
+ const st=()=>S.sorts[id]||(S.sorts[id]={});
+ function render(){const s=st();bank.innerHTML="";$$(".zl",root).forEach(z=>z.innerHTML="");
+  if(!order){order=facts.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[order[i],order[j]]=[order[j],order[i]]}}
+  order.forEach(i=>{const b=document.createElement("button");b.className="fact"+(pick===i?" sel":"");b.textContent=facts[i][0];b.dataset.i=i;
+   const tap=()=>{if(s[i]){delete s[i];save();pick=null}else pick=(pick===i?null:i);render()};
+   b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tap()}});
+   b.addEventListener("click",e=>e.stopPropagation());
+   b.addEventListener("pointerdown",e=>dragStart(e,b,facts[i][0],{zones:true,root},t=>{if(!t)return;if(t.zone!==undefined){if(t.zone)s[i]=t.zone;else delete s[i];pick=null;save();msg.textContent=""}render()},tap));
+   (s[i]?$(`.zone[data-z="${s[i]}"] .zl`,root):bank).appendChild(b)});
+  if(!bank.children.length)bank.innerHTML='<span style="color:var(--muted);align-self:center">All sorted. Press Check.</span>'}
+ $$(".zone",root).forEach(z=>z.addEventListener("click",()=>{if(pick===null)return;st()[pick]=z.dataset.z;pick=null;save();render();msg.textContent=""}));
+ $(".chk",root).addEventListener("click",()=>{const s=st(),n=Object.keys(s).length;
+  if(n<facts.length){msg.textContent=`Sort all ${facts.length} first (${facts.length-n} left).`;msg.style.color="";return}
+  const r=facts.filter((f,i)=>s[i]===f[1]).length;$$(".zl .fact",root).forEach(f=>f.classList.add(s[+f.dataset.i]===facts[+f.dataset.i][1]?"right":"wrong"));msg.textContent=r===facts.length?`${r} of ${facts.length} correct. Perfect sort!`:`${r} of ${facts.length} correct. Move the red ones to a new box and check again.`;msg.style.color=r===facts.length?"#2a8a4a":"var(--brick)"});
+ $(".rst",root).addEventListener("click",()=>{S.sorts[id]={};pick=null;save();render();msg.textContent=""});
+ render()}
+/* shared drag engine */
+function dragStart(e,b,text,opt,onDrop,onTap){if(e.button>0)return;const sx=e.clientX,sy=e.clientY;let g=null;try{b.setPointerCapture(e.pointerId)}catch(_){}
+ const target=ev=>{const el=document.elementFromPoint(ev.clientX,ev.clientY);if(!el)return null;
+  if(opt.zones){const z=el.closest(".zone");if(z&&opt.root.contains(z))return{zone:z.dataset.z,el:z};const bk=el.closest(".sbank");if(bk&&opt.root.contains(bk))return{zone:"",el:bk}}
+  if(opt.cards){const q=el.closest('.qcard[data-id="p2"],.qcard[data-id="p3"]');if(q)return{q,el:q}}return null};
+ const clr=()=>$$(".hot").forEach(x=>x.classList.remove("hot"));
+ const mv=ev=>{if(!g&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){g=b.cloneNode(true);g.classList.add("ghost");g.classList.remove("sel");g.style.width=b.offsetWidth+"px";document.body.appendChild(g);b.classList.add("lift");document.body.classList.add("dragging")}
+  if(g){g.style.left=(ev.clientX-g.offsetWidth/2)+"px";g.style.top=(ev.clientY-20)+"px";clr();const t=target(ev);if(t)t.el.classList.add("hot");if(ev.clientY<90)scrollBy(0,-14);else if(ev.clientY>innerHeight-90)scrollBy(0,14)}};
+ const up=ev=>{b.removeEventListener("pointermove",mv);b.removeEventListener("pointerup",up);b.removeEventListener("pointercancel",up);clr();document.body.classList.remove("dragging");
+  if(!g){if(ev.type==="pointerup")onTap&&onTap();return}g.remove();b.classList.remove("lift");onDrop(target(ev))};
+ b.addEventListener("pointermove",mv);b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up)}
+
+makeSorter("sort-house","House, Senate, or both?",[
+ ["Members must be at least 25 years old.","h"],["Has 435 voting members.","h"],["Members serve two-year terms.","h"],["Has the sole power to impeach (accuse) officials.","h"],
+ ["Members must be at least 30 years old.","s"],["Has 100 members, two from each state.","s"],["Members serve six-year terms.","s"],["Holds the trial after an impeachment.","s"],
+ ["Must pass a bill before it goes to the president.","b"],["Can vote to override a veto, with a two-thirds vote.","b"],["Is part of the legislative branch.","b"],["Members are chosen by the voters of a state.","b"]
+],[{k:"h",c:"us",name:"House"},{k:"s",c:"fr",name:"Senate"},{k:"b",c:"both",name:"Both"}]);
+makeSorter("sort-art","Which article?",[
+ ["A court order from one state must be respected in every other state.","4"],["Congress can admit new states, as it did with Washington in 1889.","4"],
+ ["Two-thirds of Congress can propose a change.","5"],["Three-fourths of the states must approve a change.","5"],
+ ["Federal law beats state law when they conflict.","6"],["No religious test can be required to hold a federal job.","6"],
+ ["Nine of the thirteen states had to approve.","7"],["States held special conventions to vote.","7"]
+],[{k:"4",c:"us",name:"Article IV · States"},{k:"5",c:"fr",name:"Article V · Change"},{k:"6",c:"both",name:"Article VI · Supreme law"},{k:"7",c:"x",name:"Article VII · Ratifying"}]);
+makeSorter("sort-comp","Compromise sorter",[
+ ["Small states feared they would be outvoted by big states.","g"],
+ ["Each state gets two senators, no matter its size.","g"],
+ ["The House is based on each state's population.","g"],
+ ["Roger Sherman of Connecticut proposed the deal that saved the convention.","g"],
+ ["Southern states wanted enslaved people counted to gain seats in Congress.","t"],
+ ["Each enslaved person counted as three-fifths of a person.","t"],
+ ["Northern delegates said enslaved people should not be counted for representation.","t"],
+ ["Congress could not end the slave trade until 1808.","s"],
+ ["Congress gained power to control trade between the states and with other countries.","s"],
+ ["Some delegates gave in on slavery to keep Southern states in the union.","s"]
+],[{k:"g",c:"us",name:"Great Compromise"},{k:"t",c:"fr",name:"Three-Fifths Compromise"},{k:"s",c:"both",name:"Trade & slave trade deal"}]);
+makeSorter("sort-branch","Who holds the power?",[
+ ["Makes the laws","l"],["Declares war","l"],["Controls taxes and spending","l"],["Can impeach and remove officials","l"],["Confirms judges and approves treaties (Senate)","l"],["Can override a veto with a two-thirds vote","l"],
+ ["Carries out the laws","e"],["Can veto a bill","e"],["Commander in chief of the military","e"],["Appoints Supreme Court justices","e"],["Negotiates treaties with other countries","e"],
+ ["Decides if a law goes against the Constitution","j"],["Settles disputes about what laws mean","j"],["Judges serve for life, if they behave well","j"]
+],[{k:"l",c:"us",name:"Legislative (Congress)"},{k:"e",c:"fr",name:"Executive (President)"},{k:"j",c:"both",name:"Judicial (Courts)"}]);
+makeSorter("sort-fed","Who would say this?",[
+ ["We need a strong national government to pay our debts and keep order.","f"],
+ ["The old government was too weak to pay its debts, so we need a stronger one.","f"],
+ ["Splitting power into three branches will keep any group from taking over.","f"],
+ ["A strong national government can defend the country and protect trade.","f"],
+ ["There must be a bill of rights to protect people from the government.","a"],
+ ["Power should stay with the states and the people close to home.","a"],
+ ["A large republic will end up ruled by a few rich men.","a"],
+ ["This Constitution gives Congress too much power.","a"]
+],[{k:"f",c:"us",name:"Federalist"},{k:"a",c:"fr",name:"Anti-Federalist"}]);
+
+/* ---------- evidence chips (drag to evidence boxes) ---------- */
+const CHIPS=["Congress has the power to tax, so the national government can pay its bills.","Three branches and checks and balances keep any one group from holding all the power.","The Constitution had no bill of rights when it was sent to the states.","A president can be impeached and removed, so no one is above the law.","The Constitution protected slavery through the three-fifths and slave trade deals.","Article V lets the people change the Constitution with amendments.","A large republic could be ruled by a few wealthy men.","Several states agreed to approve if a bill of rights was added soon.","Article VI says federal law is supreme, so states give up some of their power.","The Great Compromise gave small states an equal vote in the Senate."];
+const usedEv=t=>["#ta-p2","#ta-p3"].some(s=>{const x=$(s);return x&&x.value.includes(t)});
+{const c=$("#chips");let pk=null;const draw=()=>{c.innerHTML="";CHIPS.forEach((t,i)=>{const b=document.createElement("button");b.className="fact"+(pk===i?" sel":"")+(usedEv(t)?" used":"");b.textContent=t;
+  const add=q=>{const ta=$("textarea",q);if(!ta)return;ta.value=(ta.value.trim()?ta.value.trim()+"\n":"")+t;ta.dispatchEvent(new Event("input",{bubbles:true}));toast("Added to "+q.dataset.label)};
+  b.addEventListener("click",e=>e.stopPropagation());
+  b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pk=pk===i?null:i;draw()}});
+  b.addEventListener("pointerdown",e=>dragStart(e,b,t,{cards:true},tg=>{if(tg&&tg.q)add(tg.q);draw()},()=>{pk=pk===i?null:i;draw()}));c.appendChild(b)})};
+ draw();["#ta-p2","#ta-p3"].forEach(s=>{const x=$(s);if(x)x.addEventListener("input",draw)});$$('.qcard[data-id="p2"],.qcard[data-id="p3"]').forEach(q=>q.addEventListener("click",e=>{if(pk===null||e.target.closest("textarea"))return;const t=CHIPS[pk];const ta=$("textarea",q);ta.value=(ta.value.trim()?ta.value.trim()+"\n":"")+t;ta.dispatchEvent(new Event("input",{bubbles:true}));toast("Added to "+q.dataset.label);pk=null;draw()}))}
+
+/* ---------- motion polish ---------- */
+function countUp(n){n.dataset.done=1;const to=+n.dataset.count,from=+(n.dataset.from||0),c=n.dataset.fmt==="c";const fm=v=>c?v.toLocaleString("en-US"):String(v);if(reduce){n.textContent=fm(to);return}
+ const t0=performance.now(),d=1500;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);n.textContent=fm(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+{const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");const n=$("[data-count]",e.target);if(n&&!n.dataset.done)countUp(n)}}),{threshold:.3});
+ $$(".scene,.band,.mythsec").forEach(s=>{if(!reduce){const n=$("[data-count]",s);if(n)n.textContent=n.dataset.fmt==="c"?"0":n.dataset.from}else s.classList.add("in");io2.observe(s)});
+}
+
+
+/* ---------- ordered flow ---------- */
+{CH.forEach((c,i)=>{const nx=CH[i+1];if(!nx)return;const ce=$("#"+c.id+" .chapter-end");if(!ce)return;const a=document.createElement("a");a.className="btn nextbtn";a.href="#"+nx.id;a.textContent="Next: "+nx.t+" →";ce.insertBefore(a,ce.firstChild)});
+ const mark=()=>{const first=CH.find(c=>!S.done[c.id]);$$("#road .stop").forEach(s=>{const on=first&&s.dataset.id===first.id;s.classList.toggle("up",on);const t=$(".tag",s);if(t)t.textContent=on&&!S.done[s.dataset.id]?"Up next ▸":"Done ✓"})};
+ $$("[data-done]").forEach(b=>b.addEventListener("click",()=>setTimeout(mark,0)));addEventListener("hashchange",mark);mark()}
+
+{const ta=$("#ta-p6"),wc=$("#wc");const u=()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+" word"+(n===1?"":"s")};ta.addEventListener("input",u);u()}
+$("#pdfEnd").addEventListener("click",()=>$("#printBtn").click());
+$$(".gl[data-t]:not([tabindex])").forEach(g=>g.setAttribute("tabindex","0"));
+
+
+/* ---------- decoder ---------- */
+$$(".orig").forEach(o=>{const out=$(".decout",o);
+ $$(".dec",o).forEach(d=>{const f=()=>{const on=d.classList.contains("on");$$(".dec.on",o).forEach(x=>x.classList.remove("on"));if(on){out.classList.remove("on");out.textContent="";return}d.classList.add("on");out.innerHTML="<b></b><span></span>";$("b",out).textContent="“"+d.textContent.replace(/\s+/g," ")+"” means: ";$("span",out).textContent=d.dataset.tr;out.classList.add("on")};
+  d.addEventListener("click",f);d.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})})});
+/* ---------- quick checks ---------- */
+$$(".quick").forEach(q=>{const fb=$(".fb",q);$$("button",q).forEach(b=>b.addEventListener("click",()=>{
+ const ok=b.dataset.k===q.dataset.ans;$$("button",q).forEach(x=>x.classList.remove("bad"));
+ if(ok){b.classList.add("good");$$("button",q).forEach(x=>{x.disabled=true});fb.innerHTML="<b>Correct.</b> "+fb.dataset.why;fb.className="fb ok"}
+ else{b.classList.add("bad");fb.innerHTML="<b>Not quite.</b> Try another answer.";fb.className="fb no"}}))});
+/* glossary inside the new components */
+$$(".plain,.ex p,.analogy span,.start").forEach(e=>{e.innerHTML=glossify(e.innerHTML)});
+$$(".gl[data-t]:not([tabindex])").forEach(g=>g.setAttribute("tabindex","0"));
+
+/* ---------- PDF download (no libraries) ---------- */
+function toLatin(t){const m={"‘":"'","’":"'","“":'"',"”":'"',"–":"-","—":"-","…":"..."," ":" ","•":"*","→":"->","←":"<-","×":"x"};
+ return String(t).replace(/[^\x09\x0A\x20-\x7E¡-ÿ]/g,c=>m[c]||"?").replace(/\t/g," ")}
+function buildPDF(){
+ const W=612,H=792,M=56,CW=W-2*M,cv=document.createElement("canvas").getContext("2d");
+ const meas=(t,sz,b)=>{cv.font=(b?"bold ":"")+sz+"px Helvetica, Arial, sans-serif";return cv.measureText(t).width};
+ function wrap(text,sz,b,w){const out=[];toLatin(text).split("\n").forEach(par=>{if(!par.trim()){out.push("");return}let line="";par.split(/\s+/).forEach(wd=>{
+   if(meas(wd,sz,b)>w){if(line){out.push(line);line=""}let c="";for(const ch of wd){if(meas(c+ch,sz,b)>w){out.push(c);c=ch}else c+=ch}line=c;return}
+   const t=line?line+" "+wd:wd;if(meas(t,sz,b)>w){out.push(line);line=wd}else line=t});out.push(line)});return out}
+ const pages=[];let ops,y;
+ const np=()=>{ops=[];pages.push(ops);y=H-M};
+ const esc2=t=>t.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+ const text=(t,x,yy,sz,b,col)=>ops.push(`BT ${col||"0 0 0"} rg /${b?"F2":"F1"} ${sz} Tf ${x} ${yy.toFixed(1)} Td (${esc2(t)}) Tj ET`);
+ const line=(x1,y1,x2,y2,w,col)=>ops.push(`${col||"0.55 0.55 0.55"} RG ${w} w ${x1} ${y1.toFixed(1)} m ${x2} ${y2.toFixed(1)} l S`);
+ const need=h=>{if(y-h<M+16)np()};
+ np();
+ text("THE CONSTITUTION",M,y-22,22,true,"0.016 0.169 0.345");y-=34;
+ line(M,y,W-M,y,2,"0.937 0.608 0.047");y-=20;
+ text("Name: "+toLatin(S.name||"______________________________"),M,y,11,true);text("Date: ____________________",W-M-150,y,11,true);y-=14;
+ let total=0,answered=0;
+ $$(".chapter").forEach(ch=>{const qs=$$(".qcard",ch);if(!qs.length)return;
+  need(70);y-=22;text(toLatin(ch.dataset.title.replace(/&amp;/g,"&")).toUpperCase(),M,y,14,true,"0.72 0.227 0.149");y-=6;line(M,y,W-M,y,1,"0.72 0.227 0.149");y-=8;
+  qs.forEach(q=>{const qt=$(".qt",q),val=$("textarea",q).value.trim();total++;if(val)answered++;
+   const head=q.dataset.label+(qt?": "+qt.textContent:"");
+   const hl=wrap(head,11,true,CW);need(hl.length*14+36);y-=4;
+   hl.forEach(l=>{y-=14;text(l,M,y,11,true)});y-=4;
+   const al=val?wrap(val,11,false,CW-8):["","",""];
+   al.forEach(l=>{need(18);y-=16;if(l)text(l,M+8,y,11,false,"0.1 0.15 0.3");line(M,y-3.5,W-M,y-3.5,.4,"0.7 0.7 0.7")});y-=8})});
+ 
+ if(Object.keys(S.sorts).some(k=>Object.keys(S.sorts[k]||{}).length)){need(60);y-=22;text("SORTING ACTIVITIES",M,y,14,true,"0.72 0.227 0.149");y-=6;line(M,y,W-M,y,1,"0.72 0.227 0.149");y-=8;
+  SORTDEFS.forEach(d=>{const st=S.sorts[d.id]||{};if(!Object.keys(st).length)return;need(34);y-=20;text(d.title,M,y,11.5,true);d.zones.forEach(z=>{need(26);y-=16;text(z.name,M+6,y,10.5,true);d.facts.forEach((f,i)=>{if(st[i]===z.k){wrap("- "+f[0],10,false,CW-24).forEach(l=>{need(14);y-=12.5;text(l,M+18,y,10,false)})}})})})}
+ const pw=pages.length;
+ pages.forEach((o,i)=>o.push(`BT 0.45 0.45 0.45 rg /F1 8 Tf ${M} 28 Td (${esc2("We the People"+(S.name?" - "+toLatin(S.name):"")+" - page "+(i+1)+" of "+pw)}) Tj ET`));
+ const objs=[];const add=c=>{objs.push(c);return objs.length};
+ add("<< /Type /Catalog /Pages 2 0 R >>");add("PLACEHOLDER");
+ add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+ add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+ const kids=[];
+ pages.forEach(o=>{const st=o.join("\n");const c=add(`<< /Length ${st.length} >>\nstream\n${st}\nendstream`);
+  kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${c} 0 R >>`))});
+ objs[1]=`<< /Type /Pages /Kids [${kids.map(k=>k+" 0 R").join(" ")}] /Count ${kids.length} >>`;
+ let pdf="%PDF-1.4\n",offs=[];objs.forEach((o,i)=>{offs.push(pdf.length);pdf+=`${i+1} 0 obj\n${o}\nendobj\n`});
+ const xr=pdf.length;pdf+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offs.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+ const u=new Uint8Array(pdf.length);for(let i=0;i<pdf.length;i++)u[i]=pdf.charCodeAt(i)&255;
+ return {blob:new Blob([u],{type:"application/pdf"}),answered,total}}
+function downloadPDF(){try{const r=buildPDF();const a=document.createElement("a");const nm=(S.name||"my-answers").replace(/[^\w\-]+/g,"-");
+  a.href=URL.createObjectURL(r.blob);a.download="We-the-People-"+nm+".pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast(`PDF ready: ${r.answered} of ${r.total} questions answered`)}catch(e){toast("Sorry, the PDF could not be made.");console.error(e)}}
+$("#printBtn").addEventListener("click",downloadPDF);$("#printBtn2").addEventListener("click",downloadPDF);
+window.__buildPDF=buildPDF;
+
+
+go();
+})();
+</script></body></html>

@@ -642,6 +642,10 @@ body.dragging{cursor:grabbing}body.dragging *{cursor:grabbing!important}
 /* sort feedback: green = correct, red = wrong */
 .fact.right{border-color:#2a8a4a;background:#2a8a4a2b;color:#14532d}.fact.right:before{content:"✓ ";font-weight:800;color:#1f7a3f}
 .fact.wrong{border-color:#c0392b;background:#c0392b24;color:#7f1d1d}.fact.wrong:before{content:"✕ ";font-weight:800;color:#b3261e}
+
+/* facts already used as evidence */
+.fact.used{filter:grayscale(1);opacity:.5;border-style:dashed;transition:filter .4s,opacity .4s}
+.fact.used.ghost{filter:none;opacity:1}
 </style></head><body>
 <header class="bar" id="bar">
   <a href="#hub" id="homeBtn">← Contents</a>
@@ -1090,7 +1094,7 @@ let pick=null;
 function renderSort(){const bank=$("#sBank");bank.innerHTML="";["us","both","fr"].forEach(z=>$("#z-"+z).innerHTML="");
  const order=FACTS.map((_,i)=>i);
  if(!renderSort.o){renderSort.o=order.slice();for(let i=order.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[renderSort.o[i],renderSort.o[j]]=[renderSort.o[j],renderSort.o[i]]}}
- renderSort.o.forEach(i=>{const b=document.createElement("button");b.className="fact"+(pick===i?" sel":"");b.textContent=FACTS[i][0];b.dataset.i=i;
+ renderSort.o.forEach(i=>{const b=document.createElement("button");b.className="fact"+(pick===i?" sel":"")+(["#ta-p2","#ta-p3"].some(q=>{const x=$(q);return x&&x.value.includes(FACTS[i][0])})?" used":"");b.textContent=FACTS[i][0];b.dataset.i=i;
   const tap=()=>{const z=S.sort[i];if(z){delete S.sort[i];save();pick=null}else pick=(pick===i?null:i);renderSort()};
   b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tap()}});
   b.addEventListener("click",e=>e.stopPropagation());
@@ -1115,6 +1119,7 @@ $("#sCheck").addEventListener("click",()=>{const n=Object.keys(S.sort).length;co
  const r=FACTS.filter((f,i)=>S.sort[i]===f[1]).length;$$("#sorter .zone .fact").forEach(f=>{f.classList.add(S.sort[+f.dataset.i]===FACTS[+f.dataset.i][1]?"right":"wrong")});m.textContent=r===FACTS.length?`${r} of ${FACTS.length} correct. Perfect sort!`:`${r} of ${FACTS.length} correct. Move the red ones to a new zone and check again.`;m.style.color=r===FACTS.length?"#2a8a4a":"var(--brick)"});
 $("#sReset").addEventListener("click",()=>{S.sort={};pick=null;save();renderSort();$("#sMsg").textContent=""});
 renderSort();
+["#ta-p2","#ta-p3"].forEach(q=>{const x=$(q);if(x)x.addEventListener("input",renderSort)});
 {const ta=$("#ta-p6"),wc=$("#wc");const u=()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+" word"+(n===1?"":"s")};ta.addEventListener("input",u);u()}
 $("#pdfEnd").addEventListener("click",()=>$("#printBtn").click());
 $$(".gl[data-t]:not([tabindex])").forEach(g=>g.setAttribute("tabindex","0"));
