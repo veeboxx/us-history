@@ -2,149 +2,183 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Campaign HQ: Run for President</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>:root{--bg:#0a0f1d;--bg2:#101830;--panel:#131d38;--panel2:#1a2646;--line:#2a3a66;--ink:#eef2ff;--mute:#9db0dc;--hot:#ffcf33;--live:#ff3b5c;--ok:#39d98a;--display:'Anton','Impact',sans-serif;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Barlow','Segoe UI',system-ui,sans-serif}
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#ffffff;--white:#ffffff;--panel:#e8eff7;--panel2:#d3e1f1;--soft:#f3f7fb;--line:#bccde2;--line2:var(--line2);--sel:var(--sel);--none:var(--none);--dots:#cfd9e6;--ink:#0b1020;--mute:#3b4b66;--blue:#0a5f9c;--red:#cf0a2a;--hot:#0a5f9c;--live:#cf0a2a;--ok:#12803f;--navy:#0b2a4a;--display:'Abril Fatface','Playfair Display',Georgia,serif;--label:'Archivo Black','Arial Black',Impact,sans-serif;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Barlow','Segoe UI',system-ui,sans-serif;--grad:linear-gradient(90deg,#0a5f9c,#52407f 50%,#cf0a2a)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;min-height:100vh;
-background-image:linear-gradient(rgba(70,100,190,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(70,100,190,.07) 1px,transparent 1px),radial-gradient(1200px 600px at 70% -10%,#1b2b5c 0,transparent 60%);background-size:44px 44px,44px 44px,auto;background-attachment:fixed}
-button{font:inherit;cursor:pointer}a{color:var(--hot)}
-h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.02em;text-transform:uppercase;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;min-height:100vh}
+button{font:inherit;cursor:pointer}a{color:var(--blue)}
+h1,h2,h3{font-weight:400;margin:0}
 .wrap{max-width:1500px;margin:0 auto;padding:0 18px}
-/* top bar */
-.top{position:sticky;top:0;z-index:50;background:#070b17f2;backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:14px;height:58px}
-.logo{font-family:var(--display);font-size:26px;letter-spacing:.04em;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{font-style:normal;background:var(--live);color:#fff;font-family:var(--cond);font-weight:800;font-size:14px;letter-spacing:.12em;padding:2px 8px;border-radius:3px;animation:blink 2.2s infinite}
+/* header band */
+.top{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#0a5f9c,#46407f 50%,#cf0a2a);color:#fff;box-shadow:0 2px 12px #0003}
+.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.logo{font-family:var(--display);font-size:30px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;line-height:1}
+.logo:before{content:"";width:34px;height:34px;border-radius:8px;background:var(--white);display:inline-block;-webkit-mask:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fff'/%3E%3Cpath d='M16 5l3 7 7.5.6-5.7 4.9 1.8 7.3L16 20.9l-6.6 3.9 1.8-7.3L5.5 12.600 13 12z' fill='%23b01030'/%3E%3C/svg%3E");background-size:cover}
+.logo i{font-style:normal;background:var(--white);color:var(--red);font-family:var(--label);font-size:11px;letter-spacing:.1em;padding:3px 8px;border-radius:3px;animation:blink 2.2s infinite}
 @keyframes blink{50%{opacity:.55}}
 .nav{display:flex;gap:4px;margin-left:auto}
-.nav a{font-family:var(--cond);font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-decoration:none;padding:6px 14px;border-radius:4px}
-.nav a.on,.nav a:hover{color:#fff;background:var(--panel2)}
-.demo{background:#3b2a00;color:#ffd978;font-family:var(--cond);font-weight:600;letter-spacing:.04em;text-align:center;padding:4px 10px;font-size:15px;border-bottom:1px solid #6b4d00}
-.ticker{background:var(--live);color:#fff;font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:17px;padding:5px 0;overflow:hidden;white-space:nowrap}
+.nav a{font-family:var(--label);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#ffffffcc;text-decoration:none;padding:8px 14px;border-radius:5px}
+.nav a.on,.nav a:hover{color:#fff;background:var(--white)fff2b}
+.stars{height:22px;background:var(--grad);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22'%3E%3Cpath d='M9 2l1.5 3.300 3.600.4-2.700 2.400.8 3.500L9 9.800 5.800 11.600l.8-3.500L3.900 5.700l3.600-.4z' fill='%23000'/%3E%3Cpath d='M27 9l1.5 3.300 3.600.4-2.700 2.400.8 3.500L27 16.800l-3.200 1.800.8-3.500-2.700-2.400 3.600-.4z' fill='%23000'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22'%3E%3Cpath d='M9 2l1.5 3.300 3.600.4-2.700 2.400.8 3.500L9 9.800 5.800 11.600l.8-3.500L3.900 5.700l3.600-.4z' fill='%23000'/%3E%3Cpath d='M27 9l1.5 3.300 3.600.4-2.700 2.400.8 3.500L27 16.800l-3.200 1.800.8-3.500-2.700-2.400 3.600-.4z' fill='%23000'/%3E%3C/svg%3E") repeat-x;margin:14px 0}
+.demo{background:var(--white)4d6;color:#7a5200;font-family:var(--cond);font-weight:600;letter-spacing:.03em;text-align:center;padding:4px 10px;font-size:15px;border-bottom:1px solid #e8cf86}
+.ticker{background:var(--red);color:#fff;font-family:var(--label);text-transform:uppercase;letter-spacing:.04em;font-size:14px;padding:7px 0;overflow:hidden;white-space:nowrap}
 .ticker .wrap{display:flex;gap:16px;align-items:center}
-.ticker b{background:#fff;color:var(--live);padding:0 8px;border-radius:2px}
+.ticker b{background:var(--white);color:var(--red);padding:1px 8px;border-radius:2px}
 .phases{display:flex;gap:0;margin:16px 0}
-.phases div{flex:1;font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:16px;padding:7px 8px;text-align:center;background:var(--panel);color:var(--mute);border:1px solid var(--line);margin-left:-1px}
-.phases div.on{background:var(--hot);color:#1a1400;border-color:var(--hot)}
-.phases div.past{color:#fff;background:#1d2d5a}
+.phases div{flex:1;font-family:var(--label);font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:9px 8px;text-align:center;background:var(--soft);color:var(--mute);border:1px solid var(--line);margin-left:-1px}
+.phases div.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.phases div.past{color:var(--navy);background:var(--panel2)}
 /* layout */
-.board{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;align-items:start;padding-bottom:50px}
-.card{background:linear-gradient(180deg,var(--panel),#101a33);border:1px solid var(--line);border-radius:10px;padding:16px}
-.card h2{font-size:24px;margin-bottom:10px;color:#fff}
-.card h3{font-size:18px;color:var(--hot);margin-bottom:6px}
-.lbl{font-family:var(--cond);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px;color:var(--mute)}
+.board{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:18px;align-items:start;padding-bottom:50px}
+.card{background:var(--panel);border:0;border-radius:4px;padding:18px}
+.card h2{font-family:var(--label);font-size:14px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:3px solid transparent;border-image:var(--grad) 1;color:var(--ink)}
+.card h3{font-family:var(--label);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.lbl{font-family:var(--label);letter-spacing:.06em;text-transform:uppercase;font-size:11px;color:var(--mute)}
 .muted{color:var(--mute)}
+.bigserif{font-family:var(--display);font-size:42px;line-height:1;color:var(--ink)}
+/* live results */
+.live{margin:6px 0 4px}
+.live .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:center}
+.hemi{width:100%;height:auto;display:block}
+.hemi text{font-family:var(--display)}
+.evlist{display:flex;flex-direction:column;gap:10px}
+.evrow{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:baseline}
+.evrow i{width:14px;height:14px;border-radius:50%;align-self:center}
+.evrow b{font-family:var(--display);font-size:30px;font-weight:400;line-height:1}
+.evrow span{font-weight:700;font-size:16px;line-height:1.15}
+.evrow small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.stack{display:flex;height:16px;background:var(--white);border:1px solid var(--line);margin-top:14px;position:relative}
+.stack i{display:block;height:100%}
+.stack u{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink);left:50.19%}
+.stackcap{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
 /* map */
-.mapbox{padding:14px 12px 10px}
+.mapbox{padding:16px 14px 12px}
 .map{display:grid;grid-template-columns:repeat(12,1fr);gap:5px}
-.t{aspect-ratio:1;border-radius:6px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #0000;cursor:pointer;padding:0;color:#fff;min-width:0;transition:transform .12s,border-color .12s,background .5s}
-.t:hover{transform:scale(1.07);z-index:3;border-color:#fff}
-.t.sel{border-color:var(--hot);box-shadow:0 0 0 2px var(--hot);z-index:4}
-.t b{font-family:var(--cond);font-size:clamp(11px,1.45vw,21px);font-weight:800;line-height:1;letter-spacing:.03em}
-.t small{font-family:var(--cond);font-size:clamp(9px,1vw,14px);font-weight:600;opacity:.9;line-height:1.1}
-.t.none{background:#17213f;color:#6f82b3}
-.t.toss{background-image:repeating-linear-gradient(135deg,#0000 0 6px,#ffffff22 6px 12px)}
-.t.pending{opacity:.28;filter:saturate(.3)}
+.t{aspect-ratio:1;border-radius:4px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #0000;cursor:pointer;padding:0;color:#fff;min-width:0;transition:transform .12s,border-color .12s,background .5s}
+.t:hover{transform:scale(1.07);z-index:3;border-color:var(--ink)}
+.t.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--blue);z-index:4}
+.t b{font-family:var(--label);font-size:clamp(10px,1.2vw,17px);font-weight:400;line-height:1}
+.t small{font-family:var(--cond);font-size:clamp(9px,1vw,14px);font-weight:700;opacity:.9;line-height:1.1}
+.t.none{background:var(--none);color:#7d90ab}
+.t.toss{background-image:repeating-linear-gradient(135deg,#0000 0 6px,#00000022 6px 12px)}
+.t.pending{opacity:.32;filter:saturate(.4)}
 .t.fresh{animation:pop .8s}
-@keyframes pop{0%{transform:scale(1.5);z-index:9;box-shadow:0 0 0 8px #fff8}100%{transform:scale(1)}}
-.t.upset:after{content:"!";position:absolute;top:1px;right:4px;font-family:var(--display);font-size:14px;color:#fff;text-shadow:0 0 4px #000}
-.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-family:var(--cond);font-size:15px;color:var(--mute);letter-spacing:.04em}
+@keyframes pop{0%{transform:scale(1.5);z-index:9;box-shadow:0 0 0 8px #0b102055}100%{transform:scale(1)}}
+.t.upset:after{content:"!";position:absolute;top:1px;right:4px;font-family:var(--label);font-size:12px;color:inherit}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mute)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
 /* standings */
-.bars{display:flex;flex-direction:column;gap:9px}
-.pr{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center}
-.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;border:2px solid #fff3}
-.pn{font-family:var(--cond);font-weight:700;font-size:19px;letter-spacing:.03em;line-height:1.1}
-.pn small{display:block;font-weight:500;font-size:14px;color:var(--mute);letter-spacing:0}
-.bar{height:11px;background:#0b1226;border-radius:6px;overflow:hidden;position:relative;margin-top:3px}
-.bar i{display:block;height:100%;border-radius:6px;transition:width .6s}
-.bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff;opacity:.8;left:50.19%}
-.pv{font-family:var(--display);font-size:24px;text-align:right;line-height:1}
-.pv small{font-family:var(--cond);font-size:13px;color:var(--mute);display:block;letter-spacing:.06em}
-.tabs{display:flex;gap:4px;margin-bottom:12px}
-.tabs button{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--mute);font-family:var(--cond);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:16px;padding:8px 4px;border-radius:6px}
-.tabs button.on{background:var(--hot);color:#1a1400;border-color:var(--hot)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.pr{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;border:2px solid var(--white)}
+.pn{font-weight:700;font-size:18px;line-height:1.1}
+.pn small{display:block;font-weight:500;font-size:14px;color:var(--mute)}
+.bar{height:10px;background:var(--white);border-radius:2px;overflow:hidden;position:relative;margin-top:4px;border:1px solid #c9d7e8}
+.bar i{display:block;height:100%;transition:width .6s}
+.bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.7;left:50.19%}
+.pv{font-family:var(--display);font-size:28px;text-align:right;line-height:1}
+.pv small{font-family:var(--body);font-size:12px;color:var(--mute);display:block;font-weight:600}
+.tabs{display:flex;gap:0;margin-bottom:14px;border-bottom:2px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;color:var(--mute);font-family:var(--label);letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:10px 4px;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--ink);border-image:var(--grad) 1;border-bottom:4px solid}
 .iw{display:grid;grid-template-columns:28px 1fr 74px;gap:8px;align-items:center;margin:5px 0;font-size:15px}
 .iw .bar{margin:0;height:9px}
 .mt{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:15px}
-.chip{display:inline-block;font-family:var(--cond);font-weight:700;letter-spacing:.06em;font-size:14px;background:var(--panel2);border:1px solid var(--line);padding:1px 8px;border-radius:99px;margin:2px 3px 2px 0}
-.note{font-size:14px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px;margin-top:10px}
+.chip{display:inline-block;font-weight:700;font-size:13px;background:var(--white);border:1px solid var(--line);padding:1px 9px;border-radius:99px;margin:2px 3px 2px 0}
+.note{font-size:14px;color:var(--mute);border-left:4px solid var(--blue);padding-left:10px;margin-top:10px}
+.kr{margin:12px 0}
+.kr .st{font-family:var(--display);font-size:26px;line-height:1;margin-bottom:2px}
+.kr .row2{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:5px 0;font-size:15px}
+.kr .row2 i{width:12px;height:12px;border-radius:50%}
 /* forms */
-.btn{font-family:var(--cond);font-weight:800;font-size:18px;letter-spacing:.1em;text-transform:uppercase;border:0;border-radius:6px;padding:9px 18px;background:var(--hot);color:#1a1400}
-.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.4;cursor:not-allowed}
-.btn.ghost{background:var(--panel2);color:#fff;border:1px solid var(--line)}
-.btn.live{background:var(--live);color:#fff}.btn.ok{background:var(--ok);color:#00200f}
-.btn.sm{font-size:15px;padding:5px 11px}
-input[type=text],input[type=password],input[type=number],textarea,select{width:100%;background:#0a1226;border:2px solid var(--line);border-radius:6px;color:#fff;font:inherit;padding:9px 11px}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--hot)}
+.btn{font-family:var(--label);font-size:13px;letter-spacing:.07em;text-transform:uppercase;border:0;border-radius:4px;padding:11px 20px;background:var(--navy);color:#fff}
+.btn:hover{filter:brightness(1.25)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:var(--white);color:var(--navy);border:2px solid var(--navy)}
+.btn.live{background:var(--red);color:#fff}.btn.ok{background:var(--ok);color:#fff}
+.btn.sm{font-size:11px;padding:7px 12px}
+input[type=text],input[type=password],input[type=number],textarea,select{width:100%;background:var(--white);border:2px solid var(--line);border-radius:4px;color:var(--ink);font:inherit;padding:9px 11px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue)}
 textarea{min-height:90px;resize:vertical}
 label.f{display:block;margin:12px 0 4px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.home{max-width:760px;margin:6vh auto;text-align:center;padding:0 16px}
-.home h1{font-size:clamp(44px,8vw,92px);line-height:.95;margin-bottom:10px}
-.home h1 span{color:var(--hot)}
+.home{max-width:780px;margin:5vh auto;text-align:center;padding:0 16px}
+.home h1{font-family:var(--display);font-size:clamp(46px,8.5vw,96px);line-height:.95;margin-bottom:12px}
+.home h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .home p{color:var(--mute);font-size:19px}
-.codeIn{font-family:var(--display);font-size:34px;letter-spacing:.12em;text-align:center;text-transform:uppercase;padding:14px}
-.err{color:#ff8a9d;font-weight:600;min-height:24px;margin-top:8px}
+.codeIn{font-family:var(--label);font-size:30px;letter-spacing:.1em;text-align:center;text-transform:uppercase;padding:14px}
+.err{color:var(--red);font-weight:700;min-height:24px;margin-top:8px}
 /* HQ */
-.hq{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;padding:18px 0 60px;align-items:start}
+.hq{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;padding:18px 0 60px;align-items:start}
 .hqhead{display:flex;align-items:center;gap:14px;margin:18px 0 0}
-.hqhead .dot{width:54px;height:54px;font-size:28px}
-.hqhead h1{font-size:34px}
-.saved{font-family:var(--cond);color:var(--ok);font-weight:700;letter-spacing:.06em;margin-left:auto}
-.colors{display:flex;gap:7px;flex-wrap:wrap}.colors button{width:34px;height:34px;border-radius:50%;border:3px solid #0000}.colors button.on{border-color:#fff}
-.emojis{display:flex;gap:6px;flex-wrap:wrap}.emojis button{width:42px;height:42px;font-size:22px;background:var(--panel2);border:2px solid var(--line);border-radius:8px}.emojis button.on{border-color:var(--hot);background:#3a3410}
-.issue{border:1px solid var(--line);border-radius:10px;background:#0f1830;margin-bottom:14px;overflow:hidden}
+.hqhead .dot{width:56px;height:56px;font-size:28px}
+.hqhead h1{font-family:var(--display);font-size:40px;line-height:1}
+.saved{font-weight:700;color:var(--ok);margin-left:auto}
+.colors{display:flex;gap:7px;flex-wrap:wrap}.colors button{width:34px;height:34px;border-radius:50%;border:3px solid var(--white);box-shadow:0 0 0 1px var(--line)}.colors button.on{box-shadow:0 0 0 3px var(--ink)}
+.emojis{display:flex;gap:6px;flex-wrap:wrap}.emojis button{width:42px;height:42px;font-size:22px;background:var(--white);border:2px solid var(--line);border-radius:6px}.emojis button.on{border-color:var(--blue);background:var(--sel)}
+.issue{border:1px solid var(--line);border-radius:4px;background:var(--white);margin-bottom:14px;overflow:hidden}
 .issue>header{display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--panel2)}
-.issue>header h3{font-size:22px;color:#fff;margin:0}
-.issue>header .q{color:var(--mute);font-size:15px}
-.fbtn{margin-left:auto;font-family:var(--cond);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:14px;padding:5px 11px;border-radius:99px;border:2px solid var(--line);background:#0000;color:var(--mute)}
-.fbtn.on{background:var(--hot);color:#1a1400;border-color:var(--hot)}
-.opt{display:flex;gap:11px;align-items:flex-start;padding:9px 14px;cursor:pointer;border-top:1px solid #1d2b52}
-.opt:hover{background:#16224a}.opt.on{background:#233466}
-.opt input{margin-top:5px;accent-color:var(--hot);width:18px;height:18px;flex:none}
-.opt .n{font-family:var(--display);font-size:20px;color:var(--hot);width:18px;flex:none}
-.fact{padding:9px 14px;background:#0a1226;border-top:1px dashed var(--line);font-size:14.5px;color:var(--mute)}
-.fact b{color:#fff}
-.locked{opacity:.6;pointer-events:none}
+.issue>header h3{font-family:var(--display);font-size:24px;color:var(--ink);margin:0;letter-spacing:0;text-transform:none}
+.issue>header .q{color:var(--mute);font-size:16px}
+.fbtn{margin-left:auto;font-family:var(--label);letter-spacing:.05em;text-transform:uppercase;font-size:11px;padding:7px 12px;border-radius:99px;border:2px solid var(--navy);background:var(--white);color:var(--navy)}
+.fbtn.on{background:var(--navy);color:#fff}
+.opt{display:flex;gap:11px;align-items:flex-start;padding:9px 14px;cursor:pointer;border-top:1px solid var(--line2)}
+.opt:hover{background:#f1f6fb}.opt.on{background:var(--sel)}
+.opt input{margin-top:5px;accent-color:var(--blue);width:18px;height:18px;flex:none}
+.opt .n{font-family:var(--display);font-size:20px;color:var(--navy);width:18px;flex:none}
+.fact{padding:9px 14px;background:var(--soft);border-top:1px dashed var(--line);font-size:15px;color:var(--ink)}
+.fact b{color:var(--ink)}
+.locked{pointer-events:none}.locked .opt:not(.on){opacity:.75}
 .pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.pc{background:#0f1830;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.pc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#0a1226}
+.pc{background:var(--white);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.pc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--soft)}
 .pc .b{padding:9px 11px;font-size:15px}
 .pc .b p{margin:4px 0 0}
-.score{font-family:var(--display);color:var(--hot);font-size:20px}
-.tt{display:flex;gap:8px}.tt button{flex:1;background:var(--panel2);border:2px solid var(--line);color:#fff;border-radius:8px;padding:8px 4px;font-family:var(--cond);font-weight:700;font-size:16px;letter-spacing:.04em}
-.tt button.on{border-color:var(--hot);background:#3a3410}.tt button small{display:block;font-weight:500;color:var(--mute)}
-table.tb{width:100%;border-collapse:collapse;font-size:15px}
-table.tb th{font-family:var(--cond);letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:var(--mute);text-align:left;padding:6px 8px;border-bottom:2px solid var(--line)}
-table.tb td{padding:7px 8px;border-bottom:1px solid #1d2b52;vertical-align:middle}
-.code{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:17px;letter-spacing:.06em;color:var(--hot)}
+.score{font-family:var(--display);color:var(--blue);font-size:22px}
+.tt{display:flex;gap:8px}.tt button{flex:1;background:var(--white);border:2px solid var(--line);color:var(--ink);border-radius:6px;padding:8px 4px;font-weight:700;font-size:16px}
+.tt button.on{border-color:var(--navy);background:var(--sel)}.tt button small{display:block;font-weight:500;color:var(--mute)}
+table.tb{width:100%;border-collapse:collapse;font-size:15px;background:var(--white)}
+table.tb th{font-family:var(--label);letter-spacing:.06em;text-transform:uppercase;font-size:10px;color:var(--mute);text-align:left;padding:8px;border-bottom:2px solid var(--line)}
+table.tb td{padding:7px 8px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.code{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:17px;letter-spacing:.06em;color:var(--navy)}
 .sec{margin-bottom:18px}
 .evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.ev{background:var(--panel2);border:2px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;color:#fff}
-.ev.on{border-color:var(--hot);background:#3a3410}.ev small{display:block;color:var(--mute);font-size:14px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;padding:9px 18px;border-radius:99px;font-weight:700;z-index:99;box-shadow:0 8px 30px #0008}
+.ev{background:var(--white);border:2px solid var(--line);border-radius:4px;padding:10px 12px;text-align:left;color:var(--ink)}
+.ev.on{border-color:var(--navy);background:var(--sel)}.ev small{display:block;color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 20px;border-radius:99px;font-weight:700;z-index:99;box-shadow:0 8px 30px #0006}
 .slips{display:none}
 .night{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.evtot{display:grid;gap:8px}
-.big270{position:relative}
-.sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-@media(max-width:1100px){.board,.hq{grid-template-columns:1fr}.nav a{padding:6px 8px;font-size:16px}}
-@media(max-width:640px){body{font-size:16px}.map{gap:3px}.t small{display:none}.logo{font-size:20px}.phases div{font-size:13px;padding:6px 2px}.nav a{font-size:14px;padding:5px 6px}.top .wrap{height:auto;padding:8px 14px;flex-wrap:wrap}.nav{margin-left:0;flex-wrap:wrap}}
-@media print{body{background:#fff;color:#000}.top,.demo,.ticker,.board,.home,#app{display:none!important}.slips{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}.slip{border:2px dashed #000;padding:14px;color:#000;page-break-inside:avoid}.slip h3{color:#000;font-size:20px}.slip .code{color:#000;font-size:30px;display:block;margin:6px 0}}
-
+/* real map */
 .usmap{width:100%;height:auto;display:block;margin:4px 0}
-.sp{fill:#17213f;stroke:#0a0f1d;stroke-width:1.1;stroke-linejoin:round;cursor:pointer;transition:fill .5s}
-.sp:hover,.sp.hot{stroke:#fff;stroke-width:2.8;filter:drop-shadow(0 0 5px #000c)}
-.sp.sel{stroke:var(--hot);stroke-width:3.2}
-.sp.pending{opacity:.3}
+.sp{fill:var(--none);stroke:var(--white);stroke-width:1.5;stroke-linejoin:round;cursor:pointer;transition:fill .5s}
+.sp:hover,.sp.hot{stroke:var(--ink);stroke-width:2.8;filter:drop-shadow(0 2px 4px #0006)}
+.sp.sel{stroke:var(--blue);stroke-width:3.4}
+.sp.pending{opacity:.32}
 .sp.fresh{animation:flashp 1s}
-@keyframes flashp{0%{stroke:#fff;stroke-width:9}100%{stroke-width:1.1}}
-.sl{font-family:var(--cond);font-weight:800;text-anchor:middle;pointer-events:none;letter-spacing:.02em}
+@keyframes flashp{0%{stroke:var(--ink);stroke-width:9}100%{stroke-width:1.5}}
+.sl{font-family:var(--label);font-weight:400;text-anchor:middle;pointer-events:none}
 .smallrow{display:flex;gap:6px;flex-wrap:wrap}
 .smallrow .t{aspect-ratio:auto;width:56px;height:52px;flex:none}
-.vtoggle{display:flex;gap:0}.vtoggle button{background:var(--panel2);color:var(--mute);border:1px solid var(--line);font-family:var(--cond);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;padding:4px 12px}
-.vtoggle button:first-child{border-radius:6px 0 0 6px}.vtoggle button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}.vtoggle button.on{background:var(--hot);color:#1a1400;border-color:var(--hot)}
+.vtoggle{display:flex;gap:0}.vtoggle button{background:var(--white);color:var(--navy);border:2px solid var(--navy);font-family:var(--label);letter-spacing:.06em;text-transform:uppercase;font-size:11px;padding:6px 12px}
+.vtoggle button:first-child{border-radius:4px 0 0 4px}.vtoggle button:last-child{border-radius:0 4px 4px 0;margin-left:-2px}.vtoggle button.on{background:var(--navy);color:#fff}
+@media(max-width:1100px){.board,.hq{grid-template-columns:1fr}.nav a{padding:7px 8px;font-size:12px}.live .grid{grid-template-columns:1fr}}
+@media(max-width:640px){body{font-size:16px}.map{gap:3px}.t small{display:none}.logo{font-size:22px}.logo:before{width:26px;height:26px}.phases div{font-size:10px;padding:7px 2px}.nav a{font-size:11px;padding:6px 6px}.top .wrap{height:auto;padding:10px 14px;flex-wrap:wrap}.nav{margin-left:0;flex-wrap:wrap}.evrow b{font-size:24px}}
+@media print{body{background:var(--white);color:#000}.top,.demo,.ticker,.board,.home,.stars,#app{display:none!important}.slips{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}.slip{border:2px dashed #000;padding:14px;color:#000;page-break-inside:avoid}.slip h3{color:#000;font-size:20px}.slip .code{color:#000;font-size:30px;display:block;margin:6px 0}}
+
+html[data-theme=dark]{--bg:#0a1020;--white:#101a33;--panel:#131e3a;--panel2:#1b2a50;--soft:#0f182f;--line:#2b3c68;--line2:#1d2b50;--sel:#1c3566;--none:#1b2745;--dots:#2a3858;--ink:#eef3ff;--mute:#a9b8d8;--blue:#6db2ff;--red:#ff5470;--hot:#6db2ff;--live:#ff5470;--ok:#4fd98a;--navy:#2c4a86}
+html[data-theme=dark] .top{background:linear-gradient(90deg,#0b3a66,#2c2a63 50%,#7d0f27)}
+html[data-theme=dark] .demo{background:#3a2d0a;color:#ffd978;border-color:#5b4710}
+html[data-theme=dark] .t.none{color:#6d7fa6}
+html[data-theme=dark] .btn{background:#2c4a86}.html[data-theme=dark] .btn.ghost{color:var(--ink)}
+html[data-theme=dark] .btn.ghost,html[data-theme=dark] .vtoggle button,html[data-theme=dark] .fbtn{color:var(--ink);border-color:var(--blue);background:transparent}
+html[data-theme=dark] .vtoggle button.on,html[data-theme=dark] .fbtn.on{background:var(--blue);color:#0a1020}
+html[data-theme=dark] .phases div.on{background:#2c4a86}
+html[data-theme=dark] .code{color:var(--ink)}
+html[data-theme=dark] .home h1 span{background:linear-gradient(90deg,#6db2ff,#ff5470);-webkit-background-clip:text;background-clip:text}
+html[data-theme=dark] .sp.sel,html[data-theme=dark] .t.sel{border-color:var(--ink)}
+html[data-theme=dark] .dot{border-color:var(--ink)}
+.themebtn{background:#ffffff26;color:#fff;border:0;border-radius:5px;font-size:17px;width:38px;height:34px;margin-left:6px}
+.themebtn:hover{background:#ffffff4d}
+@media print{html[data-theme=dark]{--bg:#fff;--ink:#000}}
 </style></head><body><div id="app"></div><div id="slips" class="slips"></div>
 <script>const ISSUES=[
 {id:"imm",icon:"🛂",name:"Immigration & the border",q:"What should the country do about immigration?",
@@ -190,7 +224,10 @@ const ISS_BY={};ISSUES.forEach(i=>ISS_BY[i.id]=i);
 const hex2=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mixHex=(a,b,pa)=>{const A=hex2(a),B=hex2(b);return "#"+A.map((v,i)=>Math.round(v*pa+B[i]*(1-pa)).toString(16).padStart(2,"0")).join("")};
 const lumOf=h=>{const [r,g,b]=hex2(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
-const inkOn=h=>lumOf(h)>.34?"#0d1226":"#ffffff";
+const inkOn=h=>lumOf(h)>.4?"#0b1020":"#ffffff";
+const isDark=()=>document.documentElement.dataset.theme==="dark";
+const BASE_TILE_L="#dbe5f1",BASE_TILE_D="#1b2745";
+const baseTile=()=>isDark()?BASE_TILE_D:BASE_TILE_L;
 let toastT;function toast(m){let t=$(".toast");if(!t){t=document.createElement("div");t.className="toast";document.body.appendChild(t)}t.textContent=m;t.style.display="block";clearTimeout(toastT);toastT=setTimeout(()=>t.style.display="none",2600)}
 const COLORS=["#ff6b35","#2ec4b6","#ffbf00","#7b5cff","#ff4d8d","#3a86ff","#7ddf64","#e4572e","#00b4d8","#c77dff"];
 const EMOJIS=["🦅","🌲","⚓","🌾","🤝","🔥","⭐","🛠️","🌊","🏔️","🚀","🦫"];
@@ -350,6 +387,7 @@ const SMALL=["VT","NH","MA","RI","CT","NJ","DE","MD","DC"];
 let GEO=null;
 GEO={"box":[0,0,975.0,630.5],"shapes":{"AL":{"d":"M695.0,377.6L688.6,377.1L657.6,379.7L651.9,381.3L649.7,384.0L649.1,388.4L649.2,402.2L651.4,413.5L650.9,415.8L648.3,419.9L647.7,422.8L647.7,457.5L651.1,483.6L652.2,486.9L653.9,488.3L655.7,488.5L660.4,487.4L666.0,490.8L669.1,490.9L670.8,489.6L671.6,487.3L671.6,483.7L670.0,477.7L670.2,476.4L671.5,475.3L678.6,473.5L710.5,470.4L714.2,468.9L716.1,466.2L716.7,460.3L715.6,449.4L716.4,440.8L715.9,436.5L709.6,419.8L698.9,382.3L697.3,379.1Z","label":{"cx":681.0,"cy":439.8,"w":69.6,"h":115.3,"r":33.7}},"AK":{"d":"M220.2,570.4L219.2,571.4L219.2,573.3L217.8,574.7L217.8,576.1L222.1,576.6L223.5,575.2L223.5,571.8L222.1,570.4ZM196.3,555.2L194.9,556.6L194.9,560.4L196.3,561.8L198.7,561.8L201.1,559.5L201.1,556.6L199.2,555.2ZM173.5,554.2L171.6,555.6L171.1,559.0L172.5,560.4L175.4,560.4L176.3,559.9L177.3,556.1L176.3,554.7ZM136.1,468.9L131.5,468.2L119.6,469.2L91.0,466.0L84.8,466.4L78.6,468.7L73.5,471.9L70.3,474.9L65.1,481.6L59.1,485.9L57.5,487.9L57.2,489.5L57.7,491.7L63.8,500.3L64.9,504.1L63.4,505.7L50.8,511.7L49.6,513.5L49.9,516.3L53.1,523.0L55.6,525.6L59.1,526.4L66.7,525.7L70.1,526.0L72.2,527.4L72.9,530.4L72.0,532.7L70.2,534.6L59.9,538.9L57.4,540.9L52.6,548.0L51.7,550.9L51.7,553.2L57.0,566.8L59.8,569.3L66.8,571.9L70.5,578.1L73.5,579.3L85.6,580.8L87.5,581.6L88.7,582.9L88.9,586.7L86.3,592.3L83.9,595.6L79.1,599.7L77.6,601.7L77.6,604.2L79.5,605.9L82.3,606.1L84.4,605.3L88.4,600.2L103.2,588.4L106.0,588.2L108.7,591.2L110.3,592.0L112.0,591.9L113.3,591.0L113.8,589.9L113.3,588.4L109.5,585.4L108.4,583.8L107.6,578.0L108.7,573.4L114.2,564.4L115.6,564.5L119.9,568.3L123.7,568.6L126.7,567.3L130.1,564.4L131.6,562.1L133.6,556.6L136.3,554.4L138.9,554.3L144.6,558.1L150.6,559.3L159.9,557.9L162.0,556.7L163.1,555.2L163.5,552.2L162.7,548.0L143.1,479.9L140.0,472.1L138.2,470.0Z","label":{"cx":112.0,"cy":518.5,"w":115.8,"h":141.5,"r":40.7}},"AZ":{"d":"M165.8,309.3L164.2,310.5L163.0,312.4L160.8,322.1L159.2,325.3L156.7,326.5L149.4,326.3L147.7,327.4L146.4,329.5L145.6,344.5L143.8,355.0L146.7,366.4L146.8,369.6L146.0,371.6L141.8,377.1L135.9,389.6L135.1,393.2L135.3,400.5L134.4,402.4L130.9,406.9L130.6,408.9L131.1,410.5L134.1,413.8L143.4,419.8L195.4,449.5L201.1,451.1L224.5,454.6L232.0,455.4L236.3,454.6L237.9,453.1L239.0,450.2L242.2,429.8L254.7,338.8L255.6,329.3L255.0,325.3L253.1,323.1L249.2,321.7L223.0,317.9L172.5,309.0L168.3,308.7Z","label":{"cx":195.9,"cy":389.8,"w":126.8,"h":147.7,"r":51.9}},"AR":{"d":"M607.6,349.2L605.9,348.4L603.3,348.1L596.1,349.7L578.5,349.3L565.7,350.7L539.0,350.8L535.9,351.3L531.0,353.2L526.9,353.2L525.5,353.9L524.8,355.4L524.7,357.9L527.9,381.7L528.2,415.9L529.6,419.3L535.3,424.0L537.8,430.9L539.4,431.5L544.6,431.0L553.8,433.1L579.5,433.2L588.9,432.4L591.4,431.6L592.9,430.4L593.9,427.3L593.0,418.4L594.0,413.2L598.1,404.6L602.4,397.7L606.7,387.5L611.0,380.5L615.0,366.5L614.7,361.8L609.7,357.5L608.9,351.5Z","label":{"cx":564.7,"cy":387.4,"w":92.0,"h":85.8,"r":36.9}},"CA":{"d":"M16.7,151.8L14.4,154.3L12.7,162.0L9.7,169.6L2.5,180.6L0.8,184.9L1.0,189.7L4.6,198.7L5.3,202.5L2.8,214.4L2.5,220.6L3.6,225.9L8.8,236.8L11.2,247.1L13.3,249.6L17.8,252.4L19.1,254.3L18.6,257.2L14.4,262.4L14.2,267.8L15.5,271.9L20.1,278.6L20.0,280.7L17.9,287.4L18.5,292.6L24.4,308.3L30.7,322.1L31.1,326.0L30.4,334.5L31.1,337.5L34.1,340.5L47.6,346.5L56.2,355.6L63.2,359.4L65.3,361.2L68.7,366.7L75.5,373.2L80.8,380.8L82.9,386.0L83.9,395.8L84.7,397.8L86.3,399.3L90.1,400.6L132.4,405.5L135.0,404.8L136.9,403.1L137.6,401.2L136.1,394.9L136.7,391.8L143.2,379.0L148.2,372.9L149.2,370.6L148.7,366.0L143.2,349.8L139.2,342.6L71.6,240.7L70.4,237.3L70.2,234.5L70.9,230.2L84.5,177.3L84.9,173.5L84.3,170.6L82.8,168.7L79.5,167.1L34.3,154.1L23.4,151.4L19.6,151.2Z","label":{"cx":69.6,"cy":311.7,"w":150.6,"h":255.4,"r":40.4}},"CO":{"d":"M269.5,231.6L268.3,233.7L267.2,237.8L260.9,282.1L256.5,318.3L256.7,320.9L257.8,322.9L260.8,324.3L268.3,325.6L283.1,327.2L297.4,329.5L315.5,330.9L335.5,333.4L379.8,336.5L382.8,336.2L384.9,335.0L386.2,332.9L386.8,329.3L387.1,318.3L388.3,308.8L388.5,296.9L389.7,287.4L390.9,256.9L391.9,248.8L391.6,244.7L390.0,242.3L386.0,240.8L361.7,239.5L340.2,237.1L322.6,235.7L276.4,230.1L272.3,230.1Z","label":{"cx":310.7,"cy":282.6,"w":136.8,"h":107.7,"r":48.6}},"CT":{"d":"M914.5,170.4L911.9,168.9L907.8,168.7L893.1,172.1L888.6,174.2L886.9,177.0L886.5,181.6L887.5,188.5L889.4,192.3L892.3,194.4L895.1,194.5L903.5,190.3L912.0,187.1L915.3,185.1L917.0,182.7L917.6,178.7L916.6,174.0Z","label":{"cx":896.8,"cy":181.6,"w":31.9,"h":28.1,"r":10.4}},"DE":{"d":"M862.1,244.5L860.8,246.7L860.9,249.7L865.3,263.0L866.7,264.5L868.9,265.4L872.0,265.3L874.9,264.2L876.3,262.8L876.8,260.9L875.2,256.5L867.2,245.6L864.5,244.1Z","label":{"cx":870.2,"cy":259.7,"w":18.1,"h":23.4,"r":6.4}},"FL":{"d":"M668.2,474.9L667.5,477.1L668.1,479.7L671.9,486.6L673.9,488.5L678.1,489.1L690.0,487.2L696.7,488.0L703.4,490.4L715.5,497.7L718.7,498.9L722.4,499.0L726.7,497.7L730.9,495.1L736.8,490.3L738.8,489.4L742.9,489.7L747.6,492.2L758.1,501.9L767.9,508.8L774.9,518.0L775.1,519.8L772.8,524.5L772.7,528.4L773.8,531.5L778.0,536.1L778.0,544.2L779.1,548.5L783.1,554.2L790.3,559.2L800.2,575.2L802.3,577.0L809.7,581.0L816.5,590.0L819.0,591.9L822.1,592.4L826.8,591.8L829.9,590.6L832.3,588.5L833.5,585.6L836.1,572.3L835.9,568.7L834.6,564.0L835.3,555.2L834.2,549.0L819.9,522.8L815.9,510.9L807.2,499.4L801.6,490.8L798.1,484.2L792.7,470.5L789.9,466.9L786.2,465.8L781.5,466.3L779.7,468.1L778.5,472.1L777.2,472.8L771.5,471.9L764.4,471.8L729.6,474.1L725.0,473.3L717.6,469.9L711.0,469.4L672.5,472.9L670.0,473.5Z","label":{"cx":802.0,"cy":537.5,"w":170.1,"h":127.7,"r":22.8}},"GA":{"d":"M699.3,377.1L697.9,380.4L698.5,386.5L708.8,423.6L714.6,437.5L715.0,440.3L714.1,447.9L714.3,451.8L717.2,466.5L718.8,470.3L720.9,473.1L723.6,474.8L727.2,475.4L762.4,473.0L768.5,471.0L776.0,471.1L781.9,467.7L787.0,466.5L789.0,465.4L790.5,462.1L792.5,453.2L793.4,445.6L795.8,438.8L796.0,435.7L795.1,433.1L790.5,425.3L780.6,411.4L758.9,391.8L751.7,383.8L744.3,378.7L740.6,373.9L738.7,372.5L735.3,371.8L730.5,372.0L703.4,375.5Z","label":{"cx":751.5,"cy":435.6,"w":99.6,"h":104.4,"r":37.0}},"HI":{"d":"M367.6,602.2L364.7,603.1L362.5,605.4L360.5,609.5L359.8,613.3L360.5,617.1L363.7,623.4L364.6,627.7L366.0,629.2L367.9,629.6L370.8,628.6L381.3,621.7L383.4,619.2L384.0,616.6L382.5,611.6L378.4,606.1L373.1,603.3ZM350.2,586.6L348.9,589.1L349.7,592.3L352.3,593.3L355.2,592.1L356.3,589.8L355.4,587.4L353.1,586.0ZM310.5,572.1L309.3,574.4L310.0,577.3L312.7,578.8L315.5,578.1L316.6,575.9L315.6,572.9L313.0,571.4ZM277.0,560.4L275.5,562.5L275.9,565.4L278.4,567.1L281.3,566.6L282.8,564.1L282.1,561.2L279.9,559.8Z","label":{"cx":370.7,"cy":613.8,"w":25.7,"h":29.5,"r":10.9}},"ID":{"d":"M173.8,21.9L171.5,23.5L169.8,27.2L159.5,72.9L158.8,79.1L158.7,88.6L160.6,98.2L160.5,100.5L157.9,105.8L152.9,113.3L147.3,120.2L145.7,123.4L145.4,126.7L146.5,134.4L143.6,144.4L136.3,177.2L136.7,179.7L138.3,181.9L141.1,183.2L163.5,188.3L220.6,198.9L232.5,200.6L236.0,200.3L237.9,198.9L239.0,196.6L241.8,182.5L246.9,147.7L246.5,142.1L244.6,139.2L241.9,137.9L222.6,138.1L217.4,136.8L215.7,135.0L209.5,122.5L206.2,109.8L204.5,108.3L199.0,107.6L197.0,106.1L196.5,104.2L196.8,101.9L201.2,90.6L201.7,86.4L200.4,83.3L195.5,76.7L186.7,60.5L184.0,45.7L186.0,31.0L185.8,26.9L184.7,24.6L182.3,23.0L177.3,21.8Z","label":{"cx":180.6,"cy":153.4,"w":112.0,"h":180.6,"r":38.1}},"IL":{"d":"M600.6,206.2L597.0,207.9L595.3,210.8L595.4,213.4L597.4,220.2L596.0,225.3L593.0,229.0L586.8,232.8L585.1,234.9L584.9,244.9L579.9,255.9L578.6,260.2L578.3,264.0L579.0,268.3L580.7,272.5L583.6,276.6L595.1,288.9L601.8,293.6L602.7,296.5L601.6,305.0L602.5,309.5L605.4,313.1L612.6,318.3L615.2,320.9L617.4,324.5L620.6,332.3L622.3,333.5L624.4,333.8L634.1,331.8L637.4,329.7L642.8,321.1L646.4,307.4L650.5,298.3L651.7,293.1L649.4,250.7L645.9,220.2L643.7,214.5L640.7,209.8L637.9,207.5L633.1,205.2L624.7,204.5L614.3,205.7Z","label":{"cx":616.2,"cy":260.2,"w":74.3,"h":130.6,"r":33.8}},"IN":{"d":"M691.5,216.6L687.1,216.1L676.7,217.0L657.6,219.9L652.1,222.6L648.3,228.5L647.0,232.6L646.8,237.8L647.9,251.5L649.4,257.5L649.2,264.5L650.0,272.6L649.3,281.2L650.7,290.2L650.0,294.0L646.1,303.1L645.5,306.8L646.2,309.6L648.1,311.4L652.9,312.1L661.4,311.8L681.0,306.2L683.7,303.7L693.0,290.8L698.1,286.8L699.6,284.7L700.4,281.6L700.4,275.9L697.9,249.7L694.2,220.8L693.2,218.1Z","label":{"cx":674.3,"cy":263.5,"w":55.8,"h":96.7,"r":25.2}},"IA":{"d":"M599.3,216.4L597.3,213.0L593.3,208.2L584.4,199.8L582.7,196.3L580.8,188.0L579.2,186.0L576.9,184.9L572.3,184.4L554.3,184.5L551.3,185.0L546.6,186.7L538.0,185.9L494.7,185.9L490.5,186.8L488.7,189.1L488.3,203.5L488.8,206.8L498.9,237.8L501.1,251.4L502.7,254.0L505.3,255.4L529.0,255.9L539.9,255.0L557.1,254.8L566.6,253.7L576.6,254.5L580.3,253.7L584.0,251.1L586.6,246.8L587.4,243.5L586.9,237.5L587.5,235.1L589.3,233.3L595.2,230.2L598.3,226.3L600.0,221.1Z","label":{"cx":530.9,"cy":220.6,"w":112.9,"h":72.0,"r":35.3}},"KS":{"d":"M390.3,268.4L389.5,271.7L388.4,287.8L389.2,301.0L387.5,305.4L387.0,308.8L387.1,315.4L388.0,321.7L386.1,326.4L385.6,329.3L386.1,333.7L388.0,336.0L390.9,336.7L407.9,338.3L421.7,338.3L429.4,337.2L434.5,339.3L440.3,339.8L473.7,339.7L483.3,337.3L487.5,336.9L513.7,337.0L522.0,338.2L523.9,336.8L524.7,330.7L524.3,292.6L523.0,288.9L517.8,281.1L515.7,272.9L512.2,269.7L508.9,268.7L505.1,268.3L449.9,268.5L442.7,269.8L435.4,267.0L417.9,266.8L405.5,265.9L393.8,266.2L391.5,267.0Z","label":{"cx":458.0,"cy":304.0,"w":139.6,"h":74.3,"r":36.2}},"KY":{"d":"M753.5,308.4L752.0,305.3L745.0,295.9L741.6,288.2L738.5,285.1L733.9,283.7L723.9,284.6L718.6,284.3L714.6,282.9L708.4,279.0L703.6,278.8L701.1,280.2L697.2,284.5L691.0,289.8L682.2,302.6L680.4,304.3L673.6,306.3L666.6,309.1L660.5,310.4L651.0,311.4L645.9,313.6L644.1,315.7L641.1,321.3L635.5,328.6L633.5,330.0L629.2,331.6L627.8,332.9L626.5,337.0L626.0,343.7L627.1,345.6L629.3,346.5L638.6,346.8L643.2,345.9L648.9,343.1L652.0,342.4L675.7,340.0L687.2,339.6L705.3,337.2L716.2,336.7L728.2,335.1L734.8,332.4L740.6,328.0L752.4,314.3L753.7,311.2Z","label":{"cx":710.0,"cy":310.2,"w":129.6,"h":69.1,"r":27.2}},"LA":{"d":"M631.9,514.7L631.4,519.4L632.8,521.3L634.8,521.8L637.6,519.0L640.0,519.4L640.5,517.5L638.6,515.1L636.2,514.2ZM538.2,434.8L537.2,436.4L536.7,439.4L537.0,456.0L541.1,467.0L545.1,475.1L546.2,479.9L543.9,499.4L542.5,506.0L542.7,508.0L543.7,509.5L546.7,510.6L556.6,511.2L565.2,513.6L569.5,514.1L574.6,513.5L581.4,510.5L584.6,510.5L587.2,511.7L591.8,515.2L599.0,522.2L601.5,523.4L604.3,523.9L608.0,523.4L618.0,520.0L626.0,512.7L627.2,510.9L627.8,508.4L627.6,494.2L625.5,487.5L621.7,481.8L618.3,479.4L614.7,478.3L604.7,478.0L592.9,479.2L590.0,478.5L588.2,476.5L587.8,473.6L588.7,469.4L594.8,457.0L596.5,449.4L595.9,443.7L593.4,435.8L591.8,433.4L588.0,431.9L579.6,431.9L576.8,432.6L572.3,435.3L569.4,435.8L555.2,433.2L542.4,433.3L539.8,433.8Z","label":{"cx":565.7,"cy":460.3,"w":92.0,"h":92.9,"r":24.7}},"ME":{"d":"M939.7,31.6L935.9,31.7L928.9,34.4L922.9,34.4L921.1,35.3L919.6,37.4L915.6,49.6L913.0,65.3L913.0,74.3L910.4,82.4L908.0,92.9L907.9,96.3L908.6,100.1L918.1,130.0L920.3,134.0L923.2,135.5L925.9,135.1L927.7,133.4L930.8,124.4L932.8,121.1L940.1,116.2L944.7,111.6L945.8,109.3L947.3,103.0L949.0,100.2L951.6,98.5L960.7,96.2L964.8,94.3L972.1,88.0L974.3,83.8L974.2,80.7L973.0,78.3L966.6,73.9L962.5,67.6L957.8,64.3L956.0,62.2L948.8,40.0L947.0,36.0L943.8,33.1Z","label":{"cx":936.9,"cy":77.7,"w":68.1,"h":105.8,"r":23.9}},"MD":{"d":"M794.5,252.3L795.1,256.1L796.4,257.2L797.9,257.4L800.1,256.9L802.5,255.4L803.8,253.7L804.3,251.8L802.8,249.4L799.2,248.6L796.2,249.6ZM815.0,249.3L815.2,252.6L818.4,255.5L822.0,256.6L829.5,256.8L837.9,260.9L839.1,263.7L838.5,271.3L839.7,273.2L841.8,274.5L846.3,275.6L850.5,275.7L858.0,273.0L860.1,272.8L862.6,273.6L867.2,276.4L870.2,276.8L874.5,275.4L877.0,272.3L877.3,268.9L876.2,266.4L874.2,265.1L868.7,263.4L866.4,260.9L859.6,240.5L858.5,238.8L856.9,237.7L852.5,237.7L827.4,242.9L824.9,243.9L822.0,246.4L816.5,247.8Z","label":{"cx":849.2,"cy":252.1,"w":64.3,"h":41.0,"r":13.1}},"MA":{"d":"M942.3,169.3L940.0,171.5L939.9,174.4L942.0,176.4L945.0,176.4L947.0,174.4L947.0,171.1L945.3,169.3ZM935.9,165.9L934.2,161.9L928.1,155.4L926.6,147.3L925.3,145.9L923.4,145.3L920.6,146.1L915.7,149.5L913.0,150.7L889.0,156.2L886.1,158.7L885.0,163.0L885.1,168.1L885.9,170.9L887.8,172.7L890.7,173.3L896.8,172.8L909.7,169.7L917.3,168.7L920.2,169.4L926.1,173.5L930.2,174.1L932.4,173.2L934.5,171.3L935.7,168.7Z","label":{"cx":896.8,"cy":163.5,"w":51.9,"h":31.0,"r":9.5}},"MI":{"d":"M689.1,123.1L683.4,122.5L679.8,123.9L678.3,126.0L674.8,133.8L672.7,140.7L671.3,141.8L665.0,143.6L663.3,145.6L662.1,148.7L659.3,163.5L659.1,173.9L660.0,179.7L663.7,189.2L665.0,194.4L664.9,202.1L661.8,214.4L662.6,217.5L664.7,219.0L667.7,219.2L685.3,217.4L698.6,217.1L714.5,214.0L716.8,212.4L718.5,210.0L722.0,201.2L729.9,186.6L730.3,183.0L729.6,178.7L724.8,163.5L722.2,159.5L719.4,158.1L715.9,158.4L712.9,160.2L707.6,166.0L706.1,166.5L705.0,165.9L705.2,163.6L709.3,154.9L710.4,149.2L710.0,141.5L706.8,131.8L705.3,130.0L702.8,128.4ZM592.4,112.4L593.5,115.4L596.8,117.5L621.9,123.8L625.2,125.2L630.7,129.9L635.0,137.9L637.6,139.0L640.2,137.5L644.8,129.9L649.1,126.4L660.0,121.3L672.1,117.4L686.2,117.2L689.6,116.6L691.7,115.0L692.4,111.9L691.6,107.0L689.8,104.6L687.0,103.9L679.9,104.4L675.0,100.9L672.7,100.2L659.1,102.8L648.6,107.7L645.2,108.1L641.9,107.6L638.7,106.1L632.2,101.2L626.0,98.6L624.9,96.8L624.4,91.2L623.1,90.0L621.7,89.8L617.4,91.7L607.1,100.9L595.5,106.9L593.2,109.5Z","label":{"cx":691.5,"cy":191.1,"w":72.0,"h":98.2,"r":26.7}},"MN":{"d":"M481.3,58.5L480.2,60.1L479.9,62.1L480.5,79.1L483.7,92.0L485.9,114.4L488.5,125.2L488.3,128.4L485.6,134.4L485.2,137.2L486.1,140.0L489.2,145.4L490.1,148.7L490.4,178.7L491.4,183.3L493.2,184.1L500.4,183.0L518.5,183.1L530.4,185.5L537.5,185.8L555.6,185.7L563.4,183.4L569.5,184.6L573.7,184.8L577.6,183.5L578.6,182.0L578.9,179.6L578.1,176.4L576.6,173.9L565.2,163.9L556.9,157.9L554.4,154.7L552.8,148.7L552.4,133.9L553.6,130.8L558.5,124.2L559.8,114.0L561.6,110.1L581.9,89.9L593.4,82.1L594.7,79.5L594.0,77.0L590.8,75.2L580.4,74.0L571.8,75.4L569.5,75.2L547.1,65.6L542.8,65.0L534.2,65.7L526.1,63.8L523.0,62.5L520.7,60.8L517.5,54.1L516.5,53.2L513.2,56.3L511.1,57.1L486.1,57.2L483.0,57.7Z","label":{"cx":522.8,"cy":102.9,"w":116.8,"h":135.3,"r":38.6}},"MS":{"d":"M645.5,381.3L613.3,383.3L608.8,384.6L605.2,388.1L604.4,390.3L603.9,395.6L597.9,401.4L593.4,409.6L592.3,413.2L592.7,424.6L592.2,435.6L595.1,446.5L595.4,449.9L594.4,453.7L589.3,462.2L587.5,466.5L586.7,472.2L587.6,476.5L589.5,478.5L593.3,479.3L604.3,479.3L614.3,478.0L619.6,478.7L622.1,481.2L623.6,487.5L625.2,490.6L627.2,492.7L629.7,493.7L638.6,492.0L648.3,491.3L650.6,489.9L651.7,486.9L651.7,480.4L649.6,469.4L649.1,458.4L645.4,442.2L645.9,437.5L649.2,431.5L649.5,424.1L649.4,394.1L648.2,383.2L647.2,381.9Z","label":{"cx":621.4,"cy":420.3,"w":65.8,"h":114.4,"r":28.6}},"MO":{"d":"M505.8,256.1L504.8,258.9L505.8,263.0L508.6,267.6L513.8,273.6L515.8,282.5L521.2,290.1L522.4,293.1L522.9,324.4L523.6,327.2L526.0,330.9L526.6,333.3L524.3,344.5L524.6,348.1L525.8,350.6L527.4,351.6L530.0,352.0L546.0,352.0L548.9,351.5L553.0,348.9L555.3,348.5L567.6,350.7L578.4,350.5L585.4,348.7L591.9,349.7L601.8,349.9L604.8,350.5L606.3,351.7L607.5,357.9L609.2,359.8L611.1,360.4L613.7,360.2L617.1,358.2L618.7,355.4L620.6,348.7L624.9,342.4L625.2,339.7L624.4,336.4L620.7,329.3L618.5,322.2L616.8,319.1L614.8,316.9L607.8,311.8L604.3,307.3L603.6,304.5L604.1,296.9L603.3,293.2L602.1,291.8L596.1,288.2L591.4,281.2L582.7,271.2L580.4,266.4L578.6,257.9L576.8,255.2L575.0,254.0L572.3,253.3L560.4,253.1L555.5,253.5L550.2,255.8L542.3,254.5L508.6,254.8Z","label":{"cx":561.8,"cy":309.8,"w":122.0,"h":108.2,"r":39.5}},"MT":{"d":"M186.2,27.6L182.6,40.5L182.3,48.1L186.0,64.2L193.8,78.0L198.2,83.8L199.3,86.1L199.0,89.6L195.5,100.1L195.4,106.5L197.1,109.0L203.0,110.7L204.7,112.2L207.1,121.5L208.9,126.2L214.2,134.2L217.7,137.7L220.7,139.1L224.5,139.9L236.3,139.9L245.3,137.0L251.9,133.6L255.9,133.1L305.0,139.9L352.2,144.7L361.1,144.5L363.5,143.5L364.9,142.0L365.8,139.1L367.2,125.3L368.5,102.9L372.1,65.3L372.0,55.9L371.2,53.5L370.0,52.1L366.8,51.1L337.9,48.4L288.3,42.0L248.3,35.9L193.5,25.3L189.0,25.4Z","label":{"cx":248.8,"cy":84.3,"w":190.6,"h":120.6,"r":48.6}},"NE":{"d":"M360.2,195.3L359.5,198.3L358.2,217.8L357.0,226.8L357.0,233.5L357.7,236.9L359.8,239.2L363.6,240.5L371.7,241.1L380.5,240.4L388.6,243.4L390.4,246.5L392.3,263.4L393.5,264.9L399.7,264.8L404.1,266.8L408.4,267.3L416.9,267.2L424.4,265.7L430.6,267.9L436.0,268.3L453.6,268.1L462.4,265.8L466.9,265.6L470.2,266.3L475.1,269.2L479.9,269.7L502.7,269.6L505.9,268.8L507.4,267.2L507.5,263.0L502.8,251.6L500.9,243.3L498.7,239.2L498.4,231.1L493.0,215.4L491.0,211.3L488.8,208.3L485.5,205.4L481.8,203.2L474.6,200.9L463.7,200.6L455.6,197.6L451.3,196.9L426.5,195.9L408.9,196.2L401.7,194.6L376.9,193.3L367.4,192.2L362.9,192.8Z","label":{"cx":443.7,"cy":232.6,"w":152.0,"h":78.2,"r":36.2}},"NV":{"d":"M87.5,170.5L84.7,172.5L82.9,176.3L71.1,222.1L68.8,233.5L69.5,241.1L72.3,246.8L135.6,341.6L138.0,344.6L140.3,346.4L142.7,347.1L145.3,346.8L146.5,345.9L146.8,344.4L145.0,339.2L145.0,337.1L148.8,329.8L151.4,328.3L156.6,328.9L159.0,328.5L160.9,326.5L162.2,322.6L177.5,242.1L184.0,211.1L186.0,198.3L185.7,193.8L184.1,191.6L180.5,190.1L121.5,177.4L94.4,170.7L90.1,170.1Z","label":{"cx":126.3,"cy":232.1,"w":118.2,"h":179.2,"r":52.8}},"NH":{"d":"M904.9,92.0L903.2,92.3L901.7,93.9L900.0,101.0L900.9,106.2L904.5,113.3L903.6,114.1L898.9,115.6L897.2,117.7L896.8,126.8L895.4,135.8L896.9,151.2L898.3,153.5L900.8,154.4L912.6,152.5L917.7,150.8L923.3,146.2L925.0,143.7L925.6,141.5L924.8,137.8L919.3,128.2L909.3,96.8L907.2,93.2Z","label":{"cx":909.2,"cy":139.6,"w":31.9,"h":64.3,"r":13.7}},"NJ":{"d":"M870.8,196.2L868.3,197.0L866.7,198.4L864.4,204.0L864.0,208.7L864.5,212.9L865.7,216.1L869.0,221.3L869.6,224.0L868.6,227.3L863.9,234.6L863.2,238.7L864.4,242.2L867.1,244.7L872.1,246.5L877.2,246.9L879.8,246.2L881.9,244.5L886.3,236.4L887.7,230.2L887.6,218.8L886.7,215.9L883.5,211.1L884.7,204.1L883.7,200.8L881.8,199.0L878.2,197.4L874.0,196.3Z","label":{"cx":876.4,"cy":234.5,"w":25.7,"h":51.9,"r":10.4}},"NM":{"d":"M257.0,324.7L255.4,326.7L254.6,329.8L251.0,354.1L247.1,386.0L241.0,426.5L238.4,447.9L238.6,452.5L239.6,455.1L243.6,457.2L251.0,458.0L253.9,456.5L257.0,451.0L259.5,449.4L282.1,450.7L285.7,450.3L291.0,448.1L293.6,447.6L351.2,452.9L354.3,452.8L356.5,451.8L358.3,448.7L359.6,441.8L360.9,421.3L363.5,397.9L364.7,372.7L366.2,355.5L368.1,342.6L368.0,339.0L367.0,336.4L364.3,334.9L353.6,333.4L343.1,332.9L303.6,328.9L262.6,323.7L259.4,323.7Z","label":{"cx":305.5,"cy":387.4,"w":130.6,"h":135.8,"r":58.6}},"NY":{"d":"M903.3,199.4L902.0,198.1L899.6,197.6L892.1,199.9L887.7,203.0L886.8,204.9L887.1,206.7L888.5,208.3L890.8,208.9L897.3,207.2L902.7,203.5L903.7,201.2ZM871.2,107.7L869.3,106.7L866.8,106.7L851.1,110.3L845.9,112.1L841.8,115.1L836.8,121.0L828.7,133.9L828.4,137.7L830.4,145.3L829.7,148.9L827.1,152.1L821.4,156.8L818.2,158.6L814.4,159.7L803.4,160.0L795.3,161.4L790.7,163.0L787.9,164.8L786.6,166.6L786.2,168.8L787.7,174.9L787.6,177.7L786.0,181.0L779.0,190.3L778.5,193.3L779.7,195.7L782.6,197.0L787.7,196.8L813.0,192.3L844.9,185.6L850.6,184.9L855.3,186.1L863.3,192.9L873.5,197.9L881.1,199.4L884.3,198.8L886.5,197.6L888.2,194.7L888.6,189.7L887.4,179.7L883.6,163.4L885.0,155.8L884.7,152.0L882.3,142.6L877.9,133.4L875.6,118.7Z","label":{"cx":856.8,"cy":154.9,"w":111.5,"h":94.4,"r":27.4}},"NC":{"d":"M879.5,328.2L878.0,325.9L872.8,323.0L873.1,317.4L872.0,314.6L869.5,312.9L865.4,312.3L859.2,313.0L835.4,318.0L802.0,324.1L770.2,328.9L766.7,330.6L761.4,336.8L757.4,340.4L747.0,346.0L738.1,354.1L728.0,360.4L722.2,367.5L721.4,370.7L722.6,372.2L725.8,373.0L739.6,372.0L748.2,369.8L762.0,363.8L779.1,362.5L782.9,363.5L788.9,367.1L791.6,367.9L804.4,366.8L809.2,367.4L813.9,369.8L830.6,381.2L834.9,382.6L839.6,382.1L843.3,380.7L845.9,378.7L851.6,369.3L856.8,363.7L860.8,360.6L868.3,356.8L870.2,355.2L870.8,352.3L868.7,346.7L868.7,343.9L869.9,342.0L874.4,339.2L877.1,336.3L879.4,331.7Z","label":{"cx":832.0,"cy":347.4,"w":160.6,"h":71.5,"r":28.8}},"ND":{"d":"M372.6,54.9L371.1,62.4L370.6,73.9L367.0,110.1L367.2,119.0L368.1,121.3L369.5,122.6L376.5,124.5L394.6,126.1L417.0,127.2L433.7,127.3L445.1,128.6L467.5,128.6L478.4,126.2L486.9,126.9L488.6,125.9L489.1,120.6L485.9,108.7L485.3,99.2L483.9,93.6L484.0,86.7L481.1,74.3L480.5,62.5L479.7,60.1L478.0,58.4L474.7,57.7L468.3,59.6L464.2,59.9L461.3,59.3L456.8,56.6L453.6,55.9L437.0,55.8L429.1,57.0L421.7,55.0L412.7,54.9L405.7,55.7L399.7,53.6L381.7,52.5L375.3,52.9Z","label":{"cx":442.2,"cy":92.0,"w":122.9,"h":76.7,"r":36.3}},"OH":{"d":"M765.8,203.7L762.8,202.6L758.6,203.5L754.4,206.1L745.7,213.3L737.2,216.5L732.4,216.8L719.6,214.0L713.9,213.6L698.7,216.0L696.1,216.9L694.5,218.1L693.4,221.7L693.9,228.7L696.4,246.8L698.1,265.9L699.4,274.3L701.0,277.0L712.1,283.4L716.7,285.0L722.9,285.8L734.1,285.7L742.4,288.9L744.5,288.6L746.6,287.2L748.0,284.8L751.1,275.9L758.2,267.1L766.4,259.9L768.3,256.8L769.5,252.6L770.4,246.8L771.2,227.8L768.0,208.8L767.1,205.7Z","label":{"cx":729.6,"cy":249.7,"w":79.1,"h":88.2,"r":33.0}},"OK":{"d":"M367.9,338.0L367.2,340.8L367.7,344.1L369.5,346.3L372.3,347.6L395.5,349.7L412.2,350.0L418.3,350.9L421.3,352.3L422.8,355.2L423.5,360.4L421.8,370.3L421.8,390.3L422.3,394.9L423.6,397.4L425.3,399.0L432.4,401.8L437.9,405.3L441.8,406.5L452.2,407.9L474.2,416.4L483.2,415.2L492.3,416.5L501.3,414.8L510.9,414.6L514.7,415.1L520.8,417.4L523.5,417.8L525.8,417.2L527.2,415.5L528.0,409.8L527.8,372.2L524.4,343.8L523.5,341.5L521.8,340.1L516.1,339.3L457.5,339.3L452.8,339.7L445.7,341.4L436.4,338.5L422.3,338.5L414.3,340.0L407.3,337.1L396.5,337.0L388.8,338.5L383.7,336.0L378.4,335.5L371.0,335.9L369.1,336.6Z","label":{"cx":489.9,"cy":377.4,"w":161.5,"h":83.4,"r":38.6}},"OR":{"d":"M48.3,58.8L45.7,62.5L42.0,73.4L28.4,106.3L15.9,127.7L14.9,131.5L13.9,142.0L14.1,146.2L15.2,149.0L17.1,150.8L20.5,152.2L67.2,165.6L92.0,172.0L128.7,180.4L132.8,180.7L135.9,179.7L138.0,176.2L144.6,147.3L148.1,136.8L148.2,124.4L160.5,106.7L163.1,101.5L163.2,97.3L161.1,93.0L158.3,90.3L154.8,88.7L129.6,82.5L102.0,81.7L93.4,80.5L82.9,77.6L71.1,76.7L68.5,75.5L66.5,73.5L64.4,64.4L61.6,60.6L58.1,58.7L54.3,57.6L51.1,57.6Z","label":{"cx":97.7,"cy":126.8,"w":150.6,"h":124.4,"r":45.9}},"PA":{"d":"M865.6,193.3L861.3,187.9L858.0,185.1L854.4,183.8L849.7,183.6L844.0,184.2L786.8,195.4L782.5,195.5L775.7,194.2L771.2,195.8L767.4,199.9L766.6,202.6L766.5,205.9L772.8,244.9L774.7,251.0L776.7,252.6L780.1,252.7L825.8,244.7L855.4,238.3L859.2,236.9L866.2,232.9L870.6,228.6L872.0,223.5L871.2,220.3L867.1,213.9L865.8,210.6L865.7,206.3L867.1,197.8Z","label":{"cx":830.6,"cy":215.4,"w":106.7,"h":70.5,"r":28.4}},"RI":{"d":"M918.5,168.0L916.8,168.7L915.9,169.8L915.5,174.4L917.2,180.9L918.5,182.2L920.2,182.5L921.9,181.8L923.3,179.8L923.8,173.0L922.1,169.2L920.4,168.1Z","label":{"cx":919.2,"cy":171.6,"w":9.5,"h":16.7,"r":4.8}},"SC":{"d":"M744.5,369.9L742.3,372.3L741.0,375.0L741.0,377.3L742.3,379.7L749.6,385.1L756.8,393.6L767.1,401.9L778.9,413.5L791.4,430.3L793.1,431.8L795.1,432.5L798.2,432.0L801.7,429.5L807.7,422.1L822.4,406.7L824.7,403.1L827.1,395.5L831.2,387.9L832.2,384.6L831.8,381.0L829.4,377.8L820.6,371.2L813.9,367.1L810.6,366.0L806.8,365.6L793.0,366.4L790.3,365.4L785.1,362.1L782.4,361.3L770.1,361.9L757.2,363.6L751.0,366.0Z","label":{"cx":797.7,"cy":393.6,"w":93.4,"h":72.9,"r":27.1}},"SD":{"d":"M366.6,125.6L365.6,129.2L360.8,182.5L361.2,189.0L362.1,190.9L363.6,192.3L367.0,193.3L382.2,194.7L395.6,194.2L404.1,195.8L412.6,195.7L420.0,194.3L425.0,196.7L428.9,197.2L439.8,197.1L450.1,195.0L452.7,196.0L458.1,201.0L462.2,202.7L473.2,202.4L484.1,204.6L487.0,204.0L489.2,202.0L490.5,197.3L489.7,188.2L490.7,180.6L490.8,171.1L490.4,166.4L488.3,159.1L488.0,153.9L489.7,143.0L488.2,137.2L487.7,131.4L486.2,129.3L481.7,128.3L464.6,128.2L453.8,130.1L447.2,127.7L442.2,127.3L430.8,127.3L423.9,128.6L416.9,126.0L388.9,124.8L377.4,123.5L370.0,123.7L368.0,124.4Z","label":{"cx":405.1,"cy":160.1,"w":130.6,"h":82.0,"r":34.6}},"TN":{"d":"M764.4,332.2L762.8,330.3L759.5,329.8L707.7,336.6L684.9,338.5L678.8,340.1L671.4,339.4L664.3,339.6L651.1,341.7L643.6,344.8L636.5,345.9L632.1,347.7L625.7,347.1L622.2,347.5L620.2,348.8L618.8,351.0L613.9,366.4L611.4,372.3L610.7,376.0L611.2,380.1L612.5,382.6L614.3,383.6L619.5,382.0L626.2,383.0L632.4,383.0L647.1,382.0L667.6,379.4L689.6,378.2L716.6,374.9L720.8,372.4L729.5,362.3L738.8,356.3L749.7,346.6L760.9,340.4L763.8,336.4Z","label":{"cx":701.5,"cy":356.9,"w":155.4,"h":55.8,"r":20.5}},"TX":{"d":"M368.7,347.5L366.6,349.1L365.7,352.3L364.6,366.0L365.4,375.9L363.3,381.8L362.0,404.1L361.0,412.2L361.7,420.7L359.6,426.2L358.2,446.0L357.0,449.6L353.9,451.4L347.9,451.7L296.0,446.7L292.9,447.3L290.8,448.6L289.8,450.7L290.3,453.3L295.1,460.9L306.3,473.5L314.3,481.0L317.3,484.7L323.5,495.3L322.9,501.9L323.7,505.1L325.9,508.4L329.3,511.7L343.1,521.1L346.4,522.4L349.3,522.7L352.0,522.1L354.5,520.4L361.9,510.2L366.5,506.9L370.3,506.2L383.6,507.9L386.3,509.1L391.2,513.3L399.5,522.8L401.8,527.1L409.0,544.1L416.9,555.5L423.2,562.6L426.6,575.2L430.7,584.2L432.9,587.5L436.6,590.1L448.9,595.6L458.0,597.5L465.5,600.7L469.0,600.7L471.0,598.9L471.6,595.6L468.4,580.9L468.2,574.7L471.3,559.5L473.0,556.1L490.9,538.9L494.2,537.6L500.4,537.2L503.7,536.4L509.4,533.5L514.6,529.8L520.4,523.5L521.9,516.2L522.7,514.9L524.1,514.6L530.4,515.4L535.1,514.5L540.4,512.0L542.9,508.8L543.5,505.7L543.0,499.6L547.4,486.1L547.8,479.4L546.1,472.3L535.3,449.6L537.0,438.9L537.0,427.0L536.3,423.2L535.2,421.6L533.4,420.5L516.1,413.6L505.6,413.3L491.8,415.0L483.7,414.2L474.6,414.5L462.4,411.5L455.4,407.7L445.1,405.7L429.8,399.7L424.7,395.7L422.5,390.7L421.4,377.5L423.1,370.2L423.1,356.5L422.7,352.9L421.3,350.7L418.7,349.6L413.6,349.3L402.7,350.8L395.4,348.0L374.6,347.0Z","label":{"cx":453.7,"cy":479.9,"w":260.2,"h":255.4,"r":68.6}},"UT":{"d":"M187.9,193.3L186.0,195.3L184.7,199.7L172.3,261.1L165.4,298.3L165.0,304.0L165.8,307.3L167.1,308.7L169.3,309.8L187.8,313.4L248.7,323.1L252.4,323.3L254.8,322.6L257.0,319.9L258.6,313.1L268.5,239.2L268.6,234.0L267.8,230.8L266.6,229.4L264.3,228.5L243.0,225.2L239.5,224.3L237.4,223.1L236.5,221.6L236.2,219.6L237.1,204.6L236.2,201.8L234.1,200.1L228.7,198.8L191.2,192.7Z","label":{"cx":217.3,"cy":271.2,"w":104.4,"h":132.0,"r":46.7}},"VT":{"d":"M897.2,99.9L891.6,100.3L879.3,103.5L873.9,106.4L872.5,108.0L871.8,109.9L872.0,113.4L874.5,121.5L875.3,129.6L876.5,134.4L881.5,144.9L883.9,154.0L885.3,155.9L887.5,156.8L891.1,156.9L894.6,155.9L896.4,154.5L897.5,151.9L897.4,147.5L895.5,142.0L897.5,131.0L898.0,122.0L899.1,118.2L902.7,111.5L903.2,108.7L902.7,105.4L901.3,102.5L899.5,100.7Z","label":{"cx":886.4,"cy":114.4,"w":33.4,"h":58.1,"r":12.8}},"VA":{"d":"M871.4,283.4L868.2,278.7L864.8,277.8L862.7,278.4L860.6,280.1L857.4,285.6L855.4,285.8L853.5,284.1L849.6,277.8L841.9,273.8L840.4,272.4L839.6,270.0L839.6,262.8L837.6,259.6L832.5,257.4L819.3,254.2L816.4,254.2L814.4,255.9L810.7,263.5L801.8,276.4L799.8,278.2L795.5,280.5L793.7,282.5L789.2,292.6L786.9,300.6L784.5,303.8L774.6,309.9L769.1,312.1L763.9,312.9L755.8,311.5L751.5,312.9L747.0,316.4L742.9,321.2L739.7,326.6L739.4,330.4L741.5,332.6L744.9,333.2L762.5,330.2L774.9,329.4L815.8,323.2L848.7,317.0L866.7,312.9L869.1,311.7L870.4,310.2L870.8,308.2L870.3,306.3L867.9,304.0L860.4,301.7L859.3,300.2L859.2,298.3L861.2,294.8L870.9,288.0L871.8,286.1Z","label":{"cx":823.0,"cy":294.5,"w":135.3,"h":81.0,"r":27.0}},"WA":{"d":"M50.5,7.3L49.4,9.7L49.1,12.9L50.3,20.5L50.3,30.0L51.9,41.5L51.2,44.7L48.4,50.7L48.2,53.1L50.1,55.8L58.1,60.5L61.6,63.7L63.2,66.8L64.6,74.1L66.7,77.0L70.1,78.3L80.5,79.0L90.5,81.9L101.5,83.5L105.2,83.3L111.2,80.8L114.3,80.4L122.2,83.4L132.0,84.7L151.0,89.1L154.6,89.4L156.6,88.6L157.5,83.6L160.3,76.2L170.5,31.5L170.8,24.4L170.1,22.0L168.9,20.5L164.8,18.8L136.8,12.0L96.7,1.3L92.1,0.6L88.3,1.7L86.2,4.0L86.0,12.4L85.2,17.6L83.7,21.9L81.8,23.3L77.2,17.5L64.8,12.3L56.3,6.7L52.8,5.9Z","label":{"cx":116.3,"cy":43.8,"w":124.4,"h":90.5,"r":36.5}},"WV":{"d":"M813.5,252.0L810.9,251.0L807.7,251.1L799.3,254.8L797.3,255.2L795.6,254.5L792.2,251.1L790.3,250.4L779.7,251.1L772.8,249.5L770.1,250.2L764.3,258.6L757.0,265.4L754.0,273.6L750.0,278.8L743.7,289.6L742.9,292.2L743.0,295.5L746.0,301.6L749.9,305.9L758.2,312.5L762.1,314.2L767.2,314.1L772.9,313.0L783.3,306.7L785.6,304.6L787.3,302.0L795.8,282.6L802.8,276.9L813.1,264.0L814.5,260.7L815.1,256.9L814.7,253.9Z","label":{"cx":769.1,"cy":289.7,"w":73.4,"h":66.2,"r":21.1}},"WI":{"d":"M559.9,110.9L558.4,113.6L557.2,122.2L551.4,129.3L549.9,133.0L549.9,135.8L551.6,143.0L552.4,154.8L553.2,156.9L555.1,159.2L573.5,173.9L576.2,177.0L578.3,182.5L581.1,197.7L583.1,201.5L589.0,205.8L595.7,207.2L602.0,206.8L607.2,204.4L615.2,205.7L622.8,205.8L634.6,204.7L637.6,203.6L638.9,201.7L639.3,198.7L637.6,184.4L641.4,162.5L642.3,153.0L641.3,149.7L637.2,144.5L634.0,131.2L632.4,128.2L628.3,124.9L624.2,122.7L598.1,116.1L578.7,105.5L573.7,105.9Z","label":{"cx":603.3,"cy":153.4,"w":94.4,"h":102.9,"r":35.1}},"WY":{"d":"M249.4,133.0L247.8,136.4L234.9,215.9L234.9,221.0L236.3,224.0L239.8,225.7L254.0,228.4L304.0,234.8L337.4,238.1L347.9,237.3L353.2,239.1L355.8,238.1L357.1,235.7L358.0,230.2L360.9,190.1L363.4,167.3L364.4,151.1L364.1,148.0L362.9,146.0L360.9,144.8L356.9,144.0L321.7,140.8L257.8,131.9L252.3,131.6Z","label":{"cx":304.0,"cy":186.3,"w":130.6,"h":109.1,"r":48.6}}}};
 /* ===== app state ===== */
+document.documentElement.dataset.theme=store_get("camp-theme")||"light";
 const S={view:store_get("camp-view")||"tiles",snap:{cfg:{phase:"platform",event:null,revealed:0,results:null},parties:[]},me:null,tab:"standings",sel:null,admin:null,imgs:{},odds:{},fresh:null,teacherTab:"run"};
 try{const m=JSON.parse(sget("camp-me")||"null");if(m)S.me=m}catch(e){}
 S.admin=sget("camp-admin")||null;
@@ -372,7 +410,7 @@ window.addEventListener("hashchange",()=>{render()});
 function topbar(){
  const r=R();const link=(h,t)=>`<a href="#/${h}" class="${r===h?"on":""}">${t}</a>`;
  const demo=MODE==="demo"?`<div class="demo">DEMO MODE · nothing here is shared yet. Everything you try stays in this browser. Teacher key: <b>demo</b> · Team codes: <b>DEMO-1001</b> to <b>DEMO-1006</b></div>`:"";
- return `${demo}<header class="top"><div class="wrap"><a class="logo" href="#/board">Campaign HQ <i>LIVE</i></a><nav class="nav">${link("board","The Map")}${link(S.me?"hq":"home",S.me?"My Party":"Join")}${link("teacher","Teacher")}</nav></div></header>`}
+ return `${demo}<header class="top"><div class="wrap"><a class="logo" href="#/board">Campaign HQ <i>LIVE</i></a><nav class="nav">${link("board","The Map")}${link(S.me?"hq":"home",S.me?"My Party":"Join")}${link("teacher","Teacher")}<button class="themebtn" data-theme-toggle title="Switch dark/light" aria-label="Switch dark or light">${isDark()?"☀":"☾"}</button></nav></div></header>`}
 function phaseBar(){const P=[["platform","1 · Build platform"],["campaign","2 · Campaign"],["election","3 · Election night"],["done","4 · Debrief"]];const i=P.findIndex(p=>p[0]===S.snap.cfg.phase);return `<div class="phases">${P.map((p,k)=>`<div class="${k===i?"on":k<i?"past":""}">${p[1]}</div>`).join("")}</div>`}
 function eventBar(){const e=EVENTS.find(x=>x.id===S.snap.cfg.event);return e?`<div class="ticker"><div class="wrap"><b>BREAKING</b><span>${e.icon} ${esc(e.name)} — ${esc(e.desc)}</span></div></div>`:""}
 
@@ -410,14 +448,38 @@ function homeView(){return `<div class="home"><h1>Run for <span>President</span>
 <p><a href="#/board">Just watching? See the live map →</a></p>
 <details class="card" style="text-align:left;margin-top:26px"><summary class="lbl" style="cursor:pointer">How the map decides</summary>${howItWorks()}</details></div>`}
 function howItWorks(){return `<p style="font-size:16px">Every state has its own mix of voters. Each state cares about some issues more than others, and its voters lean toward certain positions. The model uses real polling on the issues plus 2024 results to build those profiles. It is a simulation, not a prediction.</p>
-<ul style="font-size:16px;color:var(--mute)"><li><b style="color:#fff">Match:</b> the closer your stance is to where a state's voters lean, and the more that state cares about the issue, the better you do.</li><li><b style="color:#fff">Focus:</b> pick 3 issues to campaign on. You get a bonus in states where those issues are a top-3 concern.</li><li><b style="color:#fff">Clarity:</b> parties that say "no strong opinion" on almost everything get a penalty.</li><li><b style="color:#fff">Campaign pieces:</b> buttons, T-shirts, and commercials your teacher scores will nudge states that care about the issue you target.</li><li><b style="color:#fff">Luck:</b> a state at 60% still goes the other way 4 times in 10. On election night the dice get rolled.</li></ul>`}
+<ul style="font-size:16px;color:var(--mute)"><li><b style="color:var(--ink)">Match:</b> the closer your stance is to where a state's voters lean, and the more that state cares about the issue, the better you do.</li><li><b style="color:var(--ink)">Focus:</b> pick 3 issues to campaign on. You get a bonus in states where those issues are a top-3 concern.</li><li><b style="color:var(--ink)">Clarity:</b> parties that say "no strong opinion" on almost everything get a penalty.</li><li><b style="color:var(--ink)">Campaign pieces:</b> buttons, T-shirts, and commercials your teacher scores will nudge states that care about the issue you target.</li><li><b style="color:var(--ink)">Luck:</b> a state at 60% still goes the other way 4 times in 10. On election night the dice get rolled.</li></ul>`}
 
 /* ===== BOARD ===== */
-function boardView(){return `<div class="wrap"><div class="phasewrap">${phaseBar()}</div><div class="board"><div id="mapPane">${mapPane()}</div><div id="sidePane">${sidePane()}</div></div></div>`}
+function boardView(){return `<div class="wrap"><div class="stars"></div><div class="phasewrap">${phaseBar()}</div><div class="board"><div id="mapPane">${mapPane()}</div><div id="sidePane">${sidePane()}</div></div></div>`}
 function resState(){const c=S.snap.cfg;if(!c.results||!(c.phase==="election"||c.phase==="done"))return null;
  const all=c.results,r1=all.filter(r=>r.round!==2),rev=all.slice(0,c.revealed);
  return {all,r1,rev1:rev.filter(r=>r.round!==2),rev2:rev.filter(r=>r.round===2),runoff:all.some(r=>r.round===2),r1done:c.revealed>=r1.length}}
 const tally=list=>{const ev={};list.forEach(r=>ev[r.w]=(ev[r.w]||0)+ST_BY[r.st].ev);return ev}
+function hemiDots(){const rows=9,R0=.55,tot=538,w=[];let sw=0;for(let i=0;i<rows;i++){const r=R0+(1-R0)*i/(rows-1);w.push(r);sw+=r}
+ let cnt=w.map(r=>Math.round(tot*r/sw));let d=tot-cnt.reduce((a,b)=>a+b,0);for(let i=rows-1;d!==0;i=(i+rows-1)%rows){cnt[i]+=d>0?1:-1;d+=d>0?-1:1}
+ const dots=[];cnt.forEach((n,i)=>{for(let j=0;j<n;j++){const a=Math.PI*(1-(j+.5)/n);dots.push({a,x:w[i]*Math.cos(a),y:-w[i]*Math.sin(a),r:w[i]})}});
+ dots.sort((p,q)=>q.a-p.a||p.r-q.r);return dots}
+const HEMI=hemiDots();
+function liveCard(){
+ const parties=effParties().filter(inRace);if(!parties.length)return "";
+ const R2=resState(),byId={};parties.forEach(p=>byId[p.id]=p);
+ let ev={},called=0,sub="Projected electoral votes",rows=[];
+ if(R2){const ro=R2.rev2.length>0,list=ro?R2.rev2:R2.rev1;ev=tally(list);called=Object.values(ev).reduce((a,b)=>a+b,0);sub=ro?"Runoff electoral votes":"Electoral votes called";
+  rows=list.slice(-5).reverse().map(r=>({n:ST_BY[r.st].n,ev:ST_BY[r.st].ev,w:r.w,pc:Math.round((r.p[r.w]||0)*100)}));
+  if(R2.all.length&&R2.rev1.length===0&&!ro)rows=[]}
+ else{const pr=projected(S.odds),ids=Object.keys(pr);let fl={},sum=0;ids.forEach(i=>{fl[i]=Math.floor(pr[i]);sum+=fl[i]});let left=Math.round(ids.reduce((a,i)=>a+pr[i],0))-sum;ids.slice().sort((a,b)=>(pr[b]%1)-(pr[a]%1)).forEach(i=>{if(left>0){fl[i]++;left--}});ev=fl;called=Object.values(fl).reduce((a,b)=>a+b,0);
+  rows=STATES.map(s=>{const o=S.odds[s.ab]||[];return o.length>1?{n:s.n,ev:s.ev,w:o[0].id,pc:Math.round(o[0].p*100),gap:o[0].p-o[1].p}:null}).filter(Boolean).sort((a,b)=>a.gap-b.gap).slice(0,5)}
+ const order=parties.map(p=>({p,v:ev[p.id]||0})).sort((a,b)=>b.v-a.v);
+ const seq=[];order.forEach(o=>{for(let i=0;i<o.v;i++)seq.push(o.p.color)});while(seq.length<538)seq.push((isDark()?"#2a3858":"#cfd9e6"));seq.length=538;
+ const dr=3.1,W=470,H=262,cx=W/2,cy=H-18,Rr=W/2-14;
+ const dots=HEMI.map((d,i)=>`<circle cx="${(cx+d.x*Rr).toFixed(1)}" cy="${(cy+d.y*Rr).toFixed(1)}" r="${dr}" fill="${seq[i]}"/>`).join("");
+ const top=order[0];
+ const svg=`<svg class="hemi" viewBox="0 0 ${W} ${H}" role="img" aria-label="Seat chart"><line x1="${cx}" y1="${cy-Rr-4}" x2="${cx}" y2="${cy-Rr*.4}" style="stroke:var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/>${dots}<text x="${cx}" y="${cy-30}" text-anchor="middle" font-size="42" style="fill:var(--ink)">${top?top.v:0}</text><text x="${cx}" y="${cy-10}" text-anchor="middle" font-family="Archivo Black" font-size="9" letter-spacing=".8" style="fill:var(--mute)">${sub.toUpperCase()}</text><text x="${cx}" y="${cy-Rr-8}" text-anchor="middle" font-family="Archivo Black" font-size="10" style="fill:var(--ink)">270 TO WIN</text></svg>`;
+ const list=order.map(o=>`<div class="evrow"><i style="background:${o.p.color}"></i><span>${o.p.emoji||""} ${esc(o.p.name)}<small>${R2?"called":"projected"}</small></span><b>${o.v}</b></div>`).join("");
+ const stack=`<div class="stack">${order.map(o=>`<i style="width:${o.v/538*100}%;background:${o.p.color}"></i>`).join("")}<u></u></div><div class="stackcap"><span>${called} of 538</span><span>270 needed</span></div>`;
+ const kr=rows.length?`<div class="kr"><h3>${R2?"Latest calls":"Key races"}</h3>${rows.map(r=>{const p=byId[r.w];return `<div class="row2"><i style="background:${p?p.color:"#888"}"></i><span><b>${esc(r.n)}</b> · ${r.ev} EV</span><span>${p?esc(p.name):""} ${r.pc}%</span></div>`}).join("")}</div>`:"";
+ return `<div class="card live" style="margin-bottom:18px"><h2>Live results</h2><div class="grid"><div>${svg}</div><div class="evlist">${list}${stack}</div></div>${kr}</div>`}
 function mapPane(){
  const cfg=S.snap.cfg,R2=resState(),called={},ro=R2&&R2.rev2.length>0;
  if(R2){R2.rev1.forEach(r=>called[r.st]={...r,r:1});R2.rev2.forEach(r=>called[r.st]={...r,r:2})}
@@ -428,8 +490,8 @@ function mapPane(){
   const o=S.odds[s.ab]||[],lead=o[0];let bg="",ink="",cls="",upset=false;
   const c=called[s.ab];
   if(R2&&c&&(c.r===2||!ro)){const w=byId[c.w];bg=w?w.color:"#888";ink=inkOn(bg);if(s.ab===latest&&S.fresh===s.ab)cls+=" fresh";if((c.p[c.w]||0)<.3)upset=true}
-  else if(R2&&c&&ro){const w=byId[c.w];bg=mixHex(w?w.color:"#888","#17213f",.5);ink=inkOn(bg);cls+=" pending"}
-  else if(lead){const pc=clamp((lead.p-.3)/.55,0,1);bg=mixHex(byId[lead.id].color,"#17213f",.35+.65*pc);ink=inkOn(bg);if(lead.p<.45)cls+=" toss";if(R2)cls+=" pending"}
+  else if(R2&&c&&ro){const w=byId[c.w];bg=mixHex(w?w.color:"#888",baseTile(),.5);ink=inkOn(bg);cls+=" pending"}
+  else if(lead){const pc=clamp((lead.p-.3)/.55,0,1);bg=mixHex(byId[lead.id].color,baseTile(),.35+.65*pc);ink=inkOn(bg);if(lead.p<.45)cls+=" toss";if(R2)cls+=" pending"}
   else{cls+=" none"}
   if(S.sel===s.ab)cls+=" sel";
   info[s.ab]={bg,ink,cls,upset}});
@@ -441,16 +503,16 @@ function mapPane(){
   const order=STATES.map(s=>s.ab).sort((a,b)=>(S.sel===a)-(S.sel===b));
   const paths=order.map(ab=>{const g=GEO.shapes[ab],x=info[ab];if(!g)return "";return `<path class="sp${x.cls}" data-st="${ab}" d="${g.d}" style="${x.bg?`fill:${x.bg}`:""}"><title>${esc(ST_BY[ab].n)}</title></path>${x.cls.includes("toss")?`<path d="${g.d}" fill="url(#hatch)" pointer-events="none"/>`:""}`}).join("");
   const labels=STATES.map(s=>{const g=GEO.shapes[s.ab];if(!g||!g.label||SMALL.includes(s.ab))return "";const x=info[s.ab],l=g.label;if(l.r<7)return "";const big=l.r>13;
-   return `<text class="sl" x="${l.cx.toFixed(1)}" y="${(l.cy+(big?-1:4)).toFixed(1)}" fill="${x.ink||"#6f82b3"}" font-size="${big?15:11}">${s.ab}${x.upset?"!":""}</text>${big?`<text class="sl" x="${l.cx.toFixed(1)}" y="${(l.cy+13).toFixed(1)}" fill="${x.ink||"#6f82b3"}" font-size="11" opacity=".85">${s.ev}</text>`:""}`}).join("");
-  body=`<svg class="usmap" viewBox="${bx-pad} ${by-pad} ${bw+pad*2} ${bh+pad*2}" role="img" aria-label="Map of the United States"><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.5" height="9" fill="#ffffff35"/></pattern></defs><g id="shapes">${paths}</g>${labels}</svg>
+   return `<text class="sl" x="${l.cx.toFixed(1)}" y="${(l.cy+(big?-1:4)).toFixed(1)}" fill="${x.ink||"#8aa0bd"}" font-size="${big?15:11}">${s.ab}${x.upset?"!":""}</text>${big?`<text class="sl" x="${l.cx.toFixed(1)}" y="${(l.cy+13).toFixed(1)}" fill="${x.ink||"#6f82b3"}" font-size="11" opacity=".85">${s.ev}</text>`:""}`}).join("");
+  body=`<svg class="usmap" viewBox="${bx-pad} ${by-pad} ${bw+pad*2} ${bh+pad*2}" role="img" aria-label="Map of the United States"><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.5" height="9" fill="#00000030"/></pattern></defs><g id="shapes">${paths}</g>${labels}</svg>
   <div class="lbl" style="margin:8px 0 4px">Small states and DC</div><div class="smallrow">${SMALL.map(ab=>tile(ST_BY[ab],false)).join("")}</div>`}
  else body=`<div class="map">${STATES.map(s=>tile(s,true)).join("")}</div>`;
- const legend=R2?`<div class="legend"><span><i style="background:#fff3;border:1px dashed #fff8"></i>Not yet called</span><span>! = upset (winner had under 30%)</span>${ro?`<span>Dim = round 1 result</span>`:""}</div>`
+ const legend=R2?`<div class="legend"><span><i style="background:var(--white);border:1px dashed var(--mute)"></i>Not yet called</span><span>! = upset (winner had under 30%)</span>${ro?`<span>Dim = round 1 result</span>`:""}</div>`
  :`<div class="legend"><span>Color = who's leading</span><span>Brighter = more confident</span><span><i style="background:repeating-linear-gradient(135deg,#777 0 4px,#bbb 4px 8px)"></i>Striped = toss-up</span><span>Click a state for details</span></div>`;
  const n1=R2?(ro?R2.rev2.length+" of "+R2.all.filter(r=>r.round===2).length:R2.rev1.length+" of "+R2.r1.length):"";
  const title=R2?(ro?"Runoff":"Election night"):"The battleground";
  const vt=GEO?`<div class="vtoggle"><button data-view="map" class="${S.view==="map"?"on":""}">Map</button><button data-view="tiles" class="${S.view==="tiles"?"on":""}">Tiles</button></div>`:"";
- return `<div class="card mapbox"><div class="row" style="justify-content:space-between;align-items:flex-start"><h2>${title}${R2?` <span class="muted" style="font-size:18px">${n1} states called</span>`:""}</h2>${vt}</div>${!parties.some(inRace)?`<p class="muted">No party has picked positions yet. As teams enter their platforms, the map will fill in.</p>`:""}${body}${legend}</div>`}
+ return `${liveCard()}<div class="card mapbox"><div class="row" style="justify-content:space-between;align-items:flex-start"><h2>${title}${R2?` <span class="muted" style="font-size:18px">${n1} states called</span>`:""}</h2>${vt}</div>${!parties.some(inRace)?`<p class="muted">No party has picked positions yet. As teams enter their platforms, the map will fill in.</p>`:""}${body}${legend}</div>`}
 function sidePane(){
  const t=S.tab;const T=(id,l)=>`<button data-tab="${id}" class="${t===id?"on":""}">${l}</button>`;
  let body="";if(t==="standings")body=standings();else if(t==="state")body=stateDetail();else body=gallery();
@@ -464,8 +526,8 @@ function standings(){
   const rows=parties.map(p=>({p,v:ev[p.id]||0})).filter(r=>!ro||r.v>0||R2.all.some(x=>x.round===2&&x.p[r.p.id]!==undefined)).sort((a,b)=>b.v-a.v);const win=rows[0]&&rows[0].v>=270?rows[0]:null;
   const total=R2.all.filter(r=>r.round===(ro?2:1)).length;
   let msg="";
-  if(win)msg=`<div class="note" style="border-color:var(--hot);color:#fff;font-size:17px"><b>${esc(pname(win.p))} has reached 270</b> and wins the presidency${cfg.phase!=="done"?" (if the remaining states hold)":""}.</div>`;
-  else if(!ro&&R2.r1done&&R2.runoff){const t=Object.entries(tally(R2.r1)).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>pname(partyById(x[0])));msg=`<div class="note" style="border-color:var(--live);color:#fff;font-size:17px"><b>Nobody reached 270.</b> In the real Electoral College the House of Representatives would decide. Here, the top two (${esc(t[0])} and ${esc(t[1])}) go to a <b>runoff</b> where every state votes again.</div>`}
+  if(win)msg=`<div class="note" style="border-color:var(--hot);color:var(--ink);font-size:17px"><b>${esc(pname(win.p))} has reached 270</b> and wins the presidency${cfg.phase!=="done"?" (if the remaining states hold)":""}.</div>`;
+  else if(!ro&&R2.r1done&&R2.runoff){const t=Object.entries(tally(R2.r1)).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>pname(partyById(x[0])));msg=`<div class="note" style="border-color:var(--live);color:var(--ink);font-size:17px"><b>Nobody reached 270.</b> In the real Electoral College the House of Representatives would decide. Here, the top two (${esc(t[0])} and ${esc(t[1])}) go to a <b>runoff</b> where every state votes again.</div>`}
   else if(R2.rev1.length===0)msg=`<div class="note">270 needed to win.</div>`;
   else msg=`<div class="note">270 needed to win. If nobody gets there, the top two parties face a runoff.</div>`;
   return `<h3>${ro?"Runoff · electoral votes":"Electoral votes called"}</h3><div class="bars">${rows.map(r=>prow(r.p,r.v,`${r.v}`,"EV",r.v/538)).join("")}</div>${msg}${cfg.phase==="done"?upsets():""}`}
@@ -483,9 +545,9 @@ function stateDetail(){
  const R2=resState(),res=R2&&(R2.rev2.find(r=>r.st===ab)||R2.rev1.find(r=>r.st===ab));
  const m=s.m;const hist=`${m>0?"Republican":"Democratic"} +${Math.abs(m).toFixed(1)}`;
  let h=`<h2 style="font-size:30px;margin-bottom:2px">${esc(s.n)}</h2><div class="muted">${s.ev} electoral votes · 2024 presidential result: ${hist}</div>`;
- if(res){const w=byId[res.w];h+=`<div class="note" style="border-color:${w?w.color:"#fff"};color:#fff;font-size:17px">${res.round===2?"Runoff: ":""}Called for <b>${esc(pname(w))}</b>. They had a ${Math.round((res.p[res.w]||0)*100)}% chance${(res.p[res.w]||0)<.3?" — an upset!":"."}</div>`}
+ if(res){const w=byId[res.w];h+=`<div class="note" style="border-color:${w?w.color:"#fff"};color:var(--ink);font-size:17px">${res.round===2?"Runoff: ":""}Called for <b>${esc(pname(w))}</b>. They had a ${Math.round((res.p[res.w]||0)*100)}% chance${(res.p[res.w]||0)<.3?" — an upset!":"."}</div>`}
  h+=`<h3 style="margin-top:14px">What voters here care about</h3>`;
- h+=order.map(x=>`<div class="iw" title="Voters here lean about ${x.lean.toFixed(1)} on a 1–5 scale"><span>${ISS_BY[x.id].icon}</span><div><div style="font-size:15px">${ISS_BY[x.id].name}</div><div class="bar"><i style="width:${x.w*100/.26*0.95}%;background:#8fb0ff"></i></div></div><span class="muted" style="font-size:14px;text-align:right;white-space:nowrap">leans ${x.lean.toFixed(1)}</span></div>`).join("");
+ h+=order.map(x=>`<div class="iw" title="Voters here lean about ${x.lean.toFixed(1)} on a 1–5 scale"><span>${ISS_BY[x.id].icon}</span><div><div style="font-size:15px">${ISS_BY[x.id].name}</div><div class="bar"><i style="width:${x.w*100/.26*0.95}%;background:var(--blue)"></i></div></div><span class="muted" style="font-size:14px;text-align:right;white-space:nowrap">leans ${x.lean.toFixed(1)}</span></div>`).join("");
  h+=`<div class="note">Bar length = how much voters here care. "Leans" is where they sit on each 1–5 issue scale (1 = first option listed, 5 = last).</div>`;
  h+=`<h3 style="margin-top:14px">Odds in this state</h3>`;
  if(!o.length)h+=`<p class="muted">No parties yet.</p>`;
@@ -494,7 +556,7 @@ function stateDetail(){
 function gallery(){
  const parties=S.snap.parties.filter(p=>p.pieces&&p.pieces.length);if(!parties.length)return `<p class="muted">Campaign ads, buttons, and shirts will show up here once teams publish them.</p>`;
  return parties.map(p=>`<h3 style="color:${p.color};margin-top:10px">${esc(p.emoji||"★")} ${esc(pname(p))}</h3><div class="pieces" style="grid-template-columns:1fr 1fr">${p.pieces.map(pc=>pieceCard(pc)).join("")}</div>`).join("")}
-function pieceCard(pc,own){const t=PIECE_TYPES[pc.type];return `<div class="pc">${pc.hasImg?`<img data-img="${pc.id}" alt="">`:`<div style="aspect-ratio:4/3;display:grid;place-items:center;background:#0a1226;font-size:36px">${pc.type==="ad"?"📺":pc.type==="shirt"?"👕":"🔘"}</div>`}<div class="b"><div class="lbl">${t.label} · ${ISS_BY[pc.issue].icon} ${ISS_BY[pc.issue].name}</div><p>${esc(pc.text)}</p><div style="margin-top:6px">${pc.score===null||pc.score===undefined?`<span class="muted" style="font-size:14px">awaiting review</span>`:`<span class="score">${pc.score}/5</span> <span class="muted" style="font-size:14px">impact</span>`}${own?` <button class="btn ghost sm" data-delpiece="${pc.id}" style="float:right">Delete</button>`:""}</div></div></div>`}
+function pieceCard(pc,own){const t=PIECE_TYPES[pc.type];return `<div class="pc">${pc.hasImg?`<img data-img="${pc.id}" alt="">`:`<div style="aspect-ratio:4/3;display:grid;place-items:center;background:var(--soft);font-size:36px">${pc.type==="ad"?"📺":pc.type==="shirt"?"👕":"🔘"}</div>`}<div class="b"><div class="lbl">${t.label} · ${ISS_BY[pc.issue].icon} ${ISS_BY[pc.issue].name}</div><p>${esc(pc.text)}</p><div style="margin-top:6px">${pc.score===null||pc.score===undefined?`<span class="muted" style="font-size:14px">awaiting review</span>`:`<span class="score">${pc.score}/5</span> <span class="muted" style="font-size:14px">impact</span>`}${own?` <button class="btn ghost sm" data-delpiece="${pc.id}" style="float:right">Delete</button>`:""}</div></div></div>`}
 
 /* ===== HQ (student party) ===== */
 function hqLocked(){return S.snap.cfg.phase!=="platform"}
@@ -543,7 +605,7 @@ function campaignArea(){
  if(ph==="platform")return `<p class="muted">The campaign opens after platforms are locked. Start thinking now: which issue will you target, and what would make a voter in that state say "that's for me"?</p>${hqPieces()?`<div id="hqPieces">${hqPieces()}</div>`:`<div id="hqPieces"></div>`}`;
  const funds=(p.funds||0)-(p.spent||0);
  const open=ph==="campaign";
- return `${open?`<p class="muted">You have <b style="color:#fff">$${funds}</b> to spend. Your teacher scores each piece from 0 to 5 on how clearly it targets an issue, how well it fits what voters in those states want, and how accurate and persuasive it is. Higher scores nudge states that care about your issue.</p>
+ return `${open?`<p class="muted">You have <b style="color:var(--ink)">$${funds}</b> to spend. Your teacher scores each piece from 0 to 5 on how clearly it targets an issue, how well it fits what voters in those states want, and how accurate and persuasive it is. Higher scores nudge states that care about your issue.</p>
  <label class="f lbl">What are you making?</label><div class="tt" id="pcType">${Object.entries(PIECE_TYPES).map(([k,t],n)=>`<button data-t="${k}" class="${n===0?"on":""}">${t.label}<small>$${t.cost}</small></button>`).join("")}</div>
  <label class="f lbl" for="pcIssue">Which issue is it about?</label><select id="pcIssue">${ISSUES.map(i=>`<option value="${i.id}">${i.icon} ${i.name}</option>`).join("")}</select>
  <label class="f lbl" for="pcText">The message (a button slogan, shirt text, or your commercial script)</label><textarea id="pcText" maxlength="280" placeholder="Write the words voters will see or hear"></textarea>
@@ -648,6 +710,7 @@ async function reveal(n){const max=(S.snap.cfg.results||[]).length;n=clamp(n,0,m
 document.addEventListener("click",e=>{
  const r=R();
  if(r==="board"){const t=e.target.closest("[data-st]");if(t){S.sel=t.dataset.st;S.tab="state";refresh();return}const tb=e.target.closest("[data-tab]");if(tb){S.tab=tb.dataset.tab;refresh();return}
+  const tg=e.target.closest("[data-theme-toggle]");if(tg){const d=!isDark();document.documentElement.dataset.theme=d?"dark":"light";store_set("camp-theme",d?"dark":"light");tg.textContent=d?"☀":"☾";refresh();return}
   const vw=e.target.closest("[data-view]");if(vw){S.view=vw.dataset.view;store_set("camp-view",S.view);refresh();return}}
  if(r==="teacher")teacherClick(e);
  if(r==="hq")hqClick(e);
