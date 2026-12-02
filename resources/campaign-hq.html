@@ -692,7 +692,7 @@ async function standCard(upto){
  SHOW.overlayEl=el;await sleep(60);if(gen!==SHOW.gen)return;el.classList.add("in");await sleep(500);$$(".tvbar i",el).forEach(i=>i.style.width=i.dataset.w+"%");
  await sleep(5000);if(gen!==SHOW.gen)return;tvOff(el);await sleep(450)}
 async function playCall(r,fast){
- if(!fast&&r.round===1){try{await keyRace(r)}catch(e){}}
+ 
  const gen=SHOW.gen,st=ST_BY[r.st],ids=Object.keys(r.p).sort((a,b)=>r.p[b]-r.p[a]).slice(0,5);
  const rows=ids.map(id=>{const p=partyOf(id);return `<div class="tvrow" data-id="${id}">${dotOf(p,34)}<span class="tvn">${esc(pname(p))}</span><div class="tvbar"><i style="--c:${p?p.color:"#888"}" data-w="${Math.round(r.p[id]*100)}"></i></div><b class="tvp">${Math.round(r.p[id]*100)}%</b></div>`}).join("");
  const el=tvEl("call",`<div class="tvhead"><span class="tvtag">${r.round>=2?"HOUSE VOTE":"RACE ALERT"}</span><div class="tvst"><b>${esc(st.n)}</b><span>${r.round>=2?"State delegation · 1 vote":st.ev+" electoral votes"}</span></div></div><div class="tvrows"><div class="tvhd"><b>Projected chance of winning</b><span>pre-count odds</span></div>${rows}</div><div class="tvstamp"></div>`);
@@ -834,7 +834,7 @@ async function showPump(){
    const quick=behind>=1||r.round>=2;const el=await playCall(r,quick);if(gen!==SHOW.gen)return;
    S.showN=next;S.fresh=r.st;S.popEv=true;refresh();
    await sleep(behind>=1?700:(r.round>=2?2300:4400));if(gen!==SHOW.gen)return;tvOff(el);await sleep(behind>=1?100:(r.round>=2?250:500));
-   if(behind<1&&r.round===1&&(next===17||next===34)){try{await standCard(next)}catch(e){}if(gen!==SHOW.gen)return}
+   
    const nx=cfg.results[next];
    if(nx&&nx.round!==r.round){
     if(nx.round===2){const ev=tally(cfg.results.filter(x=>x.round===1)),fin=Object.keys(nx.p);await houseCard("first",Object.entries(ev).filter(([id])=>fin.includes(id)).sort((a,b)=>b[1]-a[1]).map(([id,v])=>({p:partyOf(id),v})),2)}
@@ -877,7 +877,7 @@ function tShowCtl(){
   b+=`<button class="btn" id="tcNext">${n===0?"First state":"Next state"} ▶</button><button class="btn ${S.tauto?"live":"ghost"}" id="tcAuto">${S.tauto?"■ Stop auto-run":"Auto-run"}</button>`;
   if(p&&p.hold)b+=`<button class="btn live" id="tcCont">Continue ▶</button>`}
  if(n>0)b+=`<button class="btn ghost" id="revReset">⟲ Reset</button>`;
- if(n<len&&!done)b+=`<button class="btn ghost" id="revAll">Reveal all</button>`;
+ {const r1n=(S.snap.cfg.results||[]).filter(x=>x.round===1).length;if(n<len&&!done)b+=`<button class="btn ghost" id="revAll">${n<r1n&&len>r1n?"Reveal all states":len>r1n?"Reveal House vote":"Reveal all"}</button>`}
  b+=`<button class="btn" id="tcReport" title="Stats and info pages only, no state-by-state calls">📰 News report</button>`;
  b+=`</div>${rcRow()}<div>`;
  return `<div class="night tshow">${b}</div><div class="pstat">${status}</div>`}
@@ -1348,7 +1348,7 @@ async function teacherClick(e){
   case"tcAuto":if(S.tauto){S.tauto=false;tDynRefresh()}else teacherAuto();return;
   case"tcCont":await adminCall("show",{kind:"continue"});await fetchState();return;
   case"revNext":await reveal(S.snap.cfg.revealed+1);return;
-  case"revAll":S.tauto=false;await reveal((S.snap.cfg.results||[]).length);return;
+  case"revAll":{S.tauto=false;const rs=S.snap.cfg.results||[],r1n=rs.filter(x=>x.round===1).length;await reveal(S.snap.cfg.revealed<r1n&&rs.length>r1n?r1n:rs.length);return}
   case"revReset":if(!confirm("Hide all results and start the count over?"))return;S.tauto=false;await reveal(0);return;
   case"openNight":window.open(location.pathname+"#/night","_blank");return;
   case"showWinner":await adminCall("show",{kind:"winner"});return;
