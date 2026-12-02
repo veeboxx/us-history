@@ -1042,8 +1042,8 @@ document.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{if(e.key==="Enter"){if(e.target.id==="codeIn")doLogin();if(e.target.id==="adminKey")$("#adminGo").click()}});
 document.addEventListener("input",async e=>{
  const t=e.target;if(R()!=="teacher"||!S.admin)return;
- if(t.dataset&&t.dataset.label&&e.type==="input"){clearTimeout(t._t);t._t=setTimeout(()=>adminCall("label",{pid:t.dataset.label,label:t.value}).catch(()=>{}),500)}
- if(t.dataset&&t.dataset.fund){clearTimeout(t._t);t._t=setTimeout(()=>adminCall("funds",{pid:t.dataset.fund,amount:+t.value}).then(fetchState).catch(()=>{}),500)}});
+ if(t.dataset&&t.dataset.label&&e.type==="input"){const row=(S.codes||[]).find(x=>x.pid===t.dataset.label);if(row)row.label=t.value;clearTimeout(t._t);t._t=setTimeout(()=>adminCall("label",{pid:t.dataset.label,label:t.value}).then(()=>toast("Saved")).catch(er=>toast("Couldn't save: "+er.message)),500)}
+ if(t.dataset&&t.dataset.fund){const row=(S.codes||[]).find(x=>x.pid===t.dataset.fund);if(row)row.funds=+t.value;clearTimeout(t._t);t._t=setTimeout(()=>adminCall("funds",{pid:t.dataset.fund,amount:+t.value}).then(fetchState).catch(er=>toast("Couldn't save: "+er.message)),500)}});
 async function doLogin(){const v=($("#codeIn").value||"").trim().toUpperCase();$("#codeErr").textContent="";if(!v){$("#codeErr").textContent="Type your code first.";return}
  try{const j=await api("POST","/login",{code:v});S.me={code:j.code,party:{...j.party,stances:{...j.party.stances},focus:[...(j.party.focus||[])]}};sset("camp-me",JSON.stringify(S.me));go("hq")}
  catch(e){$("#codeErr").textContent=e.message}}
