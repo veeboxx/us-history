@@ -26,6 +26,7 @@ h1,h2,h3{font-weight:400;margin:0}
 .ticker b{background:var(--white);color:var(--red);padding:1px 8px;border-radius:2px}
 .phases{display:flex;gap:0;margin:16px 0}
 .phases div{flex:1;font-family:var(--label);font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:9px 8px;text-align:center;background:var(--soft);color:var(--mute);border:1px solid var(--line);margin-left:-1px}
+.phases div.clk{cursor:pointer;user-select:none}.phases div.clk:hover{filter:brightness(.93);box-shadow:inset 0 -3px 0 var(--red)}.phases div.clk:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .phases div.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .phases div.past{color:var(--navy);background:var(--panel2)}
 /* layout */
@@ -709,7 +710,7 @@ function topbar(){
  const r=R();const link=(h,t)=>`<a href="#/${h}" class="${r===h?"on":""}">${t}</a>`;
  const demo=MODE==="demo"?`<div class="demo">DEMO MODE · nothing here is shared yet. Everything you try stays in this browser. Teacher key: <b>demo</b> · Team codes: <b>DEMO-1001</b> to <b>DEMO-1006</b></div>`:"";
  return `${demo}<header class="top"><div class="wrap"><a class="logo" href="#/board">Campaign HQ <i>LIVE</i></a><nav class="nav">${link("board","The Map")}${link(S.me?"hq":"home",S.me?"My Party":"Join")}${link("teacher","Teacher")}${S.admin?`<a href="#/night" target="_blank">Election Night</a>`:""}<button class="themebtn" data-theme-toggle title="Switch dark/light" aria-label="Switch dark or light">${isDark()?"☀":"☾"}</button></nav></div></header>`}
-function phaseBar(){const P=[["platform","1 · Build platform"],["campaign","2 · Campaign"],["election","3 · Election night"],["done","4 · Debrief"]];const i=P.findIndex(p=>p[0]===S.snap.cfg.phase);return `<div class="phases">${P.map((p,k)=>`<div class="${k===i?"on":k<i?"past":""}">${p[1]}</div>`).join("")}</div>`}
+function phaseBar(){const P=[["platform","1 · Build platform"],["campaign","2 · Campaign"],["election","3 · Election night"],["done","4 · Debrief"]];const i=P.findIndex(p=>p[0]===S.snap.cfg.phase);return `<div class="phases">${P.map((p,k)=>`<div class="${k===i?"on":k<i?"past":""}${S.admin?" clk":""}"${S.admin?` data-phase="${p[0]}" role="button" tabindex="0" title="Switch to this phase"`:""}>${p[1]}</div>`).join("")}</div>`}
 function eventBar(){const e=EVENTS.find(x=>x.id===S.snap.cfg.event);return e?`<div class="ticker"><div class="wrap"><b>BREAKING</b><span>${e.icon} ${esc(e.name)} — ${esc(e.desc)}</span></div></div>`:""}
 
 /* ===== render dispatcher ===== */
@@ -1000,7 +1001,7 @@ async function teacherClick(e){
  const T=e.target.closest.bind(e.target);let b;
  try{
  if(b=T("[data-ttab]")){S.teacherTab=b.dataset.ttab;if(S.teacherTab==="codes")await loadCodes();$$("[data-ttab]").forEach(x=>x.classList.toggle("on",x===b));$("#tDyn").innerHTML=teacherDyn();afterRender();return}
- if(b=T("[data-phase]")){await adminCall("phase",{phase:b.dataset.phase});await fetchState();return}
+ if(b=T("[data-phase]")){await setPhase(b.dataset.phase);return}
  if(b=T("[data-event]")){await adminCall("event",{event:b.dataset.event||null});await fetchState();return}
  if(b=T("[data-score]")){await adminCall("score",{id:b.dataset.score,score:+b.dataset.n});await fetchState();return}
  if(b=T("[data-copy]")){try{await navigator.clipboard.writeText(b.dataset.copy);toast("Copied "+b.dataset.copy)}catch(err){toast(b.dataset.copy)}return}
@@ -1030,16 +1031,20 @@ function startAuto(ms){S.auto=true;const step=async()=>{if(!S.auto)return;const 
  step()}
 async function reveal(n){const max=(S.snap.cfg.results||[]).length;n=clamp(n,0,max);await adminCall("reveal",{n});S.fresh=S.snap.cfg.results&&S.snap.cfg.results[n-1]?S.snap.cfg.results[n-1].st:null;await fetchState()}
 
+async function setPhase(ph){const cur=S.snap.cfg.phase;if(ph===cur)return;const order=["platform","campaign","election","done"];
+ if((ph==="platform"||ph==="campaign")&&S.snap.cfg.results&&!confirm("Going back to this phase clears the election results. Continue?"))return;
+ try{await adminCall("phase",{phase:ph});await fetchState();if(R()==="teacher"){const t=$("#tDyn");if(t&&!(document.activeElement&&t.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))t.innerHTML=teacherDyn()}}catch(er){toast("Couldn't change phase: "+er.message)}}
 /* ===== events & boot ===== */
 document.addEventListener("click",e=>{
  const r=R();
  if(r==="board"){const t=e.target.closest("[data-st]");if(t){S.sel=t.dataset.st;S.tab="state";refresh();return}const tb=e.target.closest("[data-tab]");if(tb){S.tab=tb.dataset.tab;refresh();return}
   const tg=e.target.closest("[data-theme-toggle]");if(tg){const d=!isDark();document.documentElement.dataset.theme=d?"dark":"light";store_set("camp-theme",d?"dark":"light");tg.textContent=d?"☀":"☾";refresh();return}
   const vw=e.target.closest("[data-view]");if(vw){S.view=vw.dataset.view;store_set("camp-view",S.view);refresh();return}}
+ {const ph=e.target.closest(".phases [data-phase]");if(ph&&S.admin){setPhase(ph.dataset.phase);return}}
  if(r==="teacher")teacherClick(e);
  if(r==="hq")hqClick(e);
  if(r==="home"||!r){if(e.target.id==="codeGo")doLogin()}});
-document.addEventListener("keydown",e=>{if(e.key==="Enter"){if(e.target.id==="codeIn")doLogin();if(e.target.id==="adminKey")$("#adminGo").click()}});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".phases .clk")){e.preventDefault();setPhase(e.target.dataset.phase);return}if(e.key==="Enter"){if(e.target.id==="codeIn")doLogin();if(e.target.id==="adminKey")$("#adminGo").click()}});
 document.addEventListener("input",async e=>{
  const t=e.target;if(R()!=="teacher"||!S.admin)return;
  if(t.dataset&&t.dataset.label&&e.type==="input"){const row=(S.codes||[]).find(x=>x.pid===t.dataset.label);if(row)row.label=t.value;clearTimeout(t._t);t._t=setTimeout(()=>adminCall("label",{pid:t.dataset.label,label:t.value}).then(()=>toast("Saved")).catch(er=>toast("Couldn't save: "+er.message)),500)}
