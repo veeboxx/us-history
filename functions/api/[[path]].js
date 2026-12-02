@@ -23,8 +23,10 @@ function makeApi(store,adminKey){
   await store.put("party:"+p.id,p);return p}
  async function newCode(pid,label,fixed){let code=fixed;if(!code||(await store.get("code:"+code))){for(let i=0;i<20;i++){code=makeCode();if(!(await store.get("code:"+code)))break}}
   await store.put("code:"+code,{pid,label});return code}
- const pub=(p,pcs)=>{const mine=pcs.filter(x=>x.pid===p.id);return {id:p.id,label:p.label,name:p.name,color:p.color,emoji:p.emoji,slogan:p.slogan,stances:p.stances,focus:p.focus,funds:p.funds,spent:mine.reduce((s,x)=>s+x.cost,0),pieces:mine.map(x=>({id:x.id,type:x.type,issue:x.issue,text:x.text,score:x.score,hasImg:!!x.hasImg,cost:x.cost}))}};
- async function snapshot(){const [cfg,ps,pcs]=await Promise.all([getCfg(),partiesList(),pieces()]);return {cfg,parties:ps.map(p=>pub(p,pcs)),ts:Date.now()}}
+ const voteCfg=cfg=>{const v=(cfg&&cfg.voting)||{};const w=+v.w;return {on:!!v.on,w:[1,1.5,2].includes(w)?w:1,blocked:Array.isArray(v.blocked)?v.blocked:[]}};
+ const effScore=(pc,v)=>{const vs=Object.values(pc.votes||{}),t=pc.score;if(!v.on)return t==null?null:t;let sum=vs.reduce((a,b)=>a+b,0),den=vs.length;if(t!=null){sum+=v.w*t;den+=v.w}return den?Math.round(sum/den*100)/100:null};
+ const pub=(p,pcs,cfg)=>{const v=voteCfg(cfg),mine=pcs.filter(x=>x.pid===p.id);return {id:p.id,label:p.label,name:p.name,color:p.color,emoji:p.emoji,slogan:p.slogan,stances:p.stances,focus:p.focus,funds:p.funds,spent:mine.reduce((s,x)=>s+x.cost,0),pieces:mine.map(x=>{const vs=Object.values(x.votes||{});return {id:x.id,type:x.type,issue:x.issue,text:x.text,score:effScore(x,v),tscore:x.score==null?null:x.score,nv:vs.length,avg:vs.length?Math.round(vs.reduce((a,b)=>a+b,0)/vs.length*100)/100:null,hasImg:!!x.hasImg,cost:x.cost}})}};
+ async function snapshot(){const [cfg,ps,pcs,pump]=await Promise.all([getCfg(),partiesList(),pieces(),store.get("pump")]);return {cfg,parties:ps.map(p=>pub(p,pcs,cfg)),pump:pump||null,ts:Date.now()}}
  function cleanParty(inp,cfg,old){
   const p={...old};
   if("name" in inp)p.name=clampStr(inp.name,28);
@@ -48,7 +50,8 @@ function makeApi(store,adminKey){
   if(a==="funds"){const amt=Math.max(0,Math.min(99,parseInt(b.amount,10)||0));const ps=await partiesList();for(const p of ps){if(b.pid==="all"||b.pid===p.id){p.funds=b.add?p.funds+amt:amt;await store.put("party:"+p.id,p)}}return J(200,{ok:true})}
   if(a==="score"){const pc=await store.get("piece:"+b.id);if(!pc)return J(404,{error:"no piece"});const s=b.score===null?null:Math.max(0,Math.min(5,parseInt(b.score,10)||0));pc.score=s;await store.put("piece:"+pc.id,pc);return J(200,{ok:true})}
   if(a==="results"){if(!Array.isArray(b.results))return J(400,{error:"no results"});cfg.results=b.results.slice(0,260);cfg.revealed=0;cfg.phase="election";cfg.show=null;{const ch={};if(b.chances&&typeof b.chances==="object")for(const k of Object.keys(b.chances).slice(0,20)){const v=+b.chances[k];if(isFinite(v))ch[String(k).slice(0,12)]=Math.max(0,Math.min(1,v))}cfg.chances=ch}await store.put("cfg",cfg);return J(200,{cfg})}
-  if(a==="show"){if(!["intro","winner"].includes(b.kind))return J(400,{error:"bad kind"});cfg.show={kind:b.kind,ts:Date.now()};await store.put("cfg",cfg);return J(200,{cfg})}
+  if(a==="pump"){await store.put("pump",{busy:!!b.busy,n:Math.max(0,parseInt(b.n,10)||0),hold:b.hold==="first"||b.hold==="again"?b.hold:null,ts:Date.now()});return J(200,{ok:true})}
+  if(a==="show"){if(!["intro","winner","continue","report"].includes(b.kind))return J(400,{error:"bad kind"});cfg.show={kind:b.kind,ts:Date.now()};await store.put("cfg",cfg);return J(200,{cfg})}
   if(a==="reveal"){const len=(cfg.results||[]).length;cfg.revealed=Math.max(0,Math.min(len,parseInt(b.n,10)||0));cfg.phase=(len&&cfg.revealed>=len)?"done":"election";await store.put("cfg",cfg);return J(200,{cfg})}
   if(a==="delete_party"){const p=await store.get("party:"+b.pid);if(!p)return J(404,{error:"no party"});for(const r of await store.list("code:"))if(r.v.pid===p.id)await store.del(r.k);for(const x of await pieces())if(x.pid===p.id){await store.del("piece:"+x.id);await store.del("img:"+x.id)}await store.del("party:"+p.id);return J(200,{ok:true})}
   if(a==="seed"){ // practice parties so the board has something on it
@@ -66,6 +69,19 @@ function makeApi(store,adminKey){
    const have=(await store.list("code:PRACTICE-")).length;
    for(let k=0;k<n;k++){const d=demo[(have+k)%demo.length],num=have+k+1;const p=await newParty("Practice "+num);const used=(await partiesList()).filter(x=>x.id!==p.id);p.name=d[0];p.emoji=used.some(x=>x.emoji===d[1])?SYMBOLS.find(s=>!used.some(x=>x.emoji===s)):d[1];p.stances=d[2];p.focus=d[3];p.funds=6;await store.put("party:"+p.id,p);await newCode(p.id,p.label,"PRACTICE-"+num)}
    return J(200,{ok:true})}
+  if(a==="seed_ads"){ // made-up ads on the practice parties, so scoring and odds can be tested
+   const per=Math.max(1,Math.min(4,parseInt(b.per,10)||2)),scored=!!b.scored;
+   const LINES={imm:"Our borders and our welcome both matter. Here is a plan that does both.",abo:"This is a personal decision, and we trust people to make it with their families.",gun:"Safe streets and respected rights belong together. Our plan protects both.",hea:"Nobody should choose between a doctor visit and groceries. We are fixing that.",cli:"The weather is changing, and so is the economy. We are building what comes next.",pol:"Trust in government has to be earned back, and we are ready to earn it.",tax:"Your paycheck should work for you first. Here is what we would change.",edu:"Every kid in every town deserves a great school. Here is how we get there."};
+   const kinds=["ad","button","shirt"],ps=await partiesList(),pcs=await pieces();let made=0;
+   for(const r of await store.list("code:PRACTICE-")){const p=ps.find(x=>x.id===r.v.pid);if(!p)continue;
+    const mine=pcs.filter(x=>x.pid===p.id);let spent=mine.reduce((s,x)=>s+x.cost,0),have=mine.length;
+    const iss=(p.focus&&p.focus.length?p.focus:ISSUE_IDS).slice();
+    for(let k=0;k<per;k++){const type=kinds[(made+k)%3],t=PIECE_TYPES[type];if(have>=12||spent+t.cost>p.funds)break;
+     const issue=iss[k%iss.length],id="pc"+rid(7);const pc={id,pid:p.id,type,issue,text:LINES[issue],score:scored?1+Math.floor(Math.random()*5):null,cost:t.cost,hasImg:false,test:true,created:Date.now()};
+     await store.put("piece:"+id,pc);spent+=t.cost;have++;made++}}
+   return J(200,{ok:true,made})}
+  if(a==="clear_test_ads"){let n=0;for(const x of await pieces())if(x.test){await store.del("piece:"+x.id);n++}return J(200,{ok:true,removed:n})}
+  if(a==="voting"){const v=cfg.voting||{on:false,w:1,blocked:[]};if(b.on!==undefined)v.on=!!b.on;if(b.w!==undefined){const w=+b.w;v.w=[1,1.5,2].includes(w)?w:1}if(b.toggle){const i=(v.blocked=v.blocked||[]).indexOf(b.toggle);if(i>=0)v.blocked.splice(i,1);else v.blocked.push(b.toggle)}if(b.allow==="all")v.blocked=[];cfg.voting=v;await store.put("cfg",cfg);return J(200,{cfg})}
   if(a==="reset"){
    if(b.scope==="election"){cfg.results=null;cfg.revealed=0;cfg.phase="campaign";await store.put("cfg",cfg)}
    else if(b.scope==="all"){for(const pre of ["party:","code:","piece:","img:"])for(const r of await store.list(pre))await store.del(r.k);await store.del("cfg");await store.del("counter")}
@@ -76,7 +92,7 @@ function makeApi(store,adminKey){
   if(path==="/ping")return J(200,{ok:true,mode:store.mode||"live"});
   if(path==="/state"&&method==="GET")return J(200,await snapshot());
   if(path.startsWith("/img/")&&method==="GET"){const d=await store.get("img:"+path.slice(5));return d?J(200,{img:d}):J(404,{error:"none"})}
-  if(path==="/login"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"That code isn't right. Check it and try again."});const pcs=await pieces();return J(200,{code:r.code,party:pub(r.p,pcs)})}
+  if(path==="/login"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"That code isn't right. Check it and try again."});const pcs=await pieces();return J(200,{code:r.code,party:pub(r.p,pcs,await getCfg())})}
   const cfg=await getCfg();
   if(path==="/party"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});if(cfg.phase==="election"||cfg.phase==="done")return J(403,{error:"The election has started. Everything is locked."});const p=cleanParty(body.party||{},cfg,r.p);const others=(await partiesList()).filter(x=>x.id!==p.id&&isClaimed(x));if(others.some(x=>x.color===p.color))return J(409,{error:"Another party already has that color.",taken:"color"});if(p.emoji!=="★"&&others.some(x=>x.emoji===p.emoji))return J(409,{error:"Another party already has that symbol.",taken:"emoji"});await store.put("party:"+p.id,p);return J(200,{ok:true})}
   if(path==="/piece"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});if(cfg.phase!=="campaign")return J(403,{error:"Campaign pieces open during the Campaign phase."});
@@ -87,6 +103,10 @@ function makeApi(store,adminKey){
    let img=null;if(typeof inp.img==="string"&&inp.img.startsWith("data:image/")){if(inp.img.length>220000)return J(413,{error:"Image too large."});img=inp.img}
    const id="pc"+rid(7);const pc={id,pid:r.p.id,type:inp.type,issue:inp.issue,text,score:null,cost:t.cost,hasImg:!!img,created:Date.now()};
    await store.put("piece:"+id,pc);if(img)await store.put("img:"+id,img);return J(200,{piece:pc})}
+  if(path==="/myvotes"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});const out={};for(const x of await pieces())if(x.votes&&x.votes[r.p.id])out[x.id]=x.votes[r.p.id];return J(200,{votes:out})}
+  if(path==="/vote"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});const v=voteCfg(cfg);if(!v.on)return J(403,{error:"Voting isn't open right now."});if(cfg.phase!=="campaign")return J(403,{error:"Voting is open during the Campaign phase."});if(v.blocked.includes(r.p.id))return J(403,{error:"Your teacher hasn't opened voting for your team."});
+   const pc=await store.get("piece:"+clampStr(body.id,20));if(!pc)return J(404,{error:"That piece is gone."});if(pc.pid===r.p.id)return J(403,{error:"You can't vote on your own campaign."});const s=parseInt(body.score,10);if(!(s>=1&&s<=5))return J(400,{error:"Pick 1 to 5."});
+   pc.votes=pc.votes||{};pc.votes[r.p.id]=s;await store.put("piece:"+pc.id,pc);return J(200,{ok:true})}
   if(path==="/piece/delete"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});if(cfg.phase!=="campaign")return J(403,{error:"Locked."});const pc=await store.get("piece:"+body.id);if(!pc||pc.pid!==r.p.id)return J(404,{error:"Not found."});await store.del("piece:"+pc.id);await store.del("img:"+pc.id);return J(200,{ok:true})}
   if(path==="/admin"&&method==="POST")return admin(body);
   return J(404,{error:"not found"})}

@@ -171,8 +171,8 @@ table.tb td{padding:7px 8px;border-bottom:1px solid var(--line2);vertical-align:
 .tv{position:fixed;z-index:200;font-family:var(--body)}
 .tv.out{opacity:0;transition:opacity .4s,transform .4s}
 .tvdot{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid #fff;flex:none;line-height:1;box-shadow:0 2px 8px #0004}
-.tv.call{left:50%;bottom:0;width:min(1060px,96vw);transform:translate(-50%,115%);background:#0b1020;color:#fff;border-radius:10px 10px 0 0;padding:18px 24px 20px;display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:8px 28px;box-shadow:0 -10px 50px #000a;border-top:6px solid;border-image:linear-gradient(90deg,#0a5f9c,#8b3fc7,#cf0a2a) 1;transition:transform .55s cubic-bezier(.2,.9,.25,1)}
-.tv.call.in{transform:translate(-50%,0)}.tv.call.out{transform:translate(-50%,115%);opacity:1}
+.tv.call,.tv.key,.tv.stand{left:50%;bottom:0;width:min(1060px,96vw);transform:translate(-50%,115%);background:#0b1020;color:#fff;border-radius:10px 10px 0 0;padding:18px 24px 20px;display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:8px 28px;box-shadow:0 -10px 50px #000a;border-top:6px solid;border-image:linear-gradient(90deg,#0a5f9c,#8b3fc7,#cf0a2a) 1;transition:transform .55s cubic-bezier(.2,.9,.25,1)}
+.tv.call.in,.tv.key.in,.tv.stand.in{transform:translate(-50%,0)}.tv.call.out,.tv.key.out,.tv.stand.out{transform:translate(-50%,115%);opacity:1}
 .tvtag{display:inline-block;font-family:var(--label);font-size:12px;letter-spacing:.14em;background:#cf0a2a;color:#fff;padding:5px 12px;border-radius:2px;animation:blink 1.4s infinite}
 .tvtag.win{animation:none;transform:scale(1.04)}
 .tvst b{display:block;font-family:var(--display);font-weight:400;font-size:52px;line-height:1.02;margin-top:10px}
@@ -329,6 +329,48 @@ html[data-theme=dark] .dot{border-color:var(--ink)}
 .themebtn{background:#ffffff26;color:#fff;border:0;border-radius:5px;font-size:17px;width:38px;height:34px;margin-left:6px}
 .themebtn:hover{background:#ffffff4d}
 @media print{html[data-theme=dark]{--bg:#fff;--ink:#000}}
+
+.tshow{margin-top:10px}.pstat{margin-top:12px;font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:flex-start}.pdot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:5px;background:#999}.pdot.on{background:var(--ok)}.pdot.hold{background:#f0a020;animation:pdp 1s infinite}.pdot.off{background:var(--red)}@keyframes pdp{50%{opacity:.35}}
+
+/* key-race spotlight + where-things-stand */
+.tv.key,.tv.stand{grid-template-columns:minmax(220px,300px) minmax(0,1fr)}
+.tv.key .tvtag{background:#f0a020;color:#0b1020}
+.tv.key .tvst small{display:block;margin-top:10px;font-size:15px;color:#c9d6f2;line-height:1.35}
+.kiss{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.kis{display:grid;grid-template-columns:minmax(150px,210px) 1fr;gap:14px;align-items:center}
+.kis b{font-family:var(--label);font-size:16px;letter-spacing:.02em;display:block}.kis b i{font-style:normal;margin-right:6px}
+.kis small{display:block;color:#9fb2d6;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.ktrack{position:relative;height:34px}.ktrack:before{content:"";position:absolute;left:0;right:0;top:16px;height:3px;background:#2a3858;border-radius:2px}
+.ktick{position:absolute;top:3px;width:3px;height:28px;background:#fff;border-radius:2px;transform:translateX(-50%);box-shadow:0 0 0 2px #ffffff30}
+.ktick:after{content:"STATE";position:absolute;top:-13px;left:50%;transform:translateX(-50%);font:700 9px var(--label);letter-spacing:.1em;color:#fff;opacity:.8}
+.kdot{position:absolute;top:5px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;border:2px solid #0b1020;box-shadow:0 0 0 1px #ffffff55;animation:kpop .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes kpop{from{transform:translateX(-50%) scale(0)}}
+.kends{display:flex;justify-content:space-between;color:#7f93bb;font:600 10px var(--label);letter-spacing:.08em;text-transform:uppercase;margin-top:-2px}
+.kleg{grid-column:1/-1;display:flex;gap:16px;flex-wrap:wrap;color:#9fb2d6;font-size:13px;margin-top:2px}.kleg span{display:inline-flex;align-items:center;gap:6px}
+.sbars{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.sb{display:grid;grid-template-columns:34px minmax(110px,190px) 1fr 70px;gap:12px;align-items:center}
+.sb .tvbar{position:relative}.sb .tvbar u{position:absolute;top:-4px;bottom:-4px;width:3px;background:#fff;left:50.14%}.sb b{font-family:var(--display);font-weight:400;font-size:30px;text-align:right}
+.tv.stand .tvst b{font-size:44px}
+
+.tv.report{background:radial-gradient(ellipse at 50% 0%,#17335f,#0a1020 70%);color:#fff}
+.tv.report h1{font-size:clamp(36px,6vw,78px)}.tv.report .rw{background:linear-gradient(90deg,#6db2ff,#ff5470);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rpage{animation:rpin .6s both}@keyframes rpin{from{opacity:0;transform:translateY(18px)}}
+.rsub{color:#b9c8e6;font-size:20px;margin:14px auto 10px;max-width:760px}.rbig{margin:18px 0;display:flex;justify-content:center}.rq{display:block;font-family:var(--display);font-size:28px;color:#ffd978;margin-top:8px}
+.rtab{display:flex;flex-direction:column;gap:10px;max-width:900px;margin:18px auto 6px;text-align:left}
+.rr{display:flex;align-items:center;gap:16px;background:#ffffff10;border-radius:8px;padding:12px 18px;opacity:0;transform:translateX(-30px);animation:irin .6s var(--d) forwards;flex-wrap:wrap}
+.rr b{font-family:var(--label);font-size:22px;min-width:160px;letter-spacing:.02em}.rr span{color:#c9d6f2;font-size:18px}.rr em{font-style:normal;margin-left:auto;font-family:var(--label);letter-spacing:.06em;text-transform:uppercase;font-size:15px}
+.rr em.up{color:#4fd98a}.rr em.dn{color:#ff7a90}.rr em.mid{color:#ffd978}
+.rr.ad{display:grid;grid-template-columns:44px 170px 1fr auto;gap:6px 14px}.rr.ad q{grid-column:2/-1;color:#dce6fb;font-size:16px;quotes:none}
+.rtab.iss .rr{flex-wrap:nowrap}.rtab.iss .rr b{min-width:250px;font-size:19px}.rtab.iss .ibar{flex:1;height:18px}.rtab.iss .rr span{min-width:140px;text-align:right;font-size:15px}
+.chipv{display:inline-flex;align-items:center;gap:6px;background:#ffffff15;border-radius:99px;padding:3px 12px 3px 4px}
+.rstat{display:flex;gap:40px;justify-content:center;margin:20px 0}.rstat div{text-align:center}.rstat b{font-family:var(--display);font-weight:400;font-size:64px;display:block;line-height:1}.rstat span{font-family:var(--label);letter-spacing:.14em;text-transform:uppercase;color:#9fb2d6;font-size:13px}
+.rdots{display:flex;gap:8px;justify-content:center;margin:26px 0 6px}.rdots i{width:9px;height:9px;border-radius:50%;background:#ffffff30}.rdots i.on{background:#fff;transform:scale(1.3)}.rdots i.past{background:#ffffff80}
+.tv.report .click{color:#7f93bb;font-size:13px;margin-top:6px}
+
+.vparty{display:flex;flex-wrap:wrap;gap:8px}.vp{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:2px solid var(--line);background:var(--soft);color:var(--ink);border-radius:99px;font:600 14px var(--body);cursor:pointer}
+.vp .dt{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px}.vp em{font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ok)}
+.vp.ok{border-color:var(--pc)}.vp.no{opacity:.6}.vp.no em{color:var(--red)}.vp:hover{filter:brightness(.96)}
+.vline{padding:0 11px 11px;font-size:13px;color:var(--mute)}.vline b{color:var(--ink)}
 </style></head><body><div id="app"></div><div id="slips" class="slips"></div>
 <script>const ISSUES=[
 {id:"imm",icon:"🛂",name:"Immigration & the border",q:"What should the country do about immigration?",
@@ -407,8 +449,10 @@ function makeApi(store,adminKey){
   await store.put("party:"+p.id,p);return p}
  async function newCode(pid,label,fixed){let code=fixed;if(!code||(await store.get("code:"+code))){for(let i=0;i<20;i++){code=makeCode();if(!(await store.get("code:"+code)))break}}
   await store.put("code:"+code,{pid,label});return code}
- const pub=(p,pcs)=>{const mine=pcs.filter(x=>x.pid===p.id);return {id:p.id,label:p.label,name:p.name,color:p.color,emoji:p.emoji,slogan:p.slogan,stances:p.stances,focus:p.focus,funds:p.funds,spent:mine.reduce((s,x)=>s+x.cost,0),pieces:mine.map(x=>({id:x.id,type:x.type,issue:x.issue,text:x.text,score:x.score,hasImg:!!x.hasImg,cost:x.cost}))}};
- async function snapshot(){const [cfg,ps,pcs]=await Promise.all([getCfg(),partiesList(),pieces()]);return {cfg,parties:ps.map(p=>pub(p,pcs)),ts:Date.now()}}
+ const voteCfg=cfg=>{const v=(cfg&&cfg.voting)||{};const w=+v.w;return {on:!!v.on,w:[1,1.5,2].includes(w)?w:1,blocked:Array.isArray(v.blocked)?v.blocked:[]}};
+ const effScore=(pc,v)=>{const vs=Object.values(pc.votes||{}),t=pc.score;if(!v.on)return t==null?null:t;let sum=vs.reduce((a,b)=>a+b,0),den=vs.length;if(t!=null){sum+=v.w*t;den+=v.w}return den?Math.round(sum/den*100)/100:null};
+ const pub=(p,pcs,cfg)=>{const v=voteCfg(cfg),mine=pcs.filter(x=>x.pid===p.id);return {id:p.id,label:p.label,name:p.name,color:p.color,emoji:p.emoji,slogan:p.slogan,stances:p.stances,focus:p.focus,funds:p.funds,spent:mine.reduce((s,x)=>s+x.cost,0),pieces:mine.map(x=>{const vs=Object.values(x.votes||{});return {id:x.id,type:x.type,issue:x.issue,text:x.text,score:effScore(x,v),tscore:x.score==null?null:x.score,nv:vs.length,avg:vs.length?Math.round(vs.reduce((a,b)=>a+b,0)/vs.length*100)/100:null,hasImg:!!x.hasImg,cost:x.cost}})}};
+ async function snapshot(){const [cfg,ps,pcs,pump]=await Promise.all([getCfg(),partiesList(),pieces(),store.get("pump")]);return {cfg,parties:ps.map(p=>pub(p,pcs,cfg)),pump:pump||null,ts:Date.now()}}
  function cleanParty(inp,cfg,old){
   const p={...old};
   if("name" in inp)p.name=clampStr(inp.name,28);
@@ -432,7 +476,8 @@ function makeApi(store,adminKey){
   if(a==="funds"){const amt=Math.max(0,Math.min(99,parseInt(b.amount,10)||0));const ps=await partiesList();for(const p of ps){if(b.pid==="all"||b.pid===p.id){p.funds=b.add?p.funds+amt:amt;await store.put("party:"+p.id,p)}}return J(200,{ok:true})}
   if(a==="score"){const pc=await store.get("piece:"+b.id);if(!pc)return J(404,{error:"no piece"});const s=b.score===null?null:Math.max(0,Math.min(5,parseInt(b.score,10)||0));pc.score=s;await store.put("piece:"+pc.id,pc);return J(200,{ok:true})}
   if(a==="results"){if(!Array.isArray(b.results))return J(400,{error:"no results"});cfg.results=b.results.slice(0,260);cfg.revealed=0;cfg.phase="election";cfg.show=null;{const ch={};if(b.chances&&typeof b.chances==="object")for(const k of Object.keys(b.chances).slice(0,20)){const v=+b.chances[k];if(isFinite(v))ch[String(k).slice(0,12)]=Math.max(0,Math.min(1,v))}cfg.chances=ch}await store.put("cfg",cfg);return J(200,{cfg})}
-  if(a==="show"){if(!["intro","winner"].includes(b.kind))return J(400,{error:"bad kind"});cfg.show={kind:b.kind,ts:Date.now()};await store.put("cfg",cfg);return J(200,{cfg})}
+  if(a==="pump"){await store.put("pump",{busy:!!b.busy,n:Math.max(0,parseInt(b.n,10)||0),hold:b.hold==="first"||b.hold==="again"?b.hold:null,ts:Date.now()});return J(200,{ok:true})}
+  if(a==="show"){if(!["intro","winner","continue","report"].includes(b.kind))return J(400,{error:"bad kind"});cfg.show={kind:b.kind,ts:Date.now()};await store.put("cfg",cfg);return J(200,{cfg})}
   if(a==="reveal"){const len=(cfg.results||[]).length;cfg.revealed=Math.max(0,Math.min(len,parseInt(b.n,10)||0));cfg.phase=(len&&cfg.revealed>=len)?"done":"election";await store.put("cfg",cfg);return J(200,{cfg})}
   if(a==="delete_party"){const p=await store.get("party:"+b.pid);if(!p)return J(404,{error:"no party"});for(const r of await store.list("code:"))if(r.v.pid===p.id)await store.del(r.k);for(const x of await pieces())if(x.pid===p.id){await store.del("piece:"+x.id);await store.del("img:"+x.id)}await store.del("party:"+p.id);return J(200,{ok:true})}
   if(a==="seed"){ // practice parties so the board has something on it
@@ -450,6 +495,19 @@ function makeApi(store,adminKey){
    const have=(await store.list("code:PRACTICE-")).length;
    for(let k=0;k<n;k++){const d=demo[(have+k)%demo.length],num=have+k+1;const p=await newParty("Practice "+num);const used=(await partiesList()).filter(x=>x.id!==p.id);p.name=d[0];p.emoji=used.some(x=>x.emoji===d[1])?SYMBOLS.find(s=>!used.some(x=>x.emoji===s)):d[1];p.stances=d[2];p.focus=d[3];p.funds=6;await store.put("party:"+p.id,p);await newCode(p.id,p.label,"PRACTICE-"+num)}
    return J(200,{ok:true})}
+  if(a==="seed_ads"){ // made-up ads on the practice parties, so scoring and odds can be tested
+   const per=Math.max(1,Math.min(4,parseInt(b.per,10)||2)),scored=!!b.scored;
+   const LINES={imm:"Our borders and our welcome both matter. Here is a plan that does both.",abo:"This is a personal decision, and we trust people to make it with their families.",gun:"Safe streets and respected rights belong together. Our plan protects both.",hea:"Nobody should choose between a doctor visit and groceries. We are fixing that.",cli:"The weather is changing, and so is the economy. We are building what comes next.",pol:"Trust in government has to be earned back, and we are ready to earn it.",tax:"Your paycheck should work for you first. Here is what we would change.",edu:"Every kid in every town deserves a great school. Here is how we get there."};
+   const kinds=["ad","button","shirt"],ps=await partiesList(),pcs=await pieces();let made=0;
+   for(const r of await store.list("code:PRACTICE-")){const p=ps.find(x=>x.id===r.v.pid);if(!p)continue;
+    const mine=pcs.filter(x=>x.pid===p.id);let spent=mine.reduce((s,x)=>s+x.cost,0),have=mine.length;
+    const iss=(p.focus&&p.focus.length?p.focus:ISSUE_IDS).slice();
+    for(let k=0;k<per;k++){const type=kinds[(made+k)%3],t=PIECE_TYPES[type];if(have>=12||spent+t.cost>p.funds)break;
+     const issue=iss[k%iss.length],id="pc"+rid(7);const pc={id,pid:p.id,type,issue,text:LINES[issue],score:scored?1+Math.floor(Math.random()*5):null,cost:t.cost,hasImg:false,test:true,created:Date.now()};
+     await store.put("piece:"+id,pc);spent+=t.cost;have++;made++}}
+   return J(200,{ok:true,made})}
+  if(a==="clear_test_ads"){let n=0;for(const x of await pieces())if(x.test){await store.del("piece:"+x.id);n++}return J(200,{ok:true,removed:n})}
+  if(a==="voting"){const v=cfg.voting||{on:false,w:1,blocked:[]};if(b.on!==undefined)v.on=!!b.on;if(b.w!==undefined){const w=+b.w;v.w=[1,1.5,2].includes(w)?w:1}if(b.toggle){const i=(v.blocked=v.blocked||[]).indexOf(b.toggle);if(i>=0)v.blocked.splice(i,1);else v.blocked.push(b.toggle)}if(b.allow==="all")v.blocked=[];cfg.voting=v;await store.put("cfg",cfg);return J(200,{cfg})}
   if(a==="reset"){
    if(b.scope==="election"){cfg.results=null;cfg.revealed=0;cfg.phase="campaign";await store.put("cfg",cfg)}
    else if(b.scope==="all"){for(const pre of ["party:","code:","piece:","img:"])for(const r of await store.list(pre))await store.del(r.k);await store.del("cfg");await store.del("counter")}
@@ -460,7 +518,7 @@ function makeApi(store,adminKey){
   if(path==="/ping")return J(200,{ok:true,mode:store.mode||"live"});
   if(path==="/state"&&method==="GET")return J(200,await snapshot());
   if(path.startsWith("/img/")&&method==="GET"){const d=await store.get("img:"+path.slice(5));return d?J(200,{img:d}):J(404,{error:"none"})}
-  if(path==="/login"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"That code isn't right. Check it and try again."});const pcs=await pieces();return J(200,{code:r.code,party:pub(r.p,pcs)})}
+  if(path==="/login"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"That code isn't right. Check it and try again."});const pcs=await pieces();return J(200,{code:r.code,party:pub(r.p,pcs,await getCfg())})}
   const cfg=await getCfg();
   if(path==="/party"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});if(cfg.phase==="election"||cfg.phase==="done")return J(403,{error:"The election has started. Everything is locked."});const p=cleanParty(body.party||{},cfg,r.p);const others=(await partiesList()).filter(x=>x.id!==p.id&&isClaimed(x));if(others.some(x=>x.color===p.color))return J(409,{error:"Another party already has that color.",taken:"color"});if(p.emoji!=="★"&&others.some(x=>x.emoji===p.emoji))return J(409,{error:"Another party already has that symbol.",taken:"emoji"});await store.put("party:"+p.id,p);return J(200,{ok:true})}
   if(path==="/piece"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});if(cfg.phase!=="campaign")return J(403,{error:"Campaign pieces open during the Campaign phase."});
@@ -471,6 +529,10 @@ function makeApi(store,adminKey){
    let img=null;if(typeof inp.img==="string"&&inp.img.startsWith("data:image/")){if(inp.img.length>220000)return J(413,{error:"Image too large."});img=inp.img}
    const id="pc"+rid(7);const pc={id,pid:r.p.id,type:inp.type,issue:inp.issue,text,score:null,cost:t.cost,hasImg:!!img,created:Date.now()};
    await store.put("piece:"+id,pc);if(img)await store.put("img:"+id,img);return J(200,{piece:pc})}
+  if(path==="/myvotes"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});const out={};for(const x of await pieces())if(x.votes&&x.votes[r.p.id])out[x.id]=x.votes[r.p.id];return J(200,{votes:out})}
+  if(path==="/vote"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});const v=voteCfg(cfg);if(!v.on)return J(403,{error:"Voting isn't open right now."});if(cfg.phase!=="campaign")return J(403,{error:"Voting is open during the Campaign phase."});if(v.blocked.includes(r.p.id))return J(403,{error:"Your teacher hasn't opened voting for your team."});
+   const pc=await store.get("piece:"+clampStr(body.id,20));if(!pc)return J(404,{error:"That piece is gone."});if(pc.pid===r.p.id)return J(403,{error:"You can't vote on your own campaign."});const s=parseInt(body.score,10);if(!(s>=1&&s<=5))return J(400,{error:"Pick 1 to 5."});
+   pc.votes=pc.votes||{};pc.votes[r.p.id]=s;await store.put("piece:"+pc.id,pc);return J(200,{ok:true})}
   if(path==="/piece/delete"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});if(cfg.phase!=="campaign")return J(403,{error:"Locked."});const pc=await store.get("piece:"+body.id);if(!pc||pc.pid!==r.p.id)return J(404,{error:"Not found."});await store.del("piece:"+pc.id);await store.del("img:"+pc.id);return J(200,{ok:true})}
   if(path==="/admin"&&method==="POST")return admin(body);
   return J(404,{error:"not found"})}
@@ -555,7 +617,29 @@ function tvOff(el,ms=400){if(!el)return;el.classList.add("out");setTimeout(()=>e
 function tvClear(){$$(".tv").forEach(x=>x.remove());const c=$("#confetti");if(c)c.remove()}
 function partyOf(id){return effParties().find(p=>p.id===id)}
 function dotOf(p,sz){return `<span class="tvdot" style="background:${p?p.color:"#888"};color:${p?inkOn(p.color):"#fff"};${sz?`width:${sz}px;height:${sz}px;font-size:${sz*.55}px`:""}">${esc(p?p.emoji:"★")}</span>`}
+
+const KEYPOS=n=>((n-1)/4*100).toFixed(1)+"%";
+async function keyRace(r){
+ const gen=SHOW.gen,st=ST_BY[r.st],ps=effParties(),cfg=S.snap.cfg;
+ const ids=Object.keys(r.p).sort((a,b)=>r.p[b]-r.p[a]),close=ids.length>1&&r.p[ids[0]]-r.p[ids[1]]<.08;
+ if(!(st.ev>=19||(close&&st.ev>=10)))return;
+ const o=stateOdds(st,ps,cfg),top=(o.top||[]).slice(0,3);if(!top.length)return;
+ const shown=ids.slice(0,4).map(partyOf).filter(Boolean);
+ const rows=top.map((iss,k)=>{const I=ISS_BY[iss],seen={};
+  const dots=shown.map(p=>{const pos=p.stances[iss]||3;const c=(seen[pos]=(seen[pos]||0)+1)-1;const x=(pos-1)/4*100+c*3.2;return `<span class="kdot" style="left:${Math.min(x,98).toFixed(1)}%;background:${p.color};color:${inkOn(p.color)};animation-delay:${.5+k*.25}s" title="${esc(pname(p))}">${esc(p.emoji)}</span>`}).join("");
+  return `<div class="kis"><div><b><i>${I.icon}</i>${esc(I.name)}</b><small>Voters' #${k+1} issue here</small></div><div><div class="ktrack"><span class="ktick" style="left:${KEYPOS(st.lean[iss])}"></span>${dots}</div><div class="kends"><span>Position 1</span><span>Position 5</span></div></div></div>`}).join("");
+ const el=tvEl("key",`<div class="tvhead"><span class="tvtag">${close?"TOO CLOSE TO CALL":"KEY RACE"}</span><div class="tvst"><b>${esc(st.n)}</b><span>${st.ev} electoral votes</span><small>${st.ev} votes is ${Math.round(st.ev/270*100)}% of the 270 needed to win.${close?" The top two are within a few points.":" What do voters here care about, and where does each party stand?"}</small></div></div><div class="kiss">${rows}</div><div class="kleg">${shown.map(p=>`<span>${dotOf(p,22)} ${esc(pname(p))}</span>`).join("")}<span>▮ White tick = where the state's voters lean</span></div>`);
+ SHOW.overlayEl=el;await sleep(60);if(gen!==SHOW.gen)return;el.classList.add("in");
+ await sleep(6200);if(gen!==SHOW.gen)return;tvOff(el);await sleep(450)}
+async function standCard(upto){
+ const gen=SHOW.gen,cfg=S.snap.cfg,list=cfg.results.slice(0,upto).filter(x=>x.round===1),ev=tally(list),out=538-list.reduce((s,x)=>s+ST_BY[x.st].ev,0);
+ const rows=Object.entries(ev).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([id,v])=>{const p=partyOf(id);return `<div class="sb">${dotOf(p,32)}<span class="tvn">${esc(pname(p))}</span><div class="tvbar"><i style="--c:${p?p.color:"#888"}" data-w="${Math.max(1,v/538*100).toFixed(1)}"></i><u></u></div><b>${v}</b></div>`}).join("");
+ const lead=Object.entries(ev).sort((a,b)=>b[1]-a[1])[0],need=lead?270-lead[1]:270;
+ const el=tvEl("stand",`<div class="tvhead"><span class="tvtag">WHERE THINGS STAND</span><div class="tvst"><b>${list.length} of 51</b><span>${out} electoral votes still out</span><small>${lead?`${esc(pname(partyOf(lead[0])))} leads with ${lead[1]} and needs ${Math.max(0,need)} more to reach 270.`:""} The white line is 270.</small></div></div><div class="sbars">${rows}</div>`);
+ SHOW.overlayEl=el;await sleep(60);if(gen!==SHOW.gen)return;el.classList.add("in");await sleep(500);$$(".tvbar i",el).forEach(i=>i.style.width=i.dataset.w+"%");
+ await sleep(5000);if(gen!==SHOW.gen)return;tvOff(el);await sleep(450)}
 async function playCall(r,fast){
+ if(!fast&&r.round===1){try{await keyRace(r)}catch(e){}}
  const gen=SHOW.gen,st=ST_BY[r.st],ids=Object.keys(r.p).sort((a,b)=>r.p[b]-r.p[a]).slice(0,5);
  const rows=ids.map(id=>{const p=partyOf(id);return `<div class="tvrow" data-id="${id}">${dotOf(p,34)}<span class="tvn">${esc(pname(p))}</span><div class="tvbar"><i style="--c:${p?p.color:"#888"}" data-w="${Math.round(r.p[id]*100)}"></i></div><b class="tvp">${Math.round(r.p[id]*100)}%</b></div>`}).join("");
  const el=tvEl("call",`<div class="tvhead"><span class="tvtag">${r.round>=2?"HOUSE VOTE":"RACE ALERT"}</span><div class="tvst"><b>${esc(st.n)}</b><span>${r.round>=2?"State delegation · 1 vote":st.ev+" electoral votes"}</span></div></div><div class="tvrows"><div class="tvhd"><b>Projected chance of winning</b><span>pre-count odds</span></div>${rows}</div><div class="tvstamp"></div>`);
@@ -570,7 +654,7 @@ async function houseCard(kind,ps,ballot,final){
  const first=kind==="first";
  const el=tvEl("full runoff",`<div class="fx"><small>${first?"NO ELECTORAL MAJORITY":"NO MAJORITY YET"}</small><h1>${first?"No one reached 270":"Ballot "+(ballot-2)+" is split"}</h1><div class="duel">${ps.map((x,i)=>`${i?'<i>·</i>':''}<div>${dotOf(x.p,first?84:76)}<b>${esc(pname(x.p))}</b><span>${x.v} ${first?"EV":"states"}</span></div>`).join("")}</div><p>${first?"The 12th Amendment sends the election to the House of Representatives. It chooses among the top three. Each state's delegation gets one vote, and <b>26 of 50 states</b> wins.":(final?"The House cannot deadlock forever. This is the deciding ballot, and delegations must settle on a president.":"No one has 26 states yet, so the House votes again. Ballot "+(ballot-1)+" is next.")}</p><button class="btn live" id="runoffGo">${first?"Begin the House vote":(final?"Cast the deciding ballot":"Vote again")} ▶</button><p class="click">Click anywhere or press Space</p></div>`);
  await sleep(60);el.classList.add("in");
- await new Promise(res=>{SHOW.hold=()=>{SHOW.hold=null;res()};el.addEventListener("click",()=>SHOW.hold&&SHOW.hold())});
+ SHOW.holdKind=first?"first":"again";await new Promise(res=>{SHOW.hold=()=>{SHOW.hold=null;SHOW.holdKind=null;res()};el.addEventListener("click",()=>SHOW.hold&&SHOW.hold())});
  tvOff(el)}
 function confetti(cols,ms=9000){
  let cv=$("#confetti");if(cv)cv.remove();cv=document.createElement("canvas");cv.id="confetti";document.body.appendChild(cv);const ctx=cv.getContext("2d");
@@ -593,6 +677,48 @@ function winnerScreen(){
  const el=tvEl("full winner",`<div class="fx"><small>${tie?"IT'S A TIE":ft.ro?"WINNER OF THE HOUSE VOTE":"WINNER"}</small><div class="bigsym">${esc(w?w.emoji:"★")}</div><h1>${esc(pname(w))}</h1><div class="wins">${tie?"ties for the presidency":"wins the presidency"}</div><div class="evbig">${wv} <span>${ft.ro?"state delegations":"electoral votes"}</span></div>${w&&w.slogan?`<q>${esc(w.slogan)}</q>`:""}<div class="chips">${ft.rows.slice(1,5).map(([id,v])=>`<span>${dotOf(partyOf(id),26)} ${esc(pname(partyOf(id)))} <b>${v}</b></span>`).join("")}</div><p class="click">Click anywhere to close</p></div>`);
  el.style.setProperty('--wc',bg);el.style.setProperty('--wi',w?inkOn(bg):'#fff');el.addEventListener("click",()=>{tvOff(el);const c=$("#confetti");if(c)c.remove()});
  requestAnimationFrame(()=>el.classList.add("in"));if(!tie)setTimeout(()=>confetti(cols,10000),500)}
+
+/* ===== end-of-class "election news report": stats and info pages only ===== */
+function reportPages(){
+ const cfg=S.snap.cfg,all=cfg.results,r1=all.filter(r=>r.round===1),ro=all.some(r=>r.round>=2),ft=finalTally();if(!ft||!ft.rows.length)return [];
+ const ev=tally(r1),won={};r1.forEach(r=>won[r.w]=(won[r.w]||0)+1);
+ const ps=effParties().filter(inRace),proj=projected(allOdds(ps,cfg)),[wid,wv]=ft.rows[0],w=partyOf(wid);
+ const row=(p,label,frac,val,d,sub)=>`<div class="irow" style="--d:${d}s">${dotOf(p,44)}<span class="iname">${esc(label)}${sub?`<small>${sub}</small>`:""}</span><div class="ibar"><i style="--c:${p?p.color:"#888"};--w:${Math.max(2,Math.round(frac*100))}%"></i></div><b>${val}</b></div>`;
+ const pg=[];
+ pg.push({tag:"ELECTION NIGHT · FINAL REPORT",title:`<span class="rw">${esc(pname(w))}</span> wins the presidency`,body:`<div class="rbig">${dotOf(w,120)}</div><p class="rsub">${ft.ro?`Decided by the House of Representatives, ${wv} state delegations.`:`${wv} electoral votes, with 270 needed.`}</p>${w&&w.slogan?`<q class="rq">${esc(w.slogan)}</q>`:""}`});
+ const ord=Object.entries(ev).sort((a,b)=>b[1]-a[1]);
+ pg.push({tag:"BY THE NUMBERS",title:"The electoral count",body:`<div class="introrows">${ord.map(([id,v],i)=>row(partyOf(id),pname(partyOf(id)),v/538,v,.3+i*.2,`won ${won[id]||0} state${(won[id]||0)===1?"":"s"}`)).join("")}</div><p class="rsub">${ro?"Nobody reached 270, so the House chose among the top three.":"270 electoral votes wins the White House."}</p>`});
+ const ov=ps.map(p=>({p,a:ev[p.id]||0,e:Math.round(proj[p.id]||0)})).sort((x,y)=>(y.a-y.e)-(x.a-x.e));
+ pg.push({tag:"EXPECTATIONS VS RESULTS",title:"Who beat the projections?",body:`<div class="rtab">${ov.map((x,i)=>{const d=x.a-x.e;return `<div class="rr" style="--d:${.3+i*.2}s">${dotOf(x.p,40)}<b>${esc(pname(x.p))}</b><span>projected ${x.e}</span><span>actual ${x.a}</span><em class="${d>=0?"up":"dn"}">${d>=0?"▲ +":"▼ "}${d}</em></div>`}).join("")}</div><p class="rsub">Projected votes come from each party's odds going in. Actual votes come from the rolls on election night.</p>`});
+ const big=r1.filter(r=>ST_BY[r.st].ev>=19).sort((a,b)=>ST_BY[b.st].ev-ST_BY[a.st].ev);
+ if(big.length)pg.push({tag:"THE BIG PRIZES",title:"The biggest states",body:`<div class="rtab">${big.map((r,i)=>`<div class="rr" style="--d:${.3+i*.18}s"><b>${esc(ST_BY[r.st].n)}</b><span>${ST_BY[r.st].ev} EV</span>${dotOf(partyOf(r.w),36)}<span>${esc(pname(partyOf(r.w)))}</span><em class="mid">${Math.round((r.p[r.w]||0)*100)}% going in</em></div>`).join("")}</div>`});
+ const ups=r1.slice().sort((a,b)=>(a.p[a.w]||0)-(b.p[b.w]||0)).slice(0,4).filter(r=>(r.p[r.w]||0)<.4);
+ if(ups.length)pg.push({tag:"UPSET WATCH",title:"The biggest surprises",body:`<div class="rtab">${ups.map((r,i)=>`<div class="rr" style="--d:${.3+i*.2}s"><b>${esc(ST_BY[r.st].n)}</b><span>${ST_BY[r.st].ev} EV</span>${dotOf(partyOf(r.w),36)}<span>${esc(pname(partyOf(r.w)))}</span><em class="dn">won with only ${Math.round((r.p[r.w]||0)*100)}%</em></div>`).join("")}</div><p class="rsub">These states went to a party the odds gave a real long shot.</p>`});
+ const gap=r=>{const v=Object.values(r.p).sort((a,b)=>b-a);return (v[0]||0)-(v[1]||0)};
+ const clo=r1.slice().sort((a,b)=>gap(a)-gap(b)).slice(0,4);
+ pg.push({tag:"PHOTO FINISHES",title:"The closest calls",body:`<div class="rtab">${clo.map((r,i)=>`<div class="rr" style="--d:${.3+i*.2}s"><b>${esc(ST_BY[r.st].n)}</b><span>${ST_BY[r.st].ev} EV</span>${dotOf(partyOf(r.w),36)}<span>${esc(pname(partyOf(r.w)))}</span><em class="mid">${Math.round(gap(r)*100)}-point edge in the odds</em></div>`).join("")}</div>`});
+ const iw={};ISS_IDS.forEach(i=>iw[i]=0);STATES.forEach(s=>ISS_IDS.forEach(i=>iw[i]+=s.w[i]*s.ev));const mxw=Math.max(...Object.values(iw)),fc={};ps.forEach(p=>(p.focus||[]).forEach(f=>fc[f]=(fc[f]||0)+1));
+ pg.push({tag:"WHAT MATTERED",title:"What voters cared about",body:`<div class="rtab iss">${ISS_IDS.slice().sort((a,b)=>iw[b]-iw[a]).map((i,k)=>`<div class="rr" style="--d:${.25+k*.12}s"><b>${ISS_BY[i].icon} ${esc(ISS_BY[i].name)}</b><div class="ibar"><i style="--c:#6db2ff;--w:${Math.round(iw[i]/mxw*100)}%"></i></div><span>${fc[i]||0} part${(fc[i]||0)===1?"y":"ies"} focused</span></div>`).join("")}</div><p class="rsub">Importance is averaged across states, weighted by electoral votes.</p>`});
+ const pcs=S.snap.parties.flatMap(p=>(p.pieces||[]).map(x=>({...x,p})));
+ if(pcs.length){const top=pcs.filter(x=>x.score!=null).sort((a,b)=>b.score-a.score).slice(0,3);
+  pg.push({tag:"ON THE CAMPAIGN TRAIL",title:"The ads and the trail",body:`<div class="rstat"><div><b>${pcs.length}</b><span>campaign pieces</span></div><div><b>${pcs.filter(x=>x.type==="ad").length}</b><span>commercials</span></div><div><b>${S.snap.parties.reduce((n,p)=>n+(p.spent||0),0)}</b><span>funds spent</span></div></div>${top.length?`<div class="rtab">${top.map((x,i)=>`<div class="rr ad" style="--d:${.5+i*.25}s">${dotOf(x.p,36)}<b>${esc(pname(x.p))}</b><span>${ISS_BY[x.issue].icon} ${esc(ISS_BY[x.issue].name)}</span><em class="up">${x.score}/5</em><q>${esc(x.text)}</q></div>`).join("")}</div>`:""}`})}
+ if(ro){const rounds=[...new Set(all.filter(r=>r.round>=2).map(r=>r.round))];
+  pg.push({tag:"THE HOUSE VOTE",title:"How the House decided",body:`<div class="rtab">${rounds.map((rd,i)=>{const vt=vtally(all.filter(r=>r.round===rd)),o=Object.entries(vt).sort((a,b)=>b[1]-a[1]);return `<div class="rr" style="--d:${.3+i*.25}s"><b>Ballot ${rd-1}</b>${o.map(([id,v])=>`<span class="chipv">${dotOf(partyOf(id),26)} ${v}</span>`).join("")}<em class="mid">${o[0][1]>=26?"26 reached":"no majority"}</em></div>`}).join("")}</div><p class="rsub">Each state's delegation casts one vote, and 26 of 50 wins.</p>`})}
+ pg.push({tag:"THAT'S THE REPORT",title:"Thanks for watching",body:`<p class="rsub">${esc(pname(w))} takes the White House. Think about what moved the map: platforms, focus issues, and the ads that spoke to the right states at the right time.</p>`});
+ return pg}
+let REPORT=null;
+function playReport(){
+ const pg=reportPages();if(!pg.length){toast("Run the election first.");return}
+ SHOW.gen++;tvClear();if(REPORT)REPORT.stop();
+ let i=0,timer=null,paused=false;const el=tvEl("full report","");
+ const draw=()=>{const p=pg[i];el.innerHTML=`<div class="fx rpage" key="${i}"><small>${p.tag}</small><h1>${p.title}</h1>${p.body}<div class="rdots">${pg.map((_,k)=>`<i class="${k===i?"on":k<i?"past":""}"></i>`).join("")}</div><p class="click">Click, Space or → for next · ← back · Esc to close</p></div>`;
+  $$(".ibar i",el).forEach(b=>{b.style.setProperty("--w",b.style.getPropertyValue("--w"))});
+  clearTimeout(timer);timer=setTimeout(()=>{if(i<pg.length-1){i++;draw()}},i===0?9000:14000)};
+ const next=()=>{if(i<pg.length-1){i++;draw()}else stop()},prev=()=>{if(i>0){i--;draw()}};
+ const stop=()=>{clearTimeout(timer);document.removeEventListener("keydown",key,true);tvOff(el);REPORT=null;const c=$("#confetti");if(c)c.remove()};
+ const key=e=>{if(e.key==="Escape"){stop()}else if(e.key===" "||e.key==="Enter"||e.key==="ArrowRight"){e.preventDefault();e.stopPropagation();next()}else if(e.key==="ArrowLeft"){e.preventDefault();prev()}};
+ el.addEventListener("click",next);document.addEventListener("keydown",key,true);REPORT={stop};
+ draw();requestAnimationFrame(()=>el.classList.add("in"))}
 function introScreen(){
  const ch=S.snap.cfg.chances||{},ps=effParties().filter(inRace).map(p=>({p,v:ch[p.id]||0})).sort((a,b)=>b.v-a.v);
  const none=ch.none||0,pe=projected(allOdds(effParties(),S.snap.cfg));
@@ -605,7 +731,7 @@ async function showPump(){
  const len=cfg.results.length;
  if(typeof S.showN!=="number"){S.showN=cfg.revealed;SHOW.seenTs=cfg.show?cfg.show.ts:null;return}
  // teacher cues (intro / winner replay)
- if(cfg.show&&cfg.show.ts!==SHOW.seenTs){const fresh=(S.snap.ts||Date.now())-cfg.show.ts<90000;SHOW.seenTs=cfg.show.ts;if(fresh){if(cfg.show.kind==="intro")introScreen();else if(cfg.show.kind==="winner")winnerScreen()}}
+ if(cfg.show&&cfg.show.ts!==SHOW.seenTs){const fresh=(S.snap.ts||Date.now())-cfg.show.ts<90000;SHOW.seenTs=cfg.show.ts;if(fresh){if(cfg.show.kind==="intro")introScreen();else if(cfg.show.kind==="winner")winnerScreen();else if(cfg.show.kind==="report")playReport();else if(cfg.show.kind==="continue"&&SHOW.hold)SHOW.hold()}}
  if(cfg.revealed<S.showN){SHOW.gen++;if(SHOW.hold)SHOW.hold();SHOW.busy=false;tvClear();S.showN=cfg.revealed;S.fresh=null;refresh();return}
  if(SHOW.busy||cfg.revealed===S.showN)return;
  SHOW.busy=true;const gen=SHOW.gen;
@@ -617,6 +743,7 @@ async function showPump(){
    const quick=behind>=1||r.round>=2;const el=await playCall(r,quick);if(gen!==SHOW.gen)return;
    S.showN=next;S.fresh=r.st;S.popEv=true;refresh();
    await sleep(behind>=1?700:(r.round>=2?2300:4400));if(gen!==SHOW.gen)return;tvOff(el);await sleep(behind>=1?100:(r.round>=2?250:500));
+   if(behind<1&&r.round===1&&(next===17||next===34)){try{await standCard(next)}catch(e){}if(gen!==SHOW.gen)return}
    const nx=cfg.results[next];
    if(nx&&nx.round!==r.round){
     if(nx.round===2){const ev=tally(cfg.results.filter(x=>x.round===1)),fin=Object.keys(nx.p);await houseCard("first",Object.entries(ev).filter(([id])=>fin.includes(id)).sort((a,b)=>b[1]-a[1]).map(([id,v])=>({p:partyOf(id),v})),2)}
@@ -624,6 +751,40 @@ async function showPump(){
    if(next===len){await sleep(300);winnerScreen()}
   }
  }finally{SHOW.busy=false}}
+
+
+/* ===== projector reports its progress so the teacher page can drive the show remotely ===== */
+let PUMPSENT={k:"",t:0};
+setInterval(()=>{if(!S.admin||!S.snap||(R()!=="night"&&R()!=="board"))return;const c=S.snap.cfg;if(!c.results)return;
+ const st={busy:!!SHOW.busy||!!SHOW.hold,n:typeof S.showN==="number"?S.showN:c.revealed,hold:SHOW.hold?SHOW.holdKind:null},k=JSON.stringify(st);
+ if(k!==PUMPSENT.k||Date.now()-PUMPSENT.t>4000){PUMPSENT={k,t:Date.now()};adminCall("pump",st).catch(()=>{})}},400);
+const projectorUp=()=>{const p=S.snap&&S.snap.pump;return !!(p&&Date.now()-p.ts<9000)};
+function waitProjector(n,hist){return new Promise(res=>{const t0=Date.now();const iv=setInterval(()=>{
+  if(!S.tauto){clearInterval(iv);res();return}
+  const p=S.snap.pump;
+  if(projectorUp()){if(p.n>=n&&!p.busy&&Date.now()-p.ts>600){clearInterval(iv);res()}}
+  else if(Date.now()-t0>(hist?4500:9500)){clearInterval(iv);res()}
+  if(Date.now()-t0>180000){clearInterval(iv);res()}},250)})}
+async function teacherAuto(){
+ S.tauto=true;tDynRefresh();
+ while(S.tauto){const c=S.snap.cfg,len=(c.results||[]).length;if(!len||c.revealed>=len)break;
+  const n=c.revealed+1;await reveal(n);if(!S.tauto)break;await sleep(300);await waitProjector(n,(c.results[n-1]||{}).round>=2);if(!S.tauto)break;await sleep(1200)}
+ S.tauto=false;tDynRefresh()}
+function tScoreRefresh(){if(R()==="teacher"&&S.teacherTab==="score"){const t=$("#tDyn");if(t){t.innerHTML=teacherDyn();afterRender()}}}
+function tDynRefresh(){if(R()!=="teacher")return;const t=$("#tDyn");if(t&&S.teacherTab==="run"&&!(document.activeElement&&t.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))t.innerHTML=teacherDyn()}
+function tShowCtl(){
+ const c=S.snap.cfg,R2=resState(),len=R2?R2.all.length:0,n=c.revealed,up=projectorUp(),p=S.snap.pump,done=c.phase==="done"&&n>=len;
+ const status=!up?`<span class="pdot off"></span>No projector connected. Open the Election Night screen on the projector and sign in there. Auto-run will use fixed timing until it connects.`
+  :(p.hold?`<span class="pdot hold"></span>Projector is showing a ${p.hold==="first"?"House announcement":"House ballot"} card. Press <b>Continue</b> to move on.`:`<span class="pdot on"></span>Projector connected${p.busy?" · playing a call":""}.`);
+ let b=`<button class="btn live" id="openNight">📺 Open the Election Night screen</button>`;
+ if(done)b+=`<button class="btn live" id="showWinner">🎉 Winner screen</button>`;
+ if(c.results)b+=`<button class="btn" id="tcReport" title="Stats and info pages only, no state-by-state calls">📰 News report</button>`;
+ else{if(n===0)b+=`<button class="btn live" id="tcIntro">▶ Start the broadcast</button>`;
+  b+=`<button class="btn" id="tcNext">${n===0?"First state":"Next state"} ▶</button><button class="btn ${S.tauto?"live":"ghost"}" id="tcAuto">${S.tauto?"■ Stop auto-run":"Auto-run"}</button>`;
+  if(p&&p.hold)b+=`<button class="btn live" id="tcCont">Continue ▶</button>`}
+ if(n>0)b+=`<button class="btn ghost" id="revReset">⟲ Reset</button>`;
+ if(n<len&&!done)b+=`<button class="btn ghost" id="revAll">Reveal all</button>`;
+ return `<div class="night tshow">${b}</div><div class="pstat">${status}</div>`}
 
 /* ===== dedicated Election Night screen (#/night) ===== */
 function nightHasShow(){const c=S.snap.cfg;return !!(c.results&&(c.phase==="election"||c.phase==="done"))}
@@ -641,7 +802,7 @@ function nightCtl(){
  if(!S.admin)return `<a class="nlink" href="#/teacher">Teacher sign-in</a>`;
  let b="";
  if(!ready)b=`<button class="btn live big" id="nRun" ${S.snap.parties.filter(inRace).length?"":"disabled"}>Run the election</button>`;
- else if(c.phase==="done"&&n>=len)b=`<button class="btn live" id="nWinner">🎉 Winner screen</button><button class="btn ghost" id="nReset">⟲ Start over</button>`;
+ else if(c.phase==="done"&&n>=len)b=`<button class="btn live" id="nWinner">🎉 Winner screen</button><button class="btn" id="nReport">📰 News report</button><button class="btn ghost" id="nReset">⟲ Start over</button>`;
  else{
   if(n===0)b+=`<button class="btn live" id="nIntro">▶ Start the broadcast</button>`;
   b+=`<button class="btn" id="nNext">${n===0?"First state":"Next state"} ▶</button><button class="btn ${S.auto?"live":"ghost"}" id="nAuto">${S.auto?"■ Stop auto-run":"Auto-run"}</button>`;
@@ -670,6 +831,7 @@ async function nightClick(e){
  if(id==="nIntro"){await adminCall("show",{kind:"intro"});await fetchState();return}
  if(id==="nNext"){await nightNext();return}
  if(id==="nAuto"){if(S.auto){S.auto=false;nightRefresh()}else nightAuto();return}
+ if(id==="nReport"){await adminCall("show",{kind:"report"});await fetchState();return}
  if(id==="nWinner"){await adminCall("show",{kind:"winner"});await fetchState();return}
  if(id==="nReset"){if(!confirm("Hide all results and start the count over?"))return;S.auto=false;await reveal(0);return}
  }catch(err){toast(err.message)}}
@@ -722,7 +884,7 @@ function render(){
  if(r==="night"&&MODE!=="setup"){document.documentElement.dataset.theme="dark";app.innerHTML=nightView();afterRender();nightMouse();return}
  document.documentElement.dataset.theme=store_get("camp-theme")||"light";
  if(r==="board")app.innerHTML=topbar()+EV()+boardView();
- else if(r==="hq"&&S.me)app.innerHTML=topbar()+EV()+hqView();
+ else if(r==="hq"&&S.me){app.innerHTML=topbar()+EV()+hqView();VOTESIG="";setTimeout(syncVote,0)}
  else if(r==="teacher")app.innerHTML=topbar()+EV()+teacherView();
  else app.innerHTML=topbar()+homeView();
  afterRender()}
@@ -730,7 +892,7 @@ function refresh(){ // called by the poller: update only what is safe to touch
  recompute();const r=R();
  if(r==="night"){showPump();nightRefresh();return}
  if(r==="board"){showPump();const sel=$(".board");if(sel){$("#mapPane").innerHTML=mapPane();$("#sidePane").innerHTML=sidePane();$(".phasewrap").innerHTML=phaseBar();const ev=$(".evwrap");if(ev)ev.innerHTML=eventBar();afterRender();return}}
- if(r==="hq"&&S.me){if(S.phaseSeen!==S.snap.cfg.phase){render();return}const ev=$(".evwrap");if(ev)ev.innerHTML=eventBar();const l=$("#hqLive");if(l)l.innerHTML=hqLive();refreshPickers();const c=$("#hqPieces");if(c)c.innerHTML=hqPieces();const lk=$("#hqLockMsg");if(lk)lk.innerHTML=hqLockMsg();return}
+ if(r==="hq"&&S.me){if(S.phaseSeen!==S.snap.cfg.phase){render();return}const ev=$(".evwrap");if(ev)ev.innerHTML=eventBar();const l=$("#hqLive");if(l)l.innerHTML=hqLive();refreshPickers();const c=$("#hqPieces");if(c)c.innerHTML=hqPieces();const lk=$("#hqLockMsg");if(lk)lk.innerHTML=hqLockMsg();syncVote();return}
  if(r==="teacher"&&S.admin){const ev=$(".evwrap");if(ev)ev.innerHTML=eventBar();const ph=$(".phasewrap");if(ph)ph.innerHTML=phaseBar();const t=$("#tDyn");if(t&&!(document.activeElement&&t.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))){t.innerHTML=teacherDyn()}afterRender();return}
  if(r==="home"||!r){return}
 }
@@ -864,7 +1026,7 @@ function stateDetail(){
 function gallery(){
  const parties=S.snap.parties.filter(p=>p.pieces&&p.pieces.length);if(!parties.length)return `<p class="muted">Campaign ads, buttons, and shirts will show up here once teams publish them.</p>`;
  return parties.map(p=>`<h3 style="color:${p.color};margin-top:10px">${esc(p.emoji||"★")} ${esc(pname(p))}</h3><div class="pieces" style="grid-template-columns:1fr 1fr">${p.pieces.map(pc=>pieceCard(pc)).join("")}</div>`).join("")}
-function pieceCard(pc,own){const t=PIECE_TYPES[pc.type];return `<div class="pc">${pc.hasImg?`<img data-img="${pc.id}" alt="">`:`<div style="aspect-ratio:4/3;display:grid;place-items:center;background:var(--soft);font-size:36px">${pc.type==="ad"?"📺":pc.type==="shirt"?"👕":"🔘"}</div>`}<div class="b"><div class="lbl">${t.label} · ${ISS_BY[pc.issue].icon} ${ISS_BY[pc.issue].name}</div><p>${esc(pc.text)}</p><div style="margin-top:6px">${pc.score===null||pc.score===undefined?`<span class="muted" style="font-size:14px">awaiting review</span>`:`<span class="score">${pc.score}/5</span> <span class="muted" style="font-size:14px">impact</span>`}${own?` <button class="btn ghost sm" data-delpiece="${pc.id}" style="float:right">Delete</button>`:""}</div></div></div>`}
+function pieceCard(pc,own){const t=PIECE_TYPES[pc.type];return `<div class="pc">${pc.hasImg?`<img data-img="${pc.id}" alt="">`:`<div style="aspect-ratio:4/3;display:grid;place-items:center;background:var(--soft);font-size:36px">${pc.type==="ad"?"📺":pc.type==="shirt"?"👕":"🔘"}</div>`}<div class="b"><div class="lbl">${t.label} · ${ISS_BY[pc.issue].icon} ${ISS_BY[pc.issue].name}</div><p>${esc(pc.text)}</p><div style="margin-top:6px">${pc.score===null||pc.score===undefined?`<span class="muted" style="font-size:14px">awaiting review</span>`:`<span class="score">${Math.round(pc.score*10)/10}/5</span> <span class="muted" style="font-size:14px">impact</span>`}${own?` <button class="btn ghost sm" data-delpiece="${pc.id}" style="float:right">Delete</button>`:""}</div></div></div>`}
 
 /* ===== HQ (student party) ===== */
 function takenBy(kind,val){const me=S.me&&S.me.party&&S.me.party.id;const o=S.snap.parties.find(p=>p.id!==me&&isClaimed(p)&&(kind==='color'?p.color===val:p.emoji===val));return o?(o.name||o.label||'another team'):null}
@@ -884,7 +1046,7 @@ function hqView(){
   <div id="hqLockMsg">${hqLockMsg()}</div>
   <div class="card sec"><h2>2 · Your platform</h2><p class="muted">Pick the position you'd campaign on for each issue. Voters in every state will judge you on it. Then star the <b>3 issues you'll fight hardest on</b>.</p>
    <div id="issues" class="${hqLocked()?"locked":""}">${ISSUES.map(issueCard).join("")}</div></div>
-  <div class="card sec"><h2>3 · Your campaign</h2><div id="campaignArea">${campaignArea()}</div></div>
+  <div class="card sec"><h2>3 · Your campaign</h2><div id="campaignArea">${campaignArea()}</div></div><div id="voteWrap">${voteArea()}</div>
  </div><aside style="position:sticky;top:76px"><div id="hqLive">${hqLive()}</div></aside></div></div>`}
 function hqLockMsg(){const ph=S.snap.cfg.phase;
  if(ph==="platform")return `<div class="card sec" style="border-color:var(--hot)"><b>Platform phase is open.</b> Edit your stances any time until your teacher locks them.</div>`;
@@ -910,6 +1072,21 @@ function hqLive(){
  <div class="note">These numbers move as other teams set their platforms. Check the map to see where you stand.</div>`:`<p class="muted" style="margin-top:12px">Pick a position on each issue and your odds will show up here.</p>`}
  <a class="btn ghost sm" href="#/board" style="display:inline-block;margin-top:10px;text-decoration:none">Open the full map →</a> <button class="btn ghost sm" id="logout" style="margin-top:10px">Log out</button></div>
  <div class="card" style="margin-top:14px"><div class="lbl">Your stances</div>${ISSUES.map(i=>`<div class="mt" style="margin:3px 0"><span>${i.icon} ${i.name}</span><b>${p.stances[i.id]||"–"}</b></div>`).join("")}</div>`}
+
+/* ===== student voting on other parties' campaigns ===== */
+let VOTESIG="";
+async function syncVote(){const w=$("#voteWrap");if(!w)return;const v=VOTECFG(),sig=JSON.stringify([v,S.snap.cfg.phase,S.snap.parties.map(p=>p.id+":"+(p.pieces||[]).map(x=>x.id).join("."))]);if(sig===VOTESIG)return;VOTESIG=sig;await loadMyVotes();w.innerHTML=voteArea();$$("[data-img]",w).forEach(()=>{});afterRender()}
+const VOTECFG=()=>{const v=S.snap.cfg.voting||{};return {on:!!v.on,w:[1,1.5,2].includes(+v.w)?+v.w:1,blocked:v.blocked||[]}};
+async function loadMyVotes(){if(!S.me||!VOTECFG().on)return;try{S.myVotes=(await api("POST","/myvotes",{code:S.me.code})).votes}catch(e){}}
+function voteArea(){
+ const v=VOTECFG();if(!S.me||!v.on||S.snap.cfg.phase!=="campaign")return "";
+ const me=S.me.party.id;
+ if(v.blocked.includes(me))return `<div class="card sec"><h2>4 · Vote on other campaigns</h2><p class="muted">Voting isn't open for your team right now. Your teacher will let you know.</p></div>`;
+ const items=[];S.snap.parties.forEach(p=>{if(p.id!==me)(p.pieces||[]).forEach(pc=>items.push({p,pc}))});
+ const mv=S.myVotes||{};
+ return `<div class="card sec"><h2>4 · Vote on other campaigns</h2><p class="muted">Rate each team's buttons, shirts and ads from <b>1</b> to <b>5</b>. Is the issue clear? Does it speak to what voters there care about? Is it accurate and persuasive? Your votes are averaged in with everyone else's and can change what a campaign piece does on election night. You can change a vote any time.</p>
+ ${items.length?`<div class="pieces">${items.map(({p,pc})=>{const t=PIECE_TYPES[pc.type];return `<div class="pc"><div style="padding:6px 11px;background:${p.color};color:${inkOn(p.color)};font-weight:700">${esc(p.emoji)} ${esc(pname(p))}</div>${pc.hasImg?`<img data-img="${pc.id}" alt="">`:`<div style="aspect-ratio:4/3;display:grid;place-items:center;background:var(--soft);font-size:36px">${pc.type==="ad"?"📺":pc.type==="shirt"?"👕":"🔘"}</div>`}<div class="b"><div class="lbl">${t.label} · ${ISS_BY[pc.issue].icon} ${ISS_BY[pc.issue].name}</div><p>${esc(pc.text)}</p></div><div class="tt" style="padding:0 11px 11px">${[1,2,3,4,5].map(n=>`<button data-vote="${pc.id}" data-n="${n}" class="${mv[pc.id]===n?"on":""}">${n}</button>`).join("")}</div></div>`}).join("")}</div>`:`<p class="muted">No other team has published anything yet. Check back soon.</p>`}</div>`}
+async function hqVote(b){try{await api("POST","/vote",{code:S.me.code,id:b.dataset.vote,score:+b.dataset.n});(S.myVotes=S.myVotes||{})[b.dataset.vote]=+b.dataset.n;$$(`[data-vote="${b.dataset.vote}"]`).forEach(x=>x.classList.toggle("on",x===b));toast("Vote saved")}catch(err){toast(err.message)}}
 function campaignArea(){
  const ph=S.snap.cfg.phase;const p=S.me.party;
  if(ph==="platform")return `<p class="muted">The campaign opens after platforms are locked. Start thinking now: which issue will you target, and what would make a voter in that state say "that's for me"?</p>${hqPieces()?`<div id="hqPieces">${hqPieces()}</div>`:`<div id="hqPieces"></div>`}`;
@@ -944,6 +1121,7 @@ function campaignEvents(){const ty=$("#pcType");if(ty)ty.addEventListener("click
   try{await api("POST","/piece",{code:S.me.code,piece:{type:t,issue:$("#pcIssue").value,text:$("#pcText").value,img:S.pendingImg||null}});S.pendingImg=null;toast("Published!");await fetchState();$("#campaignArea").innerHTML=campaignArea();campaignEvents()}
   catch(e){$("#pcErr").textContent=e.message}go.disabled=false})}
 async function hqClick(e){
+ const vb=e.target.closest("[data-vote]");if(vb){hqVote(vb);return}
  const d=e.target.closest("[data-delpiece]");if(d){if(!confirm("Delete this piece? You'll get your funds back."))return;try{await api("POST","/piece/delete",{code:S.me.code,id:d.dataset.delpiece});await fetchState();$("#campaignArea").innerHTML=campaignArea();campaignEvents()}catch(err){toast(err.message)}return}
  if(e.target.id==="logout"){S.me=null;sset("camp-me","");go("home")}}
 function shrink(file){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{let w=img.width,h=img.height;const m=640;if(w>m||h>m){const k=m/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
@@ -970,9 +1148,9 @@ function tRun(){
  <div class="note">${nParties} of ${S.snap.parties.length} parties have picked positions. Going back to an earlier phase clears election results.</div></div>
  <div class="card sec"><h2>Breaking news</h2><p class="muted">Fire a news event to shift what voters care about in every state. Watch the map move.</p><div class="evs"><button class="ev ${!c.event?"on":""}" data-event=""><b>No event</b><small>Normal news cycle</small></button>${EVENTS.map(e=>`<button class="ev ${c.event===e.id?"on":""}" data-event="${e.id}"><b>${e.icon} ${e.name}</b><small>${e.desc}</small></button>`).join("")}</div></div>
  <div class="card sec"><h2>Election night</h2>
- ${c.results?`<p>Results are in. <b>${c.revealed}</b> of ${c.results.length} calls revealed${c.results.length>51?" (51 electoral calls, then House vote ballots because nobody reached 270)":" (51 states)"}.</p><div class="night"><button class="btn live" id="openNight">📺 Open the Election Night screen</button><button class="btn" id="revNext">Call next state</button><button class="btn ghost" id="revAll">Reveal all</button><button class="btn ghost" id="revReset">Hide all</button>${c.phase==="done"?`<button class="btn ghost" id="showWinner">🎉 Replay winner screen</button>`:""}<button class="btn live" id="reroll">Re-roll the election</button></div>`
- :`<p class="muted">Open the Election Night screen on the projector. It has its own Run the election button, or you can run it here. Each state is decided by a weighted roll using the final odds, and if nobody reaches 270 the House of Representatives decides.</p><div class="night"><button class="btn live" id="openNight">📺 Open the Election Night screen</button><button class="btn" id="runElection" ${nParties<1?"disabled":""}>Run the election</button></div>`}
- <div class="note">Put the <b>Election Night screen</b> on the projector. It has its own Next state, Auto-run, and Start buttons, so you can run the whole show from there. Students' screens update on their own.</div></div>`}
+ ${c.results?`<p>Results are in. <b>${c.revealed}</b> of ${c.results.length} calls revealed${c.results.length>51?" (51 electoral calls, then House vote ballots because nobody reached 270)":" (51 states)"}.</p>${tShowCtl()}<div class="night"><button class="btn live" id="reroll">Re-roll the election</button></div>`
+ :`<p class="muted">Open the Election Night screen on the projector. Run the election here or there. Each state is decided by a weighted roll using the final odds, and if nobody reaches 270 the House of Representatives decides.</p><div class="night"><button class="btn live" id="openNight">📺 Open the Election Night screen</button><button class="btn" id="runElection" ${nParties<1?"disabled":""}>Run the election</button></div>`}
+ <div class="note">Put the <b>Election Night screen</b> on the projector and run the show from here or from there. The projector plays each call, and these buttons control it. Students' screens update on their own.</div></div>`}
 function tCodes(){
  const rows=S.codes||[];
  const make=`<div class="card sec"><h2>Make codes</h2>
@@ -985,11 +1163,19 @@ function tCodes(){
  <div style="overflow:auto">${tbl}</div>
  <div class="row fundrow"><span class="lbl">Funds for everyone</span><input type="number" id="fundAll" value="6" class="fin"><button class="btn ghost sm" id="fundAllGo">Set all</button><button class="btn ghost sm" id="fundAdd">Add this much to all</button></div>
  <div class="note">Anyone with a code can edit that party, so hand each team only theirs.</div></div>`}
+function tVoting(){
+ const v=VOTECFG(),ps=S.snap.parties.filter(p=>p.name||(p.pieces||[]).length||Object.keys(p.stances||{}).length);
+ return `<div class="card sec"><h2>Student voting</h2><p class="muted">Let students rate other teams' campaign pieces from 1 to 5, one vote per team per piece, never their own. A piece's score becomes the average of the student votes and your score. Your score is optional, and you choose how much it counts for.</p>
+ <div class="row" style="gap:10px;flex-wrap:wrap;align-items:center"><button class="btn ${v.on?"live":"ghost"}" id="vTog">${v.on?"Student voting is ON":"Student voting is OFF"}</button>
+ <span class="lbl" style="margin:0 0 0 8px">Your score counts as</span><div class="tt" id="vW" style="display:inline-flex">${[1,1.5,2].map(w=>`<button data-vw="${w}" class="${v.w===w?"on":""}">${w}×</button>`).join("")}</div></div>
+ <div class="note" style="margin-top:8px">${v.w===1?"Your score counts the same as one student vote.":`Your score counts as ${v.w} student votes.`} Leave a piece unscored to use the students' average alone. Voting is only open during the Campaign phase.</div>
+ ${ps.length?`<div class="lbl" style="margin:14px 0 6px">Which teams can vote</div><div class="vparty">${ps.map(p=>{const ok=!v.blocked.includes(p.id);return `<button class="vp ${ok?"ok":"no"}" data-vparty="${p.id}" style="--pc:${p.color}" title="${ok?"Click to turn voting off for this team":"Click to turn voting on for this team"}"><span class="dt" style="background:${p.color};color:${inkOn(p.color)}">${esc(p.emoji)}</span>${esc(pname(p))}<em>${ok?"can vote":"voting off"}</em></button>`}).join("")}</div>${v.blocked.length?`<button class="btn ghost sm" id="vAll" style="margin-top:8px">Allow every team</button>`:""}`:""}</div>`}
 function tScore(){
  const items=[];S.snap.parties.forEach(p=>(p.pieces||[]).forEach(pc=>items.push({p,pc})));
- return `<div class="card sec"><h2>Score campaign pieces</h2><p class="muted">Rubric: <b>0–5</b>. Is the issue clear? Does it speak to what voters in the target states care about? Is it accurate and persuasive? Scores of 4–5 give a real boost where that issue matters; unscored pieces do nothing yet.</p>
- ${items.length?`<div class="pieces">${items.map(({p,pc})=>`<div class="pc"><div style="padding:6px 11px;background:${p.color};color:${inkOn(p.color)};font-weight:700">${esc(p.emoji)} ${esc(pname(p))}</div>${pieceCard(pc).replace(/^<div class="pc">/,"").replace(/<\/div>$/,"")}<div class="tt" style="padding:0 11px 11px">${[0,1,2,3,4,5].map(n=>`<button data-score="${pc.id}" data-n="${n}" class="${pc.score===n?"on":""}">${n}</button>`).join("")}</div></div>`).join("")}</div>`:`<p class="muted">Nothing to score yet.</p>`}</div>`}
+ return tVoting()+`<div class="card sec"><h2>Score campaign pieces</h2><p class="muted">Rubric: <b>0–5</b>. Is the issue clear? Does it speak to what voters in the target states care about? Is it accurate and persuasive? Scores of 4–5 give a real boost where that issue matters; unscored pieces do nothing yet.</p>
+ ${items.length?`<div class="pieces">${items.map(({p,pc})=>`<div class="pc"><div style="padding:6px 11px;background:${p.color};color:${inkOn(p.color)};font-weight:700">${esc(p.emoji)} ${esc(pname(p))}</div>${pieceCard(pc).replace(/^<div class="pc">/,"").replace(/<\/div>$/,"")}<div class="tt" style="padding:0 11px 11px">${[0,1,2,3,4,5].map(n=>`<button data-score="${pc.id}" data-n="${n}" class="${pc.tscore===n?"on":""}">${n}</button>`).join("")}</div>${VOTECFG().on||pc.nv?`<div class="vline">Students: <b>${pc.avg==null?"no votes":pc.avg.toFixed(1)}</b>${pc.nv?` (${pc.nv} vote${pc.nv===1?"":"s"})`:""} · Counts as <b>${pc.score==null?"unscored":pc.score.toFixed(1)}</b></div>`:""}</div>`).join("")}</div>`:`<p class="muted">Nothing to score yet.</p>`}</div>`}
 function tTools(){return `<div class="card sec"><h2>Practice parties</h2><p class="muted">Adds made-up parties (codes PRACTICE-1, PRACTICE-2, and so on, listed under Party codes) so you can test the map, events, and election night before students log in. Delete them there when you're done.</p><div class="row"><label class="lbl" for="seedN">How many?</label><input type="number" id="seedN" value="5" min="1" max="10" class="fin"><button class="btn ghost" id="seedGo">Add practice parties</button></div></div>
+ <div class="card sec"><h2>Practice ads</h2><p class="muted">Adds made-up buttons, shirts and commercials to the practice parties (within each party's funds) so you can test scoring and see how ads move the odds. Grade them under Score ads, or add them pre-scored.</p><div class="row"><label class="lbl" for="adsN">Per party</label><input type="number" id="adsN" value="2" min="1" max="4" class="fin"><label class="lbl" style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="adsScored"> Pre-score them</label><button class="btn ghost" id="adsGo">Add practice ads</button><button class="btn ghost" id="adsClear">Remove practice ads</button></div></div>
  <div class="card sec"><h2>How the odds work</h2>${howItWorks()}<p class="muted" style="font-size:15px">Under the hood: each state has eight issue weights and eight "lean" values built from 2024 results and national polling. Party match = weighted closeness of stances. Win probability = softmax of the party scores (k=${MODEL.k}). Focus bonus ${MODEL.focus*100}% per matching top-3 issue; unclear-party penalty ${MODEL.mushy*100}%; ad boost up to ${MODEL.pieceMax*100}% per piece, capped at ${MODEL.cap*100}% per state.</p></div>
  <div class="card sec"><h2>Start over</h2><p class="muted">Deletes all parties, codes, ads, and results.</p><button class="btn live" id="wipe">Delete everything</button></div>
  <div class="card"><button class="btn ghost" id="adminOut">Log out of teacher desk</button></div>`}
@@ -1003,6 +1189,8 @@ async function teacherClick(e){
  if(b=T("[data-ttab]")){S.teacherTab=b.dataset.ttab;if(S.teacherTab==="codes")await loadCodes();$$("[data-ttab]").forEach(x=>x.classList.toggle("on",x===b));$("#tDyn").innerHTML=teacherDyn();afterRender();return}
  if(b=T("[data-phase]")){await setPhase(b.dataset.phase);return}
  if(b=T("[data-event]")){await adminCall("event",{event:b.dataset.event||null});await fetchState();return}
+ if(b=T("[data-vw]")){await adminCall("voting",{w:+b.dataset.vw});await fetchState();tScoreRefresh();return}
+ if(b=T("[data-vparty]")){await adminCall("voting",{toggle:b.dataset.vparty});await fetchState();tScoreRefresh();return}
  if(b=T("[data-score]")){await adminCall("score",{id:b.dataset.score,score:+b.dataset.n});await fetchState();return}
  if(b=T("[data-copy]")){try{await navigator.clipboard.writeText(b.dataset.copy);toast("Copied "+b.dataset.copy)}catch(err){toast(b.dataset.copy)}return}
  if(b=T("[data-delparty]")){if(!confirm("Delete this party and everything it made?"))return;await adminCall("delete_party",{pid:b.dataset.delparty});await loadCodes();await fetchState();return}
@@ -1015,12 +1203,21 @@ async function teacherClick(e){
   case"csvCodes":{const csv="Team,Code,Party name\n"+(S.codes||[]).filter(r=>r.code).map(r=>[r.label,r.code,r.name].map(x=>`"${String(x||"").replace(/"/g,'""')}"`).join(",")).join("\n");const a=document.createElement("a");a.href="data:text/csv;charset=utf-8,"+encodeURIComponent(csv);a.download="party-codes.csv";document.body.appendChild(a);a.click();a.remove();return}
   case"fundAllGo":await adminCall("funds",{pid:"all",amount:+$("#fundAll").value});await loadCodes();await fetchState();toast("Funds set");$("#tDyn").innerHTML=teacherDyn();return;
   case"fundAdd":await adminCall("funds",{pid:"all",amount:+$("#fundAll").value,add:true});await loadCodes();await fetchState();toast("Funds added");$("#tDyn").innerHTML=teacherDyn();return;
+  case"adsGo":{const j=await adminCall("seed_ads",{per:+$("#adsN").value||2,scored:$("#adsScored").checked});await fetchState();toast(j.made?"Added "+j.made+" practice ad"+(j.made===1?"":"s"):"Nothing added. Add practice parties first, or they're out of funds.");return}
+  case"adsClear":{const j=await adminCall("clear_test_ads");await fetchState();toast("Removed "+j.removed+" practice ad"+(j.removed===1?"":"s"));return}
   case"seedGo":{const n=Math.max(1,Math.min(10,+$("#seedN").value||5));await adminCall("seed",{n});await fetchState();toast("Added "+n+" practice part"+(n===1?"y":"ies"));return}
   case"wipe":if(confirm("Delete ALL parties, codes, ads, and results? This can't be undone.")){await adminCall("reset",{scope:"all"});S.codes=[];await fetchState();toast("Everything deleted")}return;
   case"runElection":case"reroll":{const res=runElection(effParties(),S.snap.cfg);const ch=winChances(allOdds(effParties(),S.snap.cfg),2000);await adminCall("results",{results:res,chances:ch});stopAuto();await fetchState();toast("Election run. Nothing revealed yet.");return}
+  case"vTog":await adminCall("voting",{on:!VOTECFG().on});await fetchState();tScoreRefresh();return;
+  case"vAll":await adminCall("voting",{allow:"all"});await fetchState();tScoreRefresh();return;
+  case"tcReport":await adminCall("show",{kind:"report"});await fetchState();toast("News report is playing on the projector");return;
+  case"tcIntro":await adminCall("show",{kind:"intro"});await fetchState();return;
+  case"tcNext":S.tauto=false;await reveal(S.snap.cfg.revealed+1);return;
+  case"tcAuto":if(S.tauto){S.tauto=false;tDynRefresh()}else teacherAuto();return;
+  case"tcCont":await adminCall("show",{kind:"continue"});await fetchState();return;
   case"revNext":await reveal(S.snap.cfg.revealed+1);return;
-  case"revAll":await reveal((S.snap.cfg.results||[]).length);return;
-  case"revReset":await reveal(0);return;
+  case"revAll":S.tauto=false;await reveal((S.snap.cfg.results||[]).length);return;
+  case"revReset":if(!confirm("Hide all results and start the count over?"))return;S.tauto=false;await reveal(0);return;
   case"openNight":window.open(location.pathname+"#/night","_blank");return;
   case"showWinner":await adminCall("show",{kind:"winner"});return;
  }}catch(err){toast(err.message)}}
