@@ -4,7 +4,8 @@ const ISSUE_IDS=["imm","abo","gun","hea","cli","pol","tax","edu"];
 const PALETTE=["#f08a1c","#f7d117","#8fd14f","#0f5b34","#12a3a3","#6fd3f7","#2340c8","#a23bd1","#f77fb3","#9b1b30","#8a5a2b","#2f3542"];
 const SYMBOLS=["🦅","🌲","⚓","🌾","🤝","🔥","⭐","🛠️","🌊","🏔️","🚀","🦫","🐻","🌵","🍎","⚡","🦉","🐺","🌽","🏭","🎸","🦬","🍊","🐢"];
 const isClaimed=x=>!!(x.name||(x.stances&&Object.keys(x.stances).length)||(x.emoji&&x.emoji!=="★"));
-const PIECE_TYPES={button:{cost:1,label:"Campaign button"},shirt:{cost:2,label:"T-shirt"},ad:{cost:3,label:"Commercial"}};
+const PIECE_TYPES={button:{cost:1,label:"Campaign button",reach:2},shirt:{cost:2,label:"T-shirt",reach:3},ad:{cost:3,label:"Commercial",reach:5}};
+const STATE_ABS=["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"];
 const PHASES=["platform","campaign","election","done"];
 const CODE_WORDS=["ELM","OAK","PINE","MAPLE","EAGLE","BELL","FLAG","STAR","RIVER","CEDAR","ORCA","LYNX","HAWK","BISON","FALCON","SUMMIT","HARBOR","PRAIRIE","CANYON","ASPEN"];
 const rid=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>"abcdefghjkmnpqrstuvwxyz23456789"[b%31]).join("")};
@@ -23,9 +24,11 @@ function makeApi(store,adminKey){
   await store.put("party:"+p.id,p);return p}
  async function newCode(pid,label,fixed){let code=fixed;if(!code||(await store.get("code:"+code))){for(let i=0;i<20;i++){code=makeCode();if(!(await store.get("code:"+code)))break}}
   await store.put("code:"+code,{pid,label});return code}
- const voteCfg=cfg=>{const v=(cfg&&cfg.voting)||{};const w=+v.w;return {on:!!v.on,w:[1,1.5,2].includes(w)?w:1,blocked:Array.isArray(v.blocked)?v.blocked:[]}};
- const effScore=(pc,v)=>{const vs=Object.values(pc.votes||{}),t=pc.score;if(!v.on)return t==null?null:t;let sum=vs.reduce((a,b)=>a+b,0),den=vs.length;if(t!=null){sum+=v.w*t;den+=v.w}return den?Math.round(sum/den*100)/100:null};
- const pub=(p,pcs,cfg)=>{const v=voteCfg(cfg),mine=pcs.filter(x=>x.pid===p.id);return {id:p.id,label:p.label,name:p.name,color:p.color,emoji:p.emoji,slogan:p.slogan,stances:p.stances,focus:p.focus,funds:p.funds,spent:mine.reduce((s,x)=>s+x.cost,0),pieces:mine.map(x=>{const vs=Object.values(x.votes||{});return {id:x.id,type:x.type,issue:x.issue,text:x.text,score:effScore(x,v),tscore:x.score==null?null:x.score,nv:vs.length,avg:vs.length?Math.round(vs.reduce((a,b)=>a+b,0)/vs.length*100)/100:null,hasImg:!!x.hasImg,cost:x.cost}})}};
+ const voteCfg=cfg=>{const v=(cfg&&cfg.voting)||{};const w=+v.w;return {on:!!v.on,w:[1,1.5,2].includes(w)?w:1,blocked:Array.isArray(v.blocked)?v.blocked:[],norm:v.norm!==false}};
+ const voterStats=pcs=>{const m={};let S=0,N=0;pcs.forEach(x=>Object.entries(x.votes||{}).forEach(([vp,s])=>{const o=m[vp]||(m[vp]={s:0,n:0});o.s+=s;o.n++;S+=s;N++}));return {m,center:N>=6?S/N:3}};
+ const adjVote=(s,vp,vs,norm)=>{if(!norm)return s;const st=vs.m[vp];if(!st||st.n<2)return s;const f=Math.min(1,(st.n-1)/3),mean=st.s/st.n;return Math.max(1,Math.min(5,s-(mean-vs.center)*f))};
+ const effScore=(pc,v,vs)=>{const ent=Object.entries(pc.votes||{}).map(([vp,s])=>adjVote(s,vp,vs,v.norm)),t=pc.score;if(!v.on)return t==null?null:t;let sum=ent.reduce((a,b)=>a+b,0),den=ent.length;if(t!=null){sum+=v.w*t;den+=v.w}return den?Math.round(sum/den*100)/100:null};
+ const pub=(p,pcs,cfg)=>{const v=voteCfg(cfg),vst=voterStats(pcs),mine=pcs.filter(x=>x.pid===p.id);return {id:p.id,label:p.label,name:p.name,color:p.color,emoji:p.emoji,slogan:p.slogan,stances:p.stances,focus:p.focus,funds:p.funds,spent:mine.reduce((s,x)=>s+x.cost,0),pieces:mine.map(x=>{const vs=Object.values(x.votes||{});return {id:x.id,type:x.type,issue:x.issue,text:x.text,score:effScore(x,v,vst),tscore:x.score==null?null:x.score,nv:vs.length,avg:vs.length?Math.round(vs.reduce((a,b)=>a+b,0)/vs.length*100)/100:null,hasImg:!!x.hasImg,cost:x.cost,states:Array.isArray(x.states)?x.states:[]}})}};
  async function snapshot(){const [cfg,ps,pcs,pump]=await Promise.all([getCfg(),partiesList(),pieces(),store.get("pump")]);return {cfg,parties:ps.map(p=>pub(p,pcs,cfg)),pump:pump||null,ts:Date.now()}}
  function cleanParty(inp,cfg,old){
   const p={...old};
@@ -77,11 +80,13 @@ function makeApi(store,adminKey){
     const mine=pcs.filter(x=>x.pid===p.id);let spent=mine.reduce((s,x)=>s+x.cost,0),have=mine.length;
     const iss=(p.focus&&p.focus.length?p.focus:ISSUE_IDS).slice();
     for(let k=0;k<per;k++){const type=kinds[(made+k)%3],t=PIECE_TYPES[type];if(have>=12||spent+t.cost>p.funds)break;
-     const issue=iss[k%iss.length],id="pc"+rid(7);const pc={id,pid:p.id,type,issue,text:LINES[issue],score:scored?1+Math.floor(Math.random()*5):null,cost:t.cost,hasImg:false,test:true,created:Date.now()};
+     const issue=iss[k%iss.length],id="pc"+rid(7);const pool=["CA","TX","FL","NY","PA","IL","OH","GA","NC","MI","AZ","WI"].sort(()=>Math.random()-.5);const pc={id,pid:p.id,type,issue,text:LINES[issue],states:pool.slice(0,t.reach),score:scored?1+Math.floor(Math.random()*5):null,cost:t.cost,hasImg:false,test:true,created:Date.now()};
      await store.put("piece:"+id,pc);spent+=t.cost;have++;made++}}
    return J(200,{ok:true,made})}
   if(a==="clear_test_ads"){let n=0;for(const x of await pieces())if(x.test){await store.del("piece:"+x.id);n++}return J(200,{ok:true,removed:n})}
-  if(a==="voting"){const v=cfg.voting||{on:false,w:1,blocked:[]};if(b.on!==undefined)v.on=!!b.on;if(b.w!==undefined){const w=+b.w;v.w=[1,1.5,2].includes(w)?w:1}if(b.toggle){const i=(v.blocked=v.blocked||[]).indexOf(b.toggle);if(i>=0)v.blocked.splice(i,1);else v.blocked.push(b.toggle)}if(b.allow==="all")v.blocked=[];cfg.voting=v;await store.put("cfg",cfg);return J(200,{cfg})}
+  if(a==="voting"){const v=cfg.voting||{on:false,w:1,blocked:[]};if(b.on!==undefined)v.on=!!b.on;if(b.w!==undefined){const w=+b.w;v.w=[1,1.5,2].includes(w)?w:1}if(b.toggle){const i=(v.blocked=v.blocked||[]).indexOf(b.toggle);if(i>=0)v.blocked.splice(i,1);else v.blocked.push(b.toggle)}if(b.allow==="all")v.blocked=[];if(b.norm!==undefined)v.norm=!!b.norm;cfg.voting=v;await store.put("cfg",cfg);return J(200,{cfg})}
+  if(a==="votes"){const out=[];for(const x of await pieces())out.push({id:x.id,pid:x.pid,votes:x.votes||{},rub:x.rub||{}});return J(200,{pieces:out})}
+  if(a==="clear_votes"){let n=0;for(const x of await pieces()){if(x.votes&&b.pid in x.votes){delete x.votes[b.pid];if(x.rub)delete x.rub[b.pid];await store.put("piece:"+x.id,x);n++}}return J(200,{ok:true,removed:n})}
   if(a==="reset"){
    if(b.scope==="election"){cfg.results=null;cfg.revealed=0;cfg.phase="campaign";await store.put("cfg",cfg)}
    else if(b.scope==="all"){for(const pre of ["party:","code:","piece:","img:"])for(const r of await store.list(pre))await store.del(r.k);await store.del("cfg");await store.del("counter")}
@@ -98,15 +103,17 @@ function makeApi(store,adminKey){
   if(path==="/piece"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});if(cfg.phase!=="campaign")return J(403,{error:"Campaign pieces open during the Campaign phase."});
    const t=PIECE_TYPES[(body.piece||{}).type];if(!t)return J(400,{error:"Pick a piece type."});const inp=body.piece;if(!ISSUE_IDS.includes(inp.issue))return J(400,{error:"Pick an issue to target."});
    const text=clampStr(inp.text,280);if(text.length<8)return J(400,{error:"Write your message (at least a sentence)."});
+   const sts=[...new Set((Array.isArray(inp.states)?inp.states:[]).map(x=>String(x).toUpperCase()).filter(x=>STATE_ABS.includes(x)))].slice(0,t.reach);if(!sts.length)return J(400,{error:"Pick at least one state to target."});
    const pcs=(await pieces()).filter(x=>x.pid===r.p.id);const spent=pcs.reduce((s,x)=>s+x.cost,0);if(spent+t.cost>r.p.funds)return J(403,{error:"Not enough campaign funds."});
    if(pcs.length>=12)return J(403,{error:"That's the limit of 12 pieces."});
    let img=null;if(typeof inp.img==="string"&&inp.img.startsWith("data:image/")){if(inp.img.length>220000)return J(413,{error:"Image too large."});img=inp.img}
-   const id="pc"+rid(7);const pc={id,pid:r.p.id,type:inp.type,issue:inp.issue,text,score:null,cost:t.cost,hasImg:!!img,created:Date.now()};
+   const id="pc"+rid(7);const pc={id,pid:r.p.id,type:inp.type,issue:inp.issue,text,states:sts,score:null,cost:t.cost,hasImg:!!img,created:Date.now()};
    await store.put("piece:"+id,pc);if(img)await store.put("img:"+id,img);return J(200,{piece:pc})}
-  if(path==="/myvotes"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});const out={};for(const x of await pieces())if(x.votes&&x.votes[r.p.id])out[x.id]=x.votes[r.p.id];return J(200,{votes:out})}
+  if(path==="/myvotes"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});const out={},rub={};for(const x of await pieces())if(x.votes&&x.votes[r.p.id]){out[x.id]=x.votes[r.p.id];if(x.rub&&x.rub[r.p.id])rub[x.id]=x.rub[r.p.id]}return J(200,{votes:out,rub})}
   if(path==="/vote"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});const v=voteCfg(cfg);if(!v.on)return J(403,{error:"Voting isn't open right now."});if(cfg.phase!=="campaign")return J(403,{error:"Voting is open during the Campaign phase."});if(v.blocked.includes(r.p.id))return J(403,{error:"Your teacher hasn't opened voting for your team."});
-   const pc=await store.get("piece:"+clampStr(body.id,20));if(!pc)return J(404,{error:"That piece is gone."});if(pc.pid===r.p.id)return J(403,{error:"You can't vote on your own campaign."});const s=parseInt(body.score,10);if(!(s>=1&&s<=5))return J(400,{error:"Pick 1 to 5."});
-   pc.votes=pc.votes||{};pc.votes[r.p.id]=s;await store.put("piece:"+pc.id,pc);return J(200,{ok:true})}
+   const pc=await store.get("piece:"+clampStr(body.id,20));if(!pc)return J(404,{error:"That piece is gone."});if(pc.pid===r.p.id)return J(403,{error:"You can't vote on your own campaign."});
+   const rb=Array.isArray(body.r)?body.r.map(n=>parseInt(n,10)):null;if(!rb||rb.length!==3||rb.some(n=>!(n>=1&&n<=5)))return J(400,{error:"Rate all three: 1 to 5."});
+   pc.votes=pc.votes||{};pc.rub=pc.rub||{};pc.rub[r.p.id]=rb;pc.votes[r.p.id]=Math.round(rb.reduce((a,b)=>a+b,0)/3*100)/100;await store.put("piece:"+pc.id,pc);return J(200,{ok:true,vote:pc.votes[r.p.id]})}
   if(path==="/piece/delete"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});if(cfg.phase!=="campaign")return J(403,{error:"Locked."});const pc=await store.get("piece:"+body.id);if(!pc||pc.pid!==r.p.id)return J(404,{error:"Not found."});await store.del("piece:"+pc.id);await store.del("img:"+pc.id);return J(200,{ok:true})}
   if(path==="/admin"&&method==="POST")return admin(body);
   return J(404,{error:"not found"})}
