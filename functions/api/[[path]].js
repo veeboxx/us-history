@@ -112,8 +112,8 @@ function makeApi(store,adminKey){
   if(path==="/myvotes"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});const out={},rub={};for(const x of await pieces())if(x.votes&&x.votes[r.p.id]){out[x.id]=x.votes[r.p.id];if(x.rub&&x.rub[r.p.id])rub[x.id]=x.rub[r.p.id]}return J(200,{votes:out,rub})}
   if(path==="/vote"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});const v=voteCfg(cfg);if(!v.on)return J(403,{error:"Voting isn't open right now."});if(cfg.phase!=="campaign")return J(403,{error:"Voting is open during the Campaign phase."});if(v.blocked.includes(r.p.id))return J(403,{error:"Your teacher hasn't opened voting for your team."});
    const pc=await store.get("piece:"+clampStr(body.id,20));if(!pc)return J(404,{error:"That piece is gone."});if(pc.pid===r.p.id)return J(403,{error:"You can't vote on your own campaign."});
-   const rb=Array.isArray(body.r)?body.r.map(n=>parseInt(n,10)):null;if(!rb||rb.length!==3||rb.some(n=>!(n>=1&&n<=5)))return J(400,{error:"Rate all three: 1 to 5."});
-   pc.votes=pc.votes||{};pc.rub=pc.rub||{};pc.rub[r.p.id]=rb;pc.votes[r.p.id]=Math.round(rb.reduce((a,b)=>a+b,0)/3*100)/100;await store.put("piece:"+pc.id,pc);return J(200,{ok:true,vote:pc.votes[r.p.id]})}
+   const rb=Array.isArray(body.r)?body.r.map(n=>parseInt(n,10)):null;if(!rb||rb.length<2||rb.length>3||rb.some(n=>!(n>=1&&n<=5)))return J(400,{error:"Rate both: 1 to 5."});
+   pc.votes=pc.votes||{};pc.rub=pc.rub||{};pc.rub[r.p.id]=rb;pc.votes[r.p.id]=Math.round(rb.reduce((a,b)=>a+b,0)/rb.length*100)/100;await store.put("piece:"+pc.id,pc);return J(200,{ok:true,vote:pc.votes[r.p.id]})}
   if(path==="/piece/delete"&&method==="POST"){const r=await partyByCode(body.code);if(!r)return J(404,{error:"Bad code."});if(cfg.phase!=="campaign")return J(403,{error:"Locked."});const pc=await store.get("piece:"+body.id);if(!pc||pc.pid!==r.p.id)return J(404,{error:"Not found."});await store.del("piece:"+pc.id);await store.del("img:"+pc.id);return J(200,{ok:true})}
   if(path==="/admin"&&method==="POST")return admin(body);
   return J(404,{error:"not found"})}
