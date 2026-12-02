@@ -459,7 +459,7 @@ function makeApi(store,adminKey){
   if("slogan" in inp)p.slogan=clampStr(inp.slogan,70);
   if("emoji" in inp)p.emoji=clampStr(inp.emoji,4)||"★";
   if("color" in inp&&/^#[0-9a-f]{6}$/i.test(inp.color))p.color=inp.color;
-  if(cfg.phase==="platform"){
+  if(cfg.phase==="platform"||cfg.phase==="campaign"){
    if(inp.stances&&typeof inp.stances==="object"){const s={};ISSUE_IDS.forEach(i=>{const v=parseInt(inp.stances[i],10);if(v>=1&&v<=5)s[i]=v});p.stances=s}
    if(Array.isArray(inp.focus)){p.focus=[...new Set(inp.focus.filter(i=>ISSUE_IDS.includes(i)))].slice(0,3)}
   }
@@ -1031,7 +1031,7 @@ function pieceCard(pc,own){const t=PIECE_TYPES[pc.type];return `<div class="pc">
 /* ===== HQ (student party) ===== */
 function takenBy(kind,val){const me=S.me&&S.me.party&&S.me.party.id;const o=S.snap.parties.find(p=>p.id!==me&&isClaimed(p)&&(kind==='color'?p.color===val:p.emoji===val));return o?(o.name||o.label||'another team'):null}
 function refreshPickers(){$$('#pColors button').forEach(b=>{const t=takenBy('color',b.dataset.c);b.disabled=!!t;b.classList.toggle('taken',!!t);b.title=t?'Taken by '+t:''});$$('#pEmoji button').forEach(b=>{const t=takenBy('emoji',b.dataset.e);b.disabled=!!t;b.classList.toggle('taken',!!t);b.title=t?'Taken by '+t:''})}
-function hqLocked(){return S.snap.cfg.phase!=="platform"}
+function hqLocked(){const ph=S.snap.cfg.phase;return ph!=="platform"&&ph!=="campaign"}
 function hqView(){
  const p=S.me.party;
  return `<div class="wrap"><div class="phasewrap">${phaseBar()}</div>
@@ -1050,7 +1050,7 @@ function hqView(){
  </div><aside style="position:sticky;top:76px"><div id="hqLive">${hqLive()}</div></aside></div></div>`}
 function hqLockMsg(){const ph=S.snap.cfg.phase;
  if(ph==="platform")return `<div class="card sec" style="border-color:var(--hot)"><b>Platform phase is open.</b> Edit your stances any time until your teacher locks them.</div>`;
- if(ph==="campaign")return `<div class="card sec" style="border-color:var(--ok)"><b>Platforms are locked.</b> Time to campaign. Spend your funds on buttons, shirts, and commercials below.</div>`;
+ if(ph==="campaign")return `<div class="card sec" style="border-color:var(--ok)"><b>The campaign is on.</b> You can still adjust your stances and focus issues, and voters will respond to the platform you have on election night. Spend your funds on buttons, shirts, and commercials below.</div>`;
  return `<div class="card sec" style="border-color:var(--live)"><b>It's election time.</b> Everything is locked. Watch the map.</div>`}
 function issueCard(i){const p=S.me.party,v=p.stances[i.id],f=(p.focus||[]).includes(i.id);
  return `<div class="issue" data-issue="${i.id}"><header><span style="font-size:26px">${i.icon}</span><div><h3>${i.name}</h3><div class="q">${i.q}</div></div><button class="fbtn ${f?"on":""}" data-focus="${i.id}">${f?"★ Focus":"☆ Focus"}</button></header>
@@ -1089,7 +1089,7 @@ function voteArea(){
 async function hqVote(b){try{await api("POST","/vote",{code:S.me.code,id:b.dataset.vote,score:+b.dataset.n});(S.myVotes=S.myVotes||{})[b.dataset.vote]=+b.dataset.n;$$(`[data-vote="${b.dataset.vote}"]`).forEach(x=>x.classList.toggle("on",x===b));toast("Vote saved")}catch(err){toast(err.message)}}
 function campaignArea(){
  const ph=S.snap.cfg.phase;const p=S.me.party;
- if(ph==="platform")return `<p class="muted">The campaign opens after platforms are locked. Start thinking now: which issue will you target, and what would make a voter in that state say "that's for me"?</p>${hqPieces()?`<div id="hqPieces">${hqPieces()}</div>`:`<div id="hqPieces"></div>`}`;
+ if(ph==="platform")return `<p class="muted">The campaign opens next, and you can still tweak your platform then. Start thinking now: which issue will you target, and what would make a voter in that state say "that's for me"?</p>${hqPieces()?`<div id="hqPieces">${hqPieces()}</div>`:`<div id="hqPieces"></div>`}`;
  const funds=(p.funds||0)-(p.spent||0);
  const open=ph==="campaign";
  return `${open?`<p class="muted">You have <b style="color:var(--ink)">$${funds}</b> to spend. Your teacher scores each piece from 0 to 5 on how clearly it targets an issue, how well it fits what voters in those states want, and how accurate and persuasive it is. Higher scores nudge states that care about your issue.</p>
@@ -1142,7 +1142,7 @@ function teacherDyn(){
  const t=S.teacherTab,c=S.snap.cfg;
  if(t==="run")return tRun();if(t==="codes")return tCodes();if(t==="score")return tScore();return tTools()}
 function tRun(){
- const c=S.snap.cfg,P=[["platform","1 · Build platforms","Students pick stances and focus issues"],["campaign","2 · Campaign","Stances lock. Students make buttons, shirts, ads"],["election","3 · Election night","Everything locks. Run the election and reveal"],["done","4 · Debrief","Final map and upsets"]];
+ const c=S.snap.cfg,P=[["platform","1 · Build platforms","Students pick stances and focus issues"],["campaign","2 · Campaign","Students make buttons, shirts, ads, and can still adjust platforms"],["election","3 · Election night","Everything locks. Run the election and reveal"],["done","4 · Debrief","Final map and upsets"]];
  const nParties=S.snap.parties.filter(inRace).length;
  return `<div class="card sec"><h2>Phase</h2><div class="evs">${P.map(p=>`<button class="ev ${c.phase===p[0]?"on":""}" data-phase="${p[0]}"><b>${p[1]}</b><small>${p[2]}</small></button>`).join("")}</div>
  <div class="note">${nParties} of ${S.snap.parties.length} parties have picked positions. Going back to an earlier phase clears election results.</div></div>

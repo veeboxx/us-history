@@ -33,7 +33,7 @@ function makeApi(store,adminKey){
   if("slogan" in inp)p.slogan=clampStr(inp.slogan,70);
   if("emoji" in inp)p.emoji=clampStr(inp.emoji,4)||"★";
   if("color" in inp&&/^#[0-9a-f]{6}$/i.test(inp.color))p.color=inp.color;
-  if(cfg.phase==="platform"){
+  if(cfg.phase==="platform"||cfg.phase==="campaign"){
    if(inp.stances&&typeof inp.stances==="object"){const s={};ISSUE_IDS.forEach(i=>{const v=parseInt(inp.stances[i],10);if(v>=1&&v<=5)s[i]=v});p.stances=s}
    if(Array.isArray(inp.focus)){p.focus=[...new Set(inp.focus.filter(i=>ISSUE_IDS.includes(i)))].slice(0,3)}
   }
