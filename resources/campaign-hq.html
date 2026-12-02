@@ -392,6 +392,11 @@ html[data-theme=dark] .dot{border-color:var(--ink)}
 .rpn{position:fixed;right:18px;top:14px;font:700 12px var(--label);letter-spacing:.14em;color:#9fb2d6;z-index:2}
 .rk{max-width:980px;margin:18px auto 0;text-align:left}.rk .kis b{color:#fff}.rk .kis{grid-template-columns:minmax(220px,300px) 1fr}
 .tv.report .kleg{justify-content:center;margin-top:14px}
+
+.rprog.paused i{animation-play-state:paused}
+.rctl{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;background:#0b1020e6;border:1px solid #ffffff22;border-radius:99px;padding:8px 10px;z-index:3;opacity:.35;transition:opacity .25s}
+.tv.report:hover .rctl,.rctl:focus-within{opacity:1}
+.rctl button{background:#ffffff14;color:#fff;border:0;border-radius:99px;padding:8px 16px;font:700 13px var(--label);letter-spacing:.06em;cursor:pointer}.rctl button:hover{background:#ffffff2a}.rctl button.on{background:#2c4a86}
 </style></head><body><div id="app"></div><div id="slips" class="slips"></div>
 <script>const ISSUES=[
 {id:"imm",icon:"🛂",name:"Immigration & the border",q:"What should the country do about immigration?",
@@ -501,7 +506,7 @@ function makeApi(store,adminKey){
   if(a==="score"){const pc=await store.get("piece:"+b.id);if(!pc)return J(404,{error:"no piece"});const s=b.score===null?null:Math.max(0,Math.min(5,parseInt(b.score,10)||0));pc.score=s;await store.put("piece:"+pc.id,pc);return J(200,{ok:true})}
   if(a==="results"){if(!Array.isArray(b.results))return J(400,{error:"no results"});cfg.results=b.results.slice(0,260);cfg.revealed=0;cfg.phase="election";cfg.show=null;{const ch={};if(b.chances&&typeof b.chances==="object")for(const k of Object.keys(b.chances).slice(0,20)){const v=+b.chances[k];if(isFinite(v))ch[String(k).slice(0,12)]=Math.max(0,Math.min(1,v))}cfg.chances=ch}await store.put("cfg",cfg);return J(200,{cfg})}
   if(a==="pump"){await store.put("pump",{busy:!!b.busy,n:Math.max(0,parseInt(b.n,10)||0),hold:b.hold==="first"||b.hold==="again"?b.hold:null,ts:Date.now()});return J(200,{ok:true})}
-  if(a==="show"){if(!["intro","winner","continue","report"].includes(b.kind))return J(400,{error:"bad kind"});cfg.show={kind:b.kind,ts:Date.now()};await store.put("cfg",cfg);return J(200,{cfg})}
+  if(a==="show"){if(!["intro","winner","continue","report","rpause","rloop","rnext","rprev","rclose"].includes(b.kind))return J(400,{error:"bad kind"});cfg.show={kind:b.kind,ts:Date.now()};await store.put("cfg",cfg);return J(200,{cfg})}
   if(a==="reveal"){const len=(cfg.results||[]).length;cfg.revealed=Math.max(0,Math.min(len,parseInt(b.n,10)||0));cfg.phase=(len&&cfg.revealed>=len)?"done":"election";await store.put("cfg",cfg);return J(200,{cfg})}
   if(a==="delete_party"){const p=await store.get("party:"+b.pid);if(!p)return J(404,{error:"no party"});for(const r of await store.list("code:"))if(r.v.pid===p.id)await store.del(r.k);for(const x of await pieces())if(x.pid===p.id){await store.del("piece:"+x.id);await store.del("img:"+x.id)}await store.del("party:"+p.id);return J(200,{ok:true})}
   if(a==="seed"){ // practice parties so the board has something on it
@@ -717,7 +722,7 @@ pg.push({tag:"WHAT MATTERED",title:"What voters cared about",body:`<div class="r
 function rpAds(){const pg=[];
  const pcs=S.snap.parties.flatMap(p=>(p.pieces||[]).map(x=>({...x,p})));
  if(pcs.length){const top=pcs.filter(x=>x.score!=null).sort((a,b)=>b.score-a.score).slice(0,3);
-  pg.push({tag:"ON THE CAMPAIGN TRAIL",title:"The ads and the trail",body:`<div class="rstat"><div><b>${pcs.length}</b><span>campaign pieces</span></div><div><b>${pcs.filter(x=>x.type==="ad").length}</b><span>commercials</span></div><div><b>${S.snap.parties.reduce((n,p)=>n+(p.spent||0),0)}</b><span>funds spent</span></div></div>${top.length?`<div class="rtab">${top.map((x,i)=>`<div class="rr ad" style="--d:${.5+i*.25}s">${dotOf(x.p,36)}<b>${esc(pname(x.p))}</b><span>${ISS_BY[x.issue].icon} ${esc(ISS_BY[x.issue].name)}</span><em class="up">${x.score}/5</em><q>${esc(x.text)}</q></div>`).join("")}</div>`:""}`})}
+  pg.push({tag:"ON THE CAMPAIGN TRAIL",title:"The ads and the trail",body:`<div class="rstat"><div><b>${pcs.length}</b><span>campaign pieces</span></div><div><b>${pcs.filter(x=>x.type==="ad").length}</b><span>commercials</span></div><div><b>${S.snap.parties.reduce((n,p)=>n+(p.spent||0),0)}</b><span>funds spent</span></div></div>${top.length?`<div class="rtab">${top.map((x,i)=>`<div class="rr ad" style="--d:${.5+i*.25}s">${dotOf(x.p,36)}<b>${esc(pname(x.p))}</b><span>${ISS_BY[x.issue].icon} ${esc(ISS_BY[x.issue].name)}</span><em class="up">${Math.round(x.score*10)/10}/5</em><q>${esc(x.text)}</q></div>`).join("")}</div>`:""}`})}
  return pg}
 
 
@@ -731,6 +736,7 @@ function stateStudy(ab,odds,ps){
  pg.push({tag:"CASE STUDY · "+st.ev+" ELECTORAL VOTES",title:`Where the parties stand in ${esc(st.n)}`,body:`<div class="kiss rk">${keyRows(st,top,shown)}</div><div class="kleg">${shown.map(p=>`<span>${dotOf(p,22)} ${esc(pname(p))}</span>`).join("")}<span>▮ White tick = where ${esc(st.n)} voters lean</span></div><p class="rsub">The closer a party's dot is to the tick on the issues voters care about most, the better it does.</p>`});
  pg.push({tag:"CASE STUDY · "+st.ev+" ELECTORAL VOTES",title:`${esc(st.n)}: chance of winning`,body:`<div class="introrows">${o.slice(0,5).map((x,i)=>{const p=partyOf(x.id);return `<div class="irow" style="--d:${.3+i*.2}s">${dotOf(p,44)}<span class="iname">${esc(pname(p))}</span><div class="ibar"><i style="--c:${p?p.color:"#888"};--w:${Math.max(2,Math.round(x.p*100))}%"></i></div><b>${Math.round(x.p*100)}%</b></div>`}).join("")}</div><p class="rsub">A ${Math.round(o[0].p*100)}% favorite still loses about ${Math.round((1-o[0].p)*10)} times in 10. On election night, the dice get rolled.</p>`});
  return pg}
+const KEY_STATES=["TX","FL","PA","GA","MI"]; // fixed list for the projections report; California is the case study
 function preReportPages(){
  const cfg=S.snap.cfg,ps=effParties().filter(inRace);if(!ps.length)return [];
  const odds=allOdds(ps,cfg),proj=projected(odds);let ch=cfg.chances&&Object.keys(cfg.chances).length?cfg.chances:winChances(odds,1500);
@@ -742,12 +748,11 @@ function preReportPages(){
  const cr=ord.map(p=>({p,v:ch[p.id]||0})).sort((a,b)=>b.v-a.v);
  pg.push({tag:"WHO WINS?",title:"Chance of winning",body:`<div class="introrows">${cr.map((x,i)=>row(x.p,pname(x.p),x.v,Math.round(x.v*100)+"%",.3+i*.2)).join("")}${none>.03?row(null,"No one reaches 270 (House vote)",none,Math.round(none*100)+"%",.3+cr.length*.2):""}</div>`});
  pg.push(...stateStudy("CA",odds,ps));
- const big=STATES.filter(s=>s.ev>=19).sort((a,b)=>b.ev-a.ev);
- pg.push({tag:"THE BIG PRIZES",title:"The biggest states",body:`<div class="rtab">${big.map((s,i)=>{const o=odds[s.ab]||[],t=o[0];if(!t)return "";return `<div class="rr" style="--d:${.3+i*.18}s"><b>${esc(s.n)}</b><span>${s.ev} EV</span>${dotOf(partyOf(t.id),36)}<span>${esc(pname(partyOf(t.id)))}</span><em class="mid">${Math.round(t.p*100)}% chance</em></div>`}).join("")}</div><p class="rsub">Who is favored in each state right now. Platforms, focus issues and ads can all still move these.</p>`});
- const swing=STATES.map(s=>{const o=odds[s.ab]||[];return {s,o,gap:o.length>1?o[0].p-o[1].p:1}}).filter(x=>x.o.length>1&&x.s.ev>=8).sort((a,b)=>a.gap-b.gap).slice(0,5);
- if(swing.length){pg.push({tag:"BATTLEGROUND WATCH",title:"The top five swing states",body:`<div class="rtab">${swing.map((x,i)=>`<div class="rr" style="--d:${.3+i*.2}s"><b>${i+1}. ${esc(x.s.n)}</b><span>${x.s.ev} EV</span>${dotOf(partyOf(x.o[0].id),36)}<span>${esc(pname(partyOf(x.o[0].id)))} ${Math.round(x.o[0].p*100)}%</span>${dotOf(partyOf(x.o[1].id),36)}<span>${esc(pname(partyOf(x.o[1].id)))} ${Math.round(x.o[1].p*100)}%</span></div>`).join("")}</div><p class="rsub">These are the states where the top two parties are closest and plenty of electoral votes are at stake. A few points could decide them.</p>`});
-  swing.forEach((x,i)=>{const o=x.o,top=(o.top||[]).slice(0,3).map(id=>ISS_BY[id]);
-   pg.push({tag:`SWING STATE ${i+1} OF ${swing.length} · ${x.s.ev} ELECTORAL VOTES`,title:esc(x.s.n),body:`<div class="introrows">${o.slice(0,4).map((y,k)=>{const p=partyOf(y.id);return `<div class="irow" style="--d:${.3+k*.18}s">${dotOf(p,44)}<span class="iname">${esc(pname(p))}</span><div class="ibar"><i style="--c:${p?p.color:"#888"};--w:${Math.max(2,Math.round(y.p*100))}%"></i></div><b>${Math.round(y.p*100)}%</b></div>`}).join("")}</div><p class="rsub">Voters here care most about ${top.map(t=>`${t.icon} ${esc(t.name)}`).join(", ")}.</p>`})})}
+ KEY_STATES.forEach((ab,i)=>{const s=ST_BY[ab],o=odds[ab]||[];if(!s||!o.length)return;const top=(o.top||[]).slice(0,3).map(id=>ISS_BY[id]);
+  pg.push({tag:`KEY STATE ${i+1} OF ${KEY_STATES.length} · ${s.ev} ELECTORAL VOTES`,title:esc(s.n),body:`<div class="introrows">${o.slice(0,4).map((y,k)=>{const p=partyOf(y.id);return `<div class="irow" style="--d:${.3+k*.18}s">${dotOf(p,44)}<span class="iname">${esc(pname(p))}</span><div class="ibar"><i style="--c:${p?p.color:"#888"};--w:${Math.max(2,Math.round(y.p*100))}%"></i></div><b>${Math.round(y.p*100)}%</b></div>`}).join("")}</div><p class="rsub">Voters here care most about ${top.map(t=>`${t.icon} ${esc(t.name)}`).join(", ")}.</p>`})});
+ {const used=new Set(["CA",...KEY_STATES]);
+  const tight=STATES.filter(s=>!used.has(s.ab)&&s.ev>=4).map(s=>{const o=odds[s.ab]||[];return {s,o,gap:o.length>1?o[0].p-o[1].p:1}}).filter(x=>x.o.length>1).sort((a,b)=>a.gap-b.gap).slice(0,5);
+  if(tight.length)pg.push({tag:"TOO CLOSE TO CALL",title:"The closest races",body:`<div class="rtab">${tight.map((x,i)=>`<div class="rr" style="--d:${.3+i*.2}s"><b>${esc(x.s.n)}</b><span>${x.s.ev} EV</span>${dotOf(partyOf(x.o[0].id),36)}<span>${esc(pname(partyOf(x.o[0].id)))} ${Math.round(x.o[0].p*100)}%</span>${dotOf(partyOf(x.o[1].id),36)}<span>${esc(pname(partyOf(x.o[1].id)))} ${Math.round(x.o[1].p*100)}%</span></div>`).join("")}</div><p class="rsub">Outside the key states above, these are the races where the top two parties are closest. A few points could decide them.</p>`})}
  pg.push(...rpIssues(ps));pg.push(...rpAds());
  pg.push({tag:"THAT'S THE NEWS SO FAR",title:"Thanks for watching",body:`<p class="rsub">The race is still open. Keep working on your platform, your focus issues and where your ads are aimed, because election night is when the dice get rolled.</p>`});
  return pg}
@@ -774,18 +779,24 @@ function reportPages(){
   pg.push({tag:"THE HOUSE VOTE",title:"How the House decided",body:`<div class="rtab">${rounds.map((rd,i)=>{const vt=vtally(all.filter(r=>r.round===rd)),o=Object.entries(vt).sort((a,b)=>b[1]-a[1]);return `<div class="rr" style="--d:${.3+i*.25}s"><b>Ballot ${rd-1}</b>${o.map(([id,v])=>`<span class="chipv">${dotOf(partyOf(id),26)} ${v}</span>`).join("")}<em class="mid">${o[0][1]>=26?"26 reached":"no majority"}</em></div>`}).join("")}</div><p class="rsub">Each state's delegation casts one vote, and 26 of 50 wins.</p>`})}
  pg.push({tag:"THAT'S THE REPORT",title:"Thanks for watching",body:`<p class="rsub">${esc(pname(w))} takes the White House. Think about what moved the map: platforms, focus issues, and the ads that spoke to the right states at the right time.</p>`});
  return pg}
-let REPORT=null;
+let REPORT=null;const RPT_KINDS=["report","rpause","rloop","rnext","rprev","rclose"];
 function playReport(){
  const pg=reportPages();if(!pg.length){toast("No parties have picked positions yet.");return}
  SHOW.gen++;tvClear();if(REPORT)REPORT.stop();
- let i=0,timer=null,paused=false;const el=tvEl("full report","");
- const draw=()=>{const p=pg[i];const dur=i===0?9:14;el.innerHTML=`<div class="rprog"><i style="--a:${(i/pg.length*100).toFixed(2)}%;--b:${((i+1)/pg.length*100).toFixed(2)}%;animation-duration:${dur}s"></i></div><div class="rpn">${i+1} / ${pg.length}</div><div class="fx rpage" key="${i}"><small>${p.tag}</small><h1>${p.title}</h1>${p.body}<div class="rdots">${pg.map((_,k)=>`<i class="${k===i?"on":k<i?"past":""}"></i>`).join("")}</div><p class="click">Click, Space or → for next · ← back · Esc to close</p></div>`;
-  $$(".ibar i",el).forEach(b=>{b.style.setProperty("--w",b.style.getPropertyValue("--w"))});
-  clearTimeout(timer);timer=setTimeout(()=>{if(i<pg.length-1){i++;draw()}},i===0?9000:14000)};
- const next=()=>{if(i<pg.length-1){i++;draw()}else stop()},prev=()=>{if(i>0){i--;draw()}};
+ let i=0,timer=null,paused=false,loop=!!S.rLoop,left=0,t0=0;const el=tvEl("full report","");
+ const durOf=k=>(k===0?9:14)*1000;
+ const arm=ms=>{clearTimeout(timer);left=ms;t0=Date.now();if(paused)return;timer=setTimeout(()=>{if(i<pg.length-1){i++;draw()}else if(loop){i=0;draw()}},ms)};
+ const bar=()=>`<div class="rctl" id="rctl"><button data-ra="prev" title="Back (←)">◀</button><button data-ra="pause" title="Pause or play (P)">${paused?"▶ Play":"⏸ Pause"}</button><button data-ra="next" title="Next (→)">▶</button><button data-ra="loop" class="${loop?"on":""}" title="Loop (L)">🔁 Loop ${loop?"on":"off"}</button><button data-ra="close" title="Close (Esc)">✕</button></div>`;
+ const draw=()=>{const p=pg[i],dur=durOf(i)/1000;el.innerHTML=`<div class="rprog ${paused?"paused":""}"><i style="--a:${(i/pg.length*100).toFixed(2)}%;--b:${((i+1)/pg.length*100).toFixed(2)}%;animation-duration:${dur}s"></i></div><div class="rpn">${i+1} / ${pg.length}</div><div class="fx rpage" key="${i}"><small>${p.tag}</small><h1>${p.title}</h1>${p.body}<div class="rdots">${pg.map((_,k)=>`<i class="${k===i?"on":k<i?"past":""}"></i>`).join("")}</div><p class="click">Click, Space or → for next · ← back · P pause · L loop · Esc to close</p></div>${bar()}`;arm(durOf(i))};
+ const redrawBar=()=>{const b=$("#rctl",el);if(b)b.outerHTML=bar();const pr=$(".rprog",el);if(pr)pr.classList.toggle("paused",paused)};
+ const setPause=v=>{if(v===paused)return;paused=v;if(paused){clearTimeout(timer);left=Math.max(500,left-(Date.now()-t0))}else arm(left);redrawBar()};
+ const next=()=>{if(i<pg.length-1){i++;draw()}else if(loop){i=0;draw()}else stop()},prev=()=>{if(i>0){i--;draw()}};
+ const setLoop=v=>{loop=v;S.rLoop=v;redrawBar()};
  const stop=()=>{clearTimeout(timer);document.removeEventListener("keydown",key,true);tvOff(el);REPORT=null;const c=$("#confetti");if(c)c.remove()};
- const key=e=>{if(e.key==="Escape"){stop()}else if(e.key===" "||e.key==="Enter"||e.key==="ArrowRight"){e.preventDefault();e.stopPropagation();next()}else if(e.key==="ArrowLeft"){e.preventDefault();prev()}};
- el.addEventListener("click",next);document.addEventListener("keydown",key,true);REPORT={stop};
+ const act=k=>{if(k==="next")next();else if(k==="prev")prev();else if(k==="pause")setPause(!paused);else if(k==="loop")setLoop(!loop);else if(k==="close")stop()};
+ const key=e=>{const k=e.key;if(k==="Escape")stop();else if(k===" "||k==="Enter"||k==="ArrowRight"){e.preventDefault();e.stopPropagation();next()}else if(k==="ArrowLeft"){e.preventDefault();prev()}else if(k==="p"||k==="P"){setPause(!paused)}else if(k==="l"||k==="L"){setLoop(!loop)}};
+ el.addEventListener("click",e=>{const b=e.target.closest("[data-ra]");if(b){e.stopPropagation();act(b.dataset.ra);return}next()});
+ document.addEventListener("keydown",key,true);REPORT={stop,act};
  draw();requestAnimationFrame(()=>el.classList.add("in"))}
 function introScreen(){
  const ch=S.snap.cfg.chances||{},ps=effParties().filter(inRace).map(p=>({p,v:ch[p.id]||0})).sort((a,b)=>b.v-a.v);
@@ -796,8 +807,8 @@ function introScreen(){
 async function showPump(){
  if(R()!=="board"&&R()!=="night"){return}
  const cfg=S.snap.cfg;
- if(!SHOW.repInit){SHOW.repInit=true;SHOW.seenRep=cfg.show&&cfg.show.kind==="report"?cfg.show.ts:null}
- else if(cfg.show&&cfg.show.kind==="report"&&cfg.show.ts!==SHOW.seenRep){SHOW.seenRep=cfg.show.ts;if((S.snap.ts||Date.now())-cfg.show.ts<90000)playReport()}
+ if(!SHOW.repInit){SHOW.repInit=true;SHOW.seenRep=cfg.show&&RPT_KINDS.includes(cfg.show.kind)?cfg.show.ts:null}
+ else if(cfg.show&&RPT_KINDS.includes(cfg.show.kind)&&cfg.show.ts!==SHOW.seenRep){SHOW.seenRep=cfg.show.ts;if((S.snap.ts||Date.now())-cfg.show.ts<90000){if(cfg.show.kind==="report")playReport();else if(REPORT)REPORT.act({rpause:"pause",rloop:"loop",rnext:"next",rprev:"prev",rclose:"close"}[cfg.show.kind])}}
  if(!cfg.results||!(cfg.phase==="election"||cfg.phase==="done")){S.showN=0;SHOW.busy=false;return}
  const len=cfg.results.length;
  if(typeof S.showN!=="number"){S.showN=cfg.revealed;SHOW.seenTs=cfg.show?cfg.show.ts:null;return}
@@ -843,6 +854,7 @@ async function teacherAuto(){
  S.tauto=false;tDynRefresh()}
 function tScoreRefresh(){if(R()==="teacher"&&S.teacherTab==="score"){const t=$("#tDyn");if(t){t.innerHTML=teacherDyn();afterRender()}}}
 function tDynRefresh(){if(R()!=="teacher")return;const t=$("#tDyn");if(t&&S.teacherTab==="run"&&!(document.activeElement&&t.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))t.innerHTML=teacherDyn()}
+const rcRow=()=>`<div class="night tshow"><span class="lbl" style="margin:0 6px 0 0">News report remote</span><button class="btn ghost sm" data-rc="rprev">◀</button><button class="btn ghost sm" data-rc="rpause">⏯ Pause / play</button><button class="btn ghost sm" data-rc="rnext">▶</button><button class="btn ghost sm" data-rc="rloop">🔁 Loop on / off</button><button class="btn ghost sm" data-rc="rclose">✕ Close</button></div>`;
 function tShowCtl(){
  const c=S.snap.cfg,R2=resState(),len=R2?R2.all.length:0,n=c.revealed,up=projectorUp(),p=S.snap.pump,done=c.phase==="done"&&n>=len;
  const status=!up?`<span class="pdot off"></span>No projector connected. Open the Election Night screen on the projector and sign in there. Auto-run will use fixed timing until it connects.`
@@ -856,6 +868,7 @@ function tShowCtl(){
  if(n>0)b+=`<button class="btn ghost" id="revReset">⟲ Reset</button>`;
  if(n<len&&!done)b+=`<button class="btn ghost" id="revAll">Reveal all</button>`;
  b+=`<button class="btn" id="tcReport" title="Stats and info pages only, no state-by-state calls">📰 News report</button>`;
+ b+=`</div>${rcRow()}<div>`;
  return `<div class="night tshow">${b}</div><div class="pstat">${status}</div>`}
 
 /* ===== dedicated Election Night screen (#/night) ===== */
@@ -1233,7 +1246,7 @@ function tRun(){
  <div class="card sec"><h2>Breaking news</h2><p class="muted">Fire a news event to shift what voters care about in every state. Watch the map move.</p><div class="evs"><button class="ev ${!c.event?"on":""}" data-event=""><b>No event</b><small>Normal news cycle</small></button>${EVENTS.map(e=>`<button class="ev ${c.event===e.id?"on":""}" data-event="${e.id}"><b>${e.icon} ${e.name}</b><small>${e.desc}</small></button>`).join("")}</div></div>
  <div class="card sec"><h2>Election night</h2>
  ${c.results?`<p>Results are in. <b>${c.revealed}</b> of ${c.results.length} calls revealed${c.results.length>51?" (51 electoral calls, then House vote ballots because nobody reached 270)":" (51 states)"}.</p>${tShowCtl()}<div class="night"><button class="btn live" id="reroll">Re-roll the election</button></div>`
- :`<p class="muted">Open the Election Night screen on the projector. Run the election here or there. Each state is decided by a weighted roll using the final odds, and if nobody reaches 270 the House of Representatives decides.</p><div class="night"><button class="btn live" id="openNight">📺 Open the Election Night screen</button><button class="btn" id="runElection" ${nParties<1?"disabled":""}>Run the election</button><button class="btn" id="tcReport" title="Stats and info pages only">📰 News report</button></div>`}
+ :`<p class="muted">Open the Election Night screen on the projector. Run the election here or there. Each state is decided by a weighted roll using the final odds, and if nobody reaches 270 the House of Representatives decides.</p><div class="night"><button class="btn live" id="openNight">📺 Open the Election Night screen</button><button class="btn" id="runElection" ${nParties<1?"disabled":""}>Run the election</button><button class="btn" id="tcReport" title="Stats and info pages only">📰 News report</button></div>${rcRow()}`}
  <div class="note">Put the <b>Election Night screen</b> on the projector and run the show from here or from there. The projector plays each call, and these buttons control it. Students' screens update on their own.</div></div>`}
 function tCodes(){
  const rows=S.codes||[];
@@ -1294,6 +1307,7 @@ async function teacherClick(e){
  if(b=T("[data-ttab]")){S.teacherTab=b.dataset.ttab;if(S.teacherTab==="codes")await loadCodes();if(S.teacherTab==="score")loadVoteData(true);$$("[data-ttab]").forEach(x=>x.classList.toggle("on",x===b));$("#tDyn").innerHTML=teacherDyn();afterRender();return}
  if(b=T("[data-phase]")){await setPhase(b.dataset.phase);return}
  if(b=T("[data-event]")){await adminCall("event",{event:b.dataset.event||null});await fetchState();return}
+ if(b=T("[data-rc]")){await adminCall("show",{kind:b.dataset.rc});return}
  if(b=T("[data-vclear]")){if(!confirm("Remove every vote this team has cast? They can vote again."))return;const j=await adminCall("clear_votes",{pid:b.dataset.vclear});await fetchState();await loadVoteData(true);toast("Cleared "+j.removed+" vote"+(j.removed===1?"":"s"));return}
  if(b=T("[data-vw]")){await adminCall("voting",{w:+b.dataset.vw});await fetchState();tScoreRefresh();return}
  if(b=T("[data-vparty]")){await adminCall("voting",{toggle:b.dataset.vparty});await fetchState();tScoreRefresh();return}
