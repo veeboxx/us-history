@@ -385,6 +385,13 @@ html[data-theme=dark] .dot{border-color:var(--ink)}
 .vf{display:inline-block;background:#f0a020;color:#101010;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;margin:2px 4px 2px 0}
 .dt2{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:13px;vertical-align:middle}
 .vm td{text-align:center;font-family:var(--display)}.vm td.vlo{background:color-mix(in srgb,var(--red) 22%,transparent)}.vm td.vhi{background:color-mix(in srgb,var(--ok) 22%,transparent)}
+
+.tv.report{position:fixed}
+.rprog{position:fixed;left:0;right:0;top:0;height:6px;background:#ffffff1a;z-index:2}.rprog i{display:block;height:100%;width:var(--a);background:linear-gradient(90deg,#6db2ff,#ff5470);animation:rpprog linear forwards}
+@keyframes rpprog{from{width:var(--a)}to{width:var(--b)}}
+.rpn{position:fixed;right:18px;top:14px;font:700 12px var(--label);letter-spacing:.14em;color:#9fb2d6;z-index:2}
+.rk{max-width:980px;margin:18px auto 0;text-align:left}.rk .kis b{color:#fff}.rk .kis{grid-template-columns:minmax(220px,300px) 1fr}
+.tv.report .kleg{justify-content:center;margin-top:14px}
 </style></head><body><div id="app"></div><div id="slips" class="slips"></div>
 <script>const ISSUES=[
 {id:"imm",icon:"🛂",name:"Immigration & the border",q:"What should the country do about immigration?",
@@ -640,15 +647,17 @@ function partyOf(id){return effParties().find(p=>p.id===id)}
 function dotOf(p,sz){return `<span class="tvdot" style="background:${p?p.color:"#888"};color:${p?inkOn(p.color):"#fff"};${sz?`width:${sz}px;height:${sz}px;font-size:${sz*.55}px`:""}">${esc(p?p.emoji:"★")}</span>`}
 
 const KEYPOS=n=>((n-1)/4*100).toFixed(1)+"%";
+function keyRows(st,top,shown){
+return top.map((iss,k)=>{const I=ISS_BY[iss],seen={};
+  const dots=shown.map(p=>{const pos=p.stances[iss]||3;const c=(seen[pos]=(seen[pos]||0)+1)-1;const x=(pos-1)/4*100+c*3.2;return `<span class="kdot" style="left:${Math.min(x,98).toFixed(1)}%;background:${p.color};color:${inkOn(p.color)};animation-delay:${.5+k*.25}s" title="${esc(pname(p))}">${esc(p.emoji)}</span>`}).join("");
+  return `<div class="kis"><div><b><i>${I.icon}</i>${esc(I.name)}</b><small>Voters' #${k+1} issue here</small></div><div><div class="ktrack"><span class="ktick" style="left:${KEYPOS(st.lean[iss])}"></span>${dots}</div><div class="kends"><span>Position 1</span><span>Position 5</span></div></div></div>`}).join("")}
 async function keyRace(r){
  const gen=SHOW.gen,st=ST_BY[r.st],ps=effParties(),cfg=S.snap.cfg;
  const ids=Object.keys(r.p).sort((a,b)=>r.p[b]-r.p[a]),close=ids.length>1&&r.p[ids[0]]-r.p[ids[1]]<.08;
  if(!(st.ev>=19||(close&&st.ev>=10)))return;
  const o=stateOdds(st,ps,cfg),top=(o.top||[]).slice(0,3);if(!top.length)return;
  const shown=ids.slice(0,4).map(partyOf).filter(Boolean);
- const rows=top.map((iss,k)=>{const I=ISS_BY[iss],seen={};
-  const dots=shown.map(p=>{const pos=p.stances[iss]||3;const c=(seen[pos]=(seen[pos]||0)+1)-1;const x=(pos-1)/4*100+c*3.2;return `<span class="kdot" style="left:${Math.min(x,98).toFixed(1)}%;background:${p.color};color:${inkOn(p.color)};animation-delay:${.5+k*.25}s" title="${esc(pname(p))}">${esc(p.emoji)}</span>`}).join("");
-  return `<div class="kis"><div><b><i>${I.icon}</i>${esc(I.name)}</b><small>Voters' #${k+1} issue here</small></div><div><div class="ktrack"><span class="ktick" style="left:${KEYPOS(st.lean[iss])}"></span>${dots}</div><div class="kends"><span>Position 1</span><span>Position 5</span></div></div></div>`}).join("");
+ const rows=keyRows(st,top,shown);
  const el=tvEl("key",`<div class="tvhead"><span class="tvtag">${close?"TOO CLOSE TO CALL":"KEY RACE"}</span><div class="tvst"><b>${esc(st.n)}</b><span>${st.ev} electoral votes</span><small>${st.ev} votes is ${Math.round(st.ev/270*100)}% of the 270 needed to win.${close?" The top two are within a few points.":" What do voters here care about, and where does each party stand?"}</small></div></div><div class="kiss">${rows}</div><div class="kleg">${shown.map(p=>`<span>${dotOf(p,22)} ${esc(pname(p))}</span>`).join("")}<span>▮ White tick = where the state's voters lean</span></div>`);
  SHOW.overlayEl=el;await sleep(60);if(gen!==SHOW.gen)return;el.classList.add("in");
  await sleep(6200);if(gen!==SHOW.gen)return;tvOff(el);await sleep(450)}
@@ -711,6 +720,17 @@ function rpAds(){const pg=[];
   pg.push({tag:"ON THE CAMPAIGN TRAIL",title:"The ads and the trail",body:`<div class="rstat"><div><b>${pcs.length}</b><span>campaign pieces</span></div><div><b>${pcs.filter(x=>x.type==="ad").length}</b><span>commercials</span></div><div><b>${S.snap.parties.reduce((n,p)=>n+(p.spent||0),0)}</b><span>funds spent</span></div></div>${top.length?`<div class="rtab">${top.map((x,i)=>`<div class="rr ad" style="--d:${.5+i*.25}s">${dotOf(x.p,36)}<b>${esc(pname(x.p))}</b><span>${ISS_BY[x.issue].icon} ${esc(ISS_BY[x.issue].name)}</span><em class="up">${x.score}/5</em><q>${esc(x.text)}</q></div>`).join("")}</div>`:""}`})}
  return pg}
 
+
+function stateStudy(ab,odds,ps){
+ const st=ST_BY[ab],o=odds[ab]||[];if(!o.length)return [];
+ const top=(o.top||[]).slice(0,3),shown=o.slice(0,4).map(x=>partyOf(x.id)).filter(Boolean);
+ const iw=ISS_IDS.map(i=>[i,st.w[i]]).sort((a,b)=>b[1]-a[1]),mx=iw[0][1];
+ const care=iw.slice(0,5).map(([i,w],k)=>`<div class="rr" style="--d:${.25+k*.12}s"><b>${ISS_BY[i].icon} ${esc(ISS_BY[i].name)}</b><div class="ibar"><i style="--c:#6db2ff;--w:${Math.round(w/mx*100)}%"></i></div><span>#${k+1}</span></div>`).join("");
+ const pg=[];
+ pg.push({tag:"CASE STUDY · "+st.ev+" ELECTORAL VOTES",title:`What ${esc(st.n)} cares about`,body:`<div class="rtab iss">${care}</div><p class="rsub">${esc(st.n)} is worth ${st.ev} of the 538 electoral votes, about ${Math.round(st.ev/270*100)}% of what it takes to win. Its voters care about some issues far more than others.</p>`});
+ pg.push({tag:"CASE STUDY · "+st.ev+" ELECTORAL VOTES",title:`Where the parties stand in ${esc(st.n)}`,body:`<div class="kiss rk">${keyRows(st,top,shown)}</div><div class="kleg">${shown.map(p=>`<span>${dotOf(p,22)} ${esc(pname(p))}</span>`).join("")}<span>▮ White tick = where ${esc(st.n)} voters lean</span></div><p class="rsub">The closer a party's dot is to the tick on the issues voters care about most, the better it does.</p>`});
+ pg.push({tag:"CASE STUDY · "+st.ev+" ELECTORAL VOTES",title:`${esc(st.n)}: chance of winning`,body:`<div class="introrows">${o.slice(0,5).map((x,i)=>{const p=partyOf(x.id);return `<div class="irow" style="--d:${.3+i*.2}s">${dotOf(p,44)}<span class="iname">${esc(pname(p))}</span><div class="ibar"><i style="--c:${p?p.color:"#888"};--w:${Math.max(2,Math.round(x.p*100))}%"></i></div><b>${Math.round(x.p*100)}%</b></div>`}).join("")}</div><p class="rsub">A ${Math.round(o[0].p*100)}% favorite still loses about ${Math.round((1-o[0].p)*10)} times in 10. On election night, the dice get rolled.</p>`});
+ return pg}
 function preReportPages(){
  const cfg=S.snap.cfg,ps=effParties().filter(inRace);if(!ps.length)return [];
  const odds=allOdds(ps,cfg),proj=projected(odds);let ch=cfg.chances&&Object.keys(cfg.chances).length?cfg.chances:winChances(odds,1500);
@@ -721,15 +741,18 @@ function preReportPages(){
  pg.push({tag:"THE PROJECTIONS",title:"Where the electoral count stands",body:`<div class="introrows">${ord.map((p,i)=>row(p,pname(p),(proj[p.id]||0)/538,Math.round(proj[p.id]||0),.3+i*.2,"projected electoral votes")).join("")}</div><p class="rsub">270 electoral votes wins the White House. Nothing has been counted yet. These are the numbers before election night.</p>`});
  const cr=ord.map(p=>({p,v:ch[p.id]||0})).sort((a,b)=>b.v-a.v);
  pg.push({tag:"WHO WINS?",title:"Chance of winning",body:`<div class="introrows">${cr.map((x,i)=>row(x.p,pname(x.p),x.v,Math.round(x.v*100)+"%",.3+i*.2)).join("")}${none>.03?row(null,"No one reaches 270 (House vote)",none,Math.round(none*100)+"%",.3+cr.length*.2):""}</div>`});
+ pg.push(...stateStudy("CA",odds,ps));
  const big=STATES.filter(s=>s.ev>=19).sort((a,b)=>b.ev-a.ev);
  pg.push({tag:"THE BIG PRIZES",title:"The biggest states",body:`<div class="rtab">${big.map((s,i)=>{const o=odds[s.ab]||[],t=o[0];if(!t)return "";return `<div class="rr" style="--d:${.3+i*.18}s"><b>${esc(s.n)}</b><span>${s.ev} EV</span>${dotOf(partyOf(t.id),36)}<span>${esc(pname(partyOf(t.id)))}</span><em class="mid">${Math.round(t.p*100)}% chance</em></div>`}).join("")}</div><p class="rsub">Who is favored in each state right now. Platforms, focus issues and ads can all still move these.</p>`});
- const tight=STATES.map(s=>{const o=odds[s.ab]||[];return {s,o,gap:o.length>1?o[0].p-o[1].p:1}}).filter(x=>x.o.length>1).sort((a,b)=>a.gap-b.gap).slice(0,5);
- if(tight.length)pg.push({tag:"BATTLEGROUND WATCH",title:"The closest states",body:`<div class="rtab">${tight.map((x,i)=>`<div class="rr" style="--d:${.3+i*.2}s"><b>${esc(x.s.n)}</b><span>${x.s.ev} EV</span>${dotOf(partyOf(x.o[0].id),36)}<span>${esc(pname(partyOf(x.o[0].id)))} ${Math.round(x.o[0].p*100)}%</span>${dotOf(partyOf(x.o[1].id),36)}<span>${esc(pname(partyOf(x.o[1].id)))} ${Math.round(x.o[1].p*100)}%</span></div>`).join("")}</div><p class="rsub">These states could go either way.</p>`});
+ const swing=STATES.map(s=>{const o=odds[s.ab]||[];return {s,o,gap:o.length>1?o[0].p-o[1].p:1}}).filter(x=>x.o.length>1&&x.s.ev>=8).sort((a,b)=>a.gap-b.gap).slice(0,5);
+ if(swing.length){pg.push({tag:"BATTLEGROUND WATCH",title:"The top five swing states",body:`<div class="rtab">${swing.map((x,i)=>`<div class="rr" style="--d:${.3+i*.2}s"><b>${i+1}. ${esc(x.s.n)}</b><span>${x.s.ev} EV</span>${dotOf(partyOf(x.o[0].id),36)}<span>${esc(pname(partyOf(x.o[0].id)))} ${Math.round(x.o[0].p*100)}%</span>${dotOf(partyOf(x.o[1].id),36)}<span>${esc(pname(partyOf(x.o[1].id)))} ${Math.round(x.o[1].p*100)}%</span></div>`).join("")}</div><p class="rsub">These are the states where the top two parties are closest and plenty of electoral votes are at stake. A few points could decide them.</p>`});
+  swing.forEach((x,i)=>{const o=x.o,top=(o.top||[]).slice(0,3).map(id=>ISS_BY[id]);
+   pg.push({tag:`SWING STATE ${i+1} OF ${swing.length} · ${x.s.ev} ELECTORAL VOTES`,title:esc(x.s.n),body:`<div class="introrows">${o.slice(0,4).map((y,k)=>{const p=partyOf(y.id);return `<div class="irow" style="--d:${.3+k*.18}s">${dotOf(p,44)}<span class="iname">${esc(pname(p))}</span><div class="ibar"><i style="--c:${p?p.color:"#888"};--w:${Math.max(2,Math.round(y.p*100))}%"></i></div><b>${Math.round(y.p*100)}%</b></div>`}).join("")}</div><p class="rsub">Voters here care most about ${top.map(t=>`${t.icon} ${esc(t.name)}`).join(", ")}.</p>`})})}
  pg.push(...rpIssues(ps));pg.push(...rpAds());
  pg.push({tag:"THAT'S THE NEWS SO FAR",title:"Thanks for watching",body:`<p class="rsub">The race is still open. Keep working on your platform, your focus issues and where your ads are aimed, because election night is when the dice get rolled.</p>`});
  return pg}
 function reportPages(){
- const cfg=S.snap.cfg;if(!(cfg.results&&(cfg.phase==="election"||cfg.phase==="done")))return preReportPages();const all=cfg.results,r1=all.filter(r=>r.round===1),ro=all.some(r=>r.round>=2),ft=finalTally();if(!ft||!ft.rows.length)return [];
+ const cfg=S.snap.cfg;if(!(cfg.results&&cfg.results.length&&cfg.revealed>=cfg.results.length&&(cfg.phase==="election"||cfg.phase==="done")))return preReportPages();const all=cfg.results,r1=all.filter(r=>r.round===1),ro=all.some(r=>r.round>=2),ft=finalTally();if(!ft||!ft.rows.length)return [];
  const ev=tally(r1),won={};r1.forEach(r=>won[r.w]=(won[r.w]||0)+1);
  const ps=effParties().filter(inRace),proj=projected(allOdds(ps,cfg)),[wid,wv]=ft.rows[0],w=partyOf(wid);
  const row=(p,label,frac,val,d,sub)=>`<div class="irow" style="--d:${d}s">${dotOf(p,44)}<span class="iname">${esc(label)}${sub?`<small>${sub}</small>`:""}</span><div class="ibar"><i style="--c:${p?p.color:"#888"};--w:${Math.max(2,Math.round(frac*100))}%"></i></div><b>${val}</b></div>`;
@@ -756,7 +779,7 @@ function playReport(){
  const pg=reportPages();if(!pg.length){toast("No parties have picked positions yet.");return}
  SHOW.gen++;tvClear();if(REPORT)REPORT.stop();
  let i=0,timer=null,paused=false;const el=tvEl("full report","");
- const draw=()=>{const p=pg[i];el.innerHTML=`<div class="fx rpage" key="${i}"><small>${p.tag}</small><h1>${p.title}</h1>${p.body}<div class="rdots">${pg.map((_,k)=>`<i class="${k===i?"on":k<i?"past":""}"></i>`).join("")}</div><p class="click">Click, Space or → for next · ← back · Esc to close</p></div>`;
+ const draw=()=>{const p=pg[i];const dur=i===0?9:14;el.innerHTML=`<div class="rprog"><i style="--a:${(i/pg.length*100).toFixed(2)}%;--b:${((i+1)/pg.length*100).toFixed(2)}%;animation-duration:${dur}s"></i></div><div class="rpn">${i+1} / ${pg.length}</div><div class="fx rpage" key="${i}"><small>${p.tag}</small><h1>${p.title}</h1>${p.body}<div class="rdots">${pg.map((_,k)=>`<i class="${k===i?"on":k<i?"past":""}"></i>`).join("")}</div><p class="click">Click, Space or → for next · ← back · Esc to close</p></div>`;
   $$(".ibar i",el).forEach(b=>{b.style.setProperty("--w",b.style.getPropertyValue("--w"))});
   clearTimeout(timer);timer=setTimeout(()=>{if(i<pg.length-1){i++;draw()}},i===0?9000:14000)};
  const next=()=>{if(i<pg.length-1){i++;draw()}else stop()},prev=()=>{if(i>0){i--;draw()}};
