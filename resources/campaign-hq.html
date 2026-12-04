@@ -1155,6 +1155,12 @@ function issueCard(i){const p=S.me.party,v=p.stances[i.id],f=(p.focus||[]).inclu
  return `<div class="issue" data-issue="${i.id}"><header><span style="font-size:26px">${i.icon}</span><div><h3>${i.name}</h3><div class="q">${i.q}</div></div><button class="fbtn ${f?"on":""}" data-focus="${i.id}">${f?"★ Focus":"☆ Focus"}</button></header>
  ${i.opts.map((o,k)=>`<label class="opt ${v===k+1?"on":""}"><input type="radio" name="s-${i.id}" value="${k+1}" ${v===k+1?"checked":""}><span class="n">${k+1}</span><span>${esc(o)}</span></label>`).join("")}
  <div class="fact"><b>What Americans say:</b> ${esc(i.fact.t)} <a href="${i.fact.u}" target="_blank" rel="noopener">Source</a></div></div>`}
+function changeWarn(p){
+ if(Object.keys(p.stances).length<8)return "";
+ const n=ISS_IDS.filter(i=>(p.stances[i]||3)===3).length,over=Math.max(0,n-MODEL.free),cost=Math.min(MODEL.mushyMax,over*MODEL.mushy);
+ if(n<MODEL.free)return "";
+ if(!over)return `<div class="note" style="border-color:var(--red)"><b>Heads up:</b> ${n} of your stances are neutral. Voters want more change, and one more middle-of-the-road pick will start costing you points.</div>`;
+ return `<div class="note" style="border-color:var(--red)"><b>Voters want more change.</b> ${n} of your stances are neutral, which costs you ${(cost*100).toFixed(0)} points in every state. Take a side on a few issues to win them back.</div>`}
 function hqLive(){
  const p=S.me.party;const parties=effParties();const ev=projected(S.odds);const win=winChances(S.odds,800);
  const picked=Object.keys(p.stances).length;
@@ -1168,7 +1174,7 @@ function hqLive(){
  ${picked?`<hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div class="pr"><div class="dot" style="background:${p.color}">${esc(p.emoji)}</div><div><div class="pn">Expected: ${Math.round(ev[p.id]||0)} electoral votes<small>Leading in ${lead.length} states (${leadEV} EV) · ${Math.round((win[p.id]||0)*100)}% to win it all</small></div></div><div></div></div>
  ${best.length?`<div class="lbl" style="margin-top:10px">Strongest states</div>${best.map(s=>`<span class="chip">${s.ab}</span>`).join("")}`:""}
  ${near.length?`<div class="lbl" style="margin-top:8px">Within reach</div>${near.map(x=>`<span class="chip">${x.s.ab} ${Math.round(x.p*100)}%</span>`).join("")}`:""}
- <div class="note">These numbers move as other teams set their platforms. Check the map to see where you stand.</div>`:`<p class="muted" style="margin-top:12px">Pick a position on each issue and your odds will show up here.</p>`}
+ ${changeWarn(p)}<div class="note">These numbers move as other teams set their platforms. Check the map to see where you stand.</div>`:`<p class="muted" style="margin-top:12px">Pick a position on each issue and your odds will show up here.</p>`}
  <a class="btn ghost sm" href="#/board" style="display:inline-block;margin-top:10px;text-decoration:none">Open the full map →</a> <button class="btn ghost sm" id="logout" style="margin-top:10px">Log out</button></div>
  <div class="card" style="margin-top:14px"><div class="lbl">Your stances</div>${ISSUES.map(i=>`<div class="mt" style="margin:3px 0"><span>${i.icon} ${i.name}</span><b>${p.stances[i.id]||"–"}</b></div>`).join("")}</div>`}
 
